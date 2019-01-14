@@ -1,0 +1,66 @@
+This is BibTeX, Version 0.99d (TeX Live 2018)
+Capacity: max_strings=100000, hash_size=100000, hash_prime=85009
+The top-level auxiliary file: project-firebugs.aux
+The style file: abbrv.bst
+Database file #1: ./bib/mainbib.bib
+Repeated entry---line 237 of file ./bib/mainbib.bib
+ : @article{fluri2007change
+ :                         ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 6440 of file ./bib/mainbib.bib
+ : @inproceedings{gligoric2015practical
+ :                                     ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 14153 of file ./bib/mainbib.bib
+ : @inproceedings{rigby2013convergent
+ :                                   ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 16617 of file ./bib/mainbib.bib
+ : @inproceedings{tao2012software
+ :                               ,
+I'm skipping whatever remains of this entry
+Warning--to sort, need author or key in ashford2018
+Warning--empty author in ashford2018
+Warning--empty note in ashford2018
+You've used 22 entries,
+            2118 wiz_defined-function locations,
+            628 strings with 8746 characters,
+and the built_in function-call counts, 9690 in all, are:
+= -- 964
+> -- 479
+< -- 15
++ -- 189
+- -- 166
+* -- 661
+:= -- 1482
+add.period$ -- 72
+call.type$ -- 22
+change.case$ -- 148
+chr.to.int$ -- 0
+cite$ -- 25
+duplicate$ -- 403
+empty$ -- 737
+format.name$ -- 166
+if$ -- 2133
+int.to.chr$ -- 0
+int.to.str$ -- 22
+missing$ -- 22
+newline$ -- 111
+num.names$ -- 42
+pop$ -- 190
+preamble$ -- 1
+purify$ -- 127
+quote$ -- 0
+skip$ -- 313
+stack$ -- 0
+substring$ -- 580
+swap$ -- 159
+text.length$ -- 15
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 86
+warning$ -- 3
+while$ -- 88
+width$ -- 24
+write$ -- 245
+(There were 4 error messages)
