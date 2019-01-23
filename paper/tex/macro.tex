@@ -31,6 +31,18 @@
 \usepackage{setspace}
 \usepackage{pifont}
 \usepackage{lipsum}
+% =================================================
+% underline
+% =================================================
+\usepackage{contour}
+\usepackage{ulem}
+\renewcommand{\ULdepth}{1.8pt}
+\contourlength{0.8pt}
+\newcommand{\myuline}[1]{%
+  \uline{\phantom{#1}}%
+  \llap{\contour{white}{#1}}%
+}
+% =================================================
 \ifdefined\UCRCA%
 \usepackage[margin=1in]{geometry}
 \fi
@@ -52,6 +64,10 @@
 \usepackage[T1]{fontenc}
 \usepackage[sc]{mathpazo} % With old-style figures and real smallcaps.
 % =================================================
+% item
+% =================================================
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=0pt}
 
 % =================================================
 % space between text and caption of figure.
@@ -207,52 +223,11 @@
 \captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white}
 % =================================================
 
-\newcommand{\systemName}{{\textbf{\underline {Fi}}}nding and {\textbf{\underline{Re}}}pairing {\textbf{\underline{Bugs}}} based on Security patterns}
+\newcommand{\systemName}{{\textbf{\myuline{Fi}}}nding and {\textbf{\myuline{Re}}}pairing {\textbf{\myuline{Bugs}}} based on Security patterns}
 \newcommand{\system}{{\scshape FireBugs}}
 
-% supported refactoring types.
-\newcommand{\extractMethod}         {\footnotesize\fontfamily{lmss}\selectfont  Extract Method}
-\newcommand{\pullupMethod}          {{\footnotesize\fontfamily{lmss}\selectfont Pull Up Method}}
-\newcommand{\moveMethod}            {\footnotesize\fontfamily{lmss}\selectfont  Move Method}
-\newcommand{\extractSuperclass}     {\footnotesize\fontfamily{lmss}\selectfont  Extract Super Class}
-\newcommand{\movetypeToNewfile}     {{\footnotesize\fontfamily{lmss}\selectfont Move Type To New File}}
-\newcommand{\extractAndMoveMethod}  {{\footnotesize\fontfamily{lmss}\selectfont Extract \& Move Method}}
-\newcommand{\extractAndPullupMethod}{{\footnotesize\fontfamily{lmss}\selectfont Extract \& Pull Up Method}}
-\newcommand{\formTemplateMethod}    {{\footnotesize\fontfamily{lmss}\selectfont Form Template Method}}
-\newcommand{\pullupField}          {{\footnotesize\fontfamily{lmss}\selectfont Pull Up Field}}
-
 % evaluation result
-\newcommand{\compositeChange}{28}
+\newcommand{\totalSubjectApp}{3,800}
+\newcommand{\numSubjectApp}{282}
 
-\newcommand{\precisionIVGenerate}{97.8\%}
-\newcommand{\recallIVGenerate}{93.7\%}
-\newcommand{\accuracyIVGenerate}{95.7\%}
-\newcommand{\similarityIVGenerate}{99.3\%}
-\newcommand{\resultIVGenerate}{28}
-\newcommand{\correctResultIVGenerate}{26}
 
-\newcommand{\precisionTestSelect}{87.6\%}
-\newcommand{\recallTestSelect}{90.5\%}
-\newcommand{\accuracyTestSelect}{89.0\%}
-\newcommand{\redTimeTestSelect}{12 seconds}
-\newcommand{\totalTests}{3,456}
-\newcommand{\expResultTestSelect}{814}
-\newcommand{\resultTestSelect}{789}
-\newcommand{\resultDefaultTestSelect}{230}
-\newcommand{\correctResultTestSelect}{737}
-\newcommand{\redNumberTestSelect}{78\%}
-
-\newcommand{\precisionSearch}{00.0\%}
-\newcommand{\recallSearch}{00.0\%}
-\newcommand{\accuracySearch}{95.7\%}
-
-%X clone refactorings, of which Y are correct resulting in Z% precision :
-%X = 218
-%Y = 216
-%Z% = Y / X =  99.08% (216/218)
-%
-%Z = 216 + (1 + 1 + 7 + 4 + 1 + 1) = 216 + 15 = 231
-%Y = 216
-%X% = Y / Z = 93.51% (216/231)
-%
-%accuracy = 2x(93.5x99.1)/(93.5+99.1) = 96.2% 
