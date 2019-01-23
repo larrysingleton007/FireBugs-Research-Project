@@ -20,7 +20,7 @@
 \begin{abstract}
 Security is often a critical problem in software systems. The consequences of the failure lead to substantial economic loss or cause extensive environmental damage. Developing secure software is challenging, retrofitting existing systems to introduce security is even harder. In this paper, we propose an automated approach for {\systemName} ({\system}), to repair defects causing security vulnerabilities. To locate and fix security bugs, we apply security patterns that are reusable solutions comprising large amounts of software design experience in many different situations. 
 %
-In the evaluation, we investigated {\numSubjectApp} of {\totalSubjectApp} Android apps to apply {\system} to subject applications that use \ll{javax.crypto} APIs.
+In the evaluation, we investigated {\numSubjectApp} of {\totalRepositories} Android apps to apply {\system} to subject applications that use \ll{javax.crypto} APIs.
 %
 Our automated approach reduces software maintenance burdens of the number of outstanding software defects exceeding available resources, and security patterns have a positive impact on software quality by disseminating correlated sets of best security design practices and knowledge.
 \end{abstract}
@@ -38,14 +38,14 @@ In this proposal, we propose an automated approach for {\systemName} ({\system})
 %
 Developers typically address each new vulnerabilities relying on the penetrate-and-patch approach. However, they are hard to anticipate new security vulnerabilities that are constantly unraveled~\cite{hafiz2012growing}. To cope with this shortcoming, {\system} allows developers to systematically specify declarative expressions in a repair template for either old and new vulnerabilities. It then searches for vulnerable program locations based on the template, and automatically generate repair patches for detected security bugs. To provide correctness, safety, and security guarantees, relevant regression tests are selectively executed achieving significant savings in time~\cite{gligoric2015practical}. To fix a deployed buggy program, a patch is weaved dynamically at runtime by avoiding recompilation or restart of the application~\cite{popovici2002dynamic}.
 
-In the evaluation, we investigated {\totalSubjectApp} Android apps where {\numSubjectApp} apps use \ll{javax.crypto} APIs to implement their security features. Given the subject applications, our experiment measures the repair capability of {\system} how accurately {\system} can detect security bugs and how correctly it generates repair patches to pass all tests and to not fail those encoding bugs.
+In the evaluation, we investigated {\totalRepositories} Android apps where {\numSubjectApp} apps use \ll{javax.crypto} APIs to implement their security features. Given the subject applications, our experiment measures the repair capability of {\system} how accurately {\system} can detect security bugs and how correctly it generates repair patches to pass all tests and to not fail those encoding bugs.
 
 The main contributions of this research are:
 
 \begin{itemize}
 \item Security patterns representing required behaviors for security functionalities, while encoding common repair patterns to fix vulnerable anomalies susceptible to security bugs.
 \item {\system}, an automated approach that leverages security patterns to detect security vulnerabilities and generates a repair patch that is dynamically weaved in a program at runtime.
-\item Experimental design investigating {\totalSubjectApp} Git repositories to apply {\system} to {\numSubjectApp} Android apps that use \ll{javax.crypto} APIs for security implementations.
+\item Experimental analysis for the evaluation of {\system}'s repair capability by inspecting {\totalRepositories} repositories to apply {\system} to {\numSubjectApp} Android apps that use \ll{javax.crypto} APIs for security implementations.
 \end{itemize}
 
 
@@ -70,25 +70,13 @@ In contrast to CDRep that only focuses on bytecode, our approach allows develope
 
 In terms of the automatic code generation for using cryptographic algorithms, Arzt et. al. ~\cite{Arzt:2015:TSI} proposed OpenCCE, an interactive Eclipse plugin that can automatically generate code for securely using cryptographic APIs in Java programs and can validate code that uses cryptography based on user's specifications by answering high-level questions. In contrast, {\system} focuses on fixing security bugs in Java programs.
 
-% ==================================================
-\section{Motivating Example}
-\label{sec:motivatingExample}
-% ==================================================
-
-
 
 % =================================================
-\input{./tex/fig_moti_example.tex}
-% =================================================
-
-
-
-
-% =================================================
-\section{Approach}
+\section{{\system}: Finding and Repairing Security Bugs}
 \label{sec:approach}
 % =================================================
 
+Figure~\ref{fig:workflow} shows the workflow of our approach where (1) we have collected data sets from over 3800 Android app repositories and {\numPatterns} common security patterns, (2) we are currently working on phases I and II, and (3) we have established a thorough evaluation plan for our experimental analysis along side engineering a runtime adaptation environment on phase III.
 
 % =================================================
 \begin{figure}[!h]
@@ -98,6 +86,32 @@ In terms of the automatic code generation for using cryptographic algorithms, Ar
 \label{fig:workflow}
 \end{figure}
 % =================================================
+
+
+% ================================================= 
+\subsection{Security Patterns}
+% ================================================= 
+
+
+% ================================================= 
+\begin{figure}[!h]
+\begin{lstlisting}[style=MyJavaSmallStyle] 
+public void processKeyEvent(KeyEvent evt, int from) {
+    Event focusKeyTyped, focusKeyPressed;
+    switch(evt.getID()) {
+    case Event.KEY_TYPED: 
+    @if(inputHandler.isActive() && from != VK_CANCEL) { .. @
+      @focusKeyTyped = evt.getEvent();@
+     @..}@
+    focusKeyTyped = processEvent(from, focusKeyTyped);
+
+\end{lstlisting}
+\vspace{-.1in}
+\begin{scriptsize}(a) Add caption.\end{scriptsize}
+\caption{Sample code examples. Some regions are highlighted, deleted code is marked with `-' and added code marked with `+'.}
+\label{fig:motiExample}
+\end{figure}
+% ================================================= 
 
 
 In this project, we propose to create a software tool such that, given a software vulnerability, it will automatically generate the program code needed to patch that vulnerability and guide a developer to apply it at appropriate points in the software. We leverage the notion that most common vulnerabilities have recurring patterns and thus the patch can be generated by utilizing a template-based approach. For applying the generated patch, we adapt code weaving techniques similar to those used by aspect-oriented programming. 
