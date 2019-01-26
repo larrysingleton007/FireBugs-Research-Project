@@ -10,9 +10,9 @@
 \begin{document}
 \title{FireBugs: Finding and Repairing Bugs with Security Patterns}
 \author{
-\IEEEauthorblockN{Authors}
-\IEEEauthorblockA{Dept. of Computer Science, University of Nebraska, Omaha, NE 68182, USA,\\
-\{authors\}@unomaha.edu}
+\IEEEauthorblockN{DOUBLE-BLIND REVIEW}
+%\IEEEauthorblockA{Dept. of Computer Science, University of Nebraska, Omaha, NE 68182, USA,\\
+%\{authors\}@unomaha.edu}
 %\\[-5ex]
 }
 \maketitle
@@ -163,6 +163,12 @@ C3 &     &         &          &         &           &             \\
 To apply a repair patch to a buggy program, {\system} incorporates an approach of Aspect-Oriented Programming~\cite{filman2004aspect}. It encapsulates adaptation concerns for repairs with aspects to be woven into joint points of matched vulnerable locations through dynamic runtime adaptation~\cite{popovici2002dynamic}. {\system} composes crosscutting repair concerns specified in repair templates by using the dynamic AOP technique.
 
 Due to time constraints, our work will be limited to programs written in the Java programming language. Java was selected due to its widespread use in both web and mobile applications, and embedded systems. Such applications and systems have been common targets of attacks as they are easy to access through the Internet. Furthermore, Java's static type system makes it easier for tools to identify vulnerability-inducing behavior by simply analyzing the code. 
+
+% ================================================= 
+\subsection{Security Bug Detection and Repair Patch Generation}
+% ================================================= 
+
+\input{tex/sec_static_analysis.tex}
 
 % =================================================
 \section{Experimentation and Preliminary Results}
