@@ -1,6 +1,36 @@
 % !TEX root = ../project-firebugs.tex
 % =================================================
 
-\textbf{Static Analysis.}
+% =============================
+\begin{figure}[!t]
+\centering
+\centerline{\includegraphics[width=.9\columnwidth]{./figure/fig_cfg_data_ctr_flow.pdf}}
+\caption{Applying control and data flow analyses for vulnerability detection.}
+\label{fig:dataflow}
+\end{figure}
+% =============================
 
-\textbf{Code Transformation.}
+% =============================
+\begin{figure}[!t]
+\centering
+\centerline{\includegraphics[width=.99\columnwidth]{./figure/fig_patch.pdf}}
+\caption{Generating and testing repair patches for adapting to fix security bugs at runtime.}
+\label{fig:repair}
+\end{figure}
+% =============================
+
+\textbf{Static Analysis.}
+{\system} utilizes program slicing and data flow analysis techniques to only identify semantically dependent statements for finding vulnerabilities in each program. For example, Figure~\ref{fig:dataflow} shows how {\system} tracks dependent statements, where \ll{S}$_n$ denotes a sequence of statements on control flow graph nodes; a dotted-line a backward analysis direction; a solid line a forward analysis direction; a underlined statement a location identified by an aliases analysis, and; a dotted-circle a correspondence of the propagated variable. 
+Given program dependence graphs generated from program slicing, {\system} tracks a variable \ll{p1} backward, starting at \ll{S3} specified by security patterns. It then identifies semantic dependencies between procedures \ll{A.m1}, \ll{B.m2}, and \ll{C.m3} using inter-procedural control and data flow information. {\system} leverages security patterns to report a security API misuse in an object creation at \ll{S6}, which leads to vulnerabilities in \ll{SEC1.secure1()} at \ll{S3}.
+
+\textbf{Code Transformation.} Figure~\ref{fig:repair} shows how {\system} automatically generates and evaluates repair patches to dynamically fix bugs at runtime. 
+%Given fault locations, {\system} uses a repair template which is an edit script to rewrite a program's ASTs. 
+Given fault locations, {\system} takes as input a program with security bugs and a set of repair templates. It parses the source code into Abstract Syntax Trees (AST). While scanning the given program's AST, it analyzes the vulnerable locations and its adjacent locations to determine whether the matched locations can be edited by repair templates. If editable locations are found, {\system} generates a repair patch that modifies the given program's AST based on the corresponding edit operations in the templates. 
+
+{\system} defines a set of repair edit operations that compute AST differences between a pre- and post-repair patch~\cite{fluri2007change}. For the program modification, it represents these differences in repair templates by encoding the required behaviors and vulnerabilities of each security pattern. The edit operations provide structural constraints for a concrete repair patch.
+
+{\system} perform change impact analysis~\cite{ren2006identifying} to identify a subset of regression test suites whose execution behavior may have been altered by repair changes. It constructs call graphs by tracing the execution and then determines a subset to be executed against the modified version by correlating the changes against the call graphs of the pre-repair program.
+
+To apply a repair patch to a buggy program, {\system} incorporates an approach of Aspect-Oriented Programming~\cite{filman2004aspect}. It encapsulates adaptation concerns for repairs with aspects to be woven into joint points of matched vulnerable locations through dynamic runtime adaptation~\cite{popovici2002dynamic}. {\system} composes crosscutting repair concerns specified in repair templates by using the dynamic AOP technique.
+
+%Due to time constraints, our work will be limited to programs written in the Java programming language. Java was selected due to its widespread use in both web and mobile applications, and embedded systems. Such applications and systems have been common targets of attacks as they are easy to access through the Internet. Furthermore, Java's static type system makes it easier for tools to identify vulnerability-inducing behavior by simply analyzing the code. 
