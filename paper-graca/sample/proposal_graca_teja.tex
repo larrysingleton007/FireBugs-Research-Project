@@ -1,0 +1,265 @@
+% =========================================
+% A Proposal - GRACA
+% =========================================
+\documentclass[11pt]{article}
+
+\input{./tex/macro}
+\usepackage{graphicx}
+
+% =========================================
+%			begin document
+% =========================================
+\begin{document}
+
+\singlespacing
+% =========================================
+%			overview
+% =========================================
+\thispagestyle{empty}
+
+\begin{center}
+%{\Large Improving Software Quality via \\Effective Change Clone Analysis and Classification}
+%{\Large Improving Software Quality via Effective Code Change Inspection in Collaborative Software Development}\\
+{\large\bf Tool Support for Recurring Code Change Inspection with Deep Learning in Evolving Software}\\
+{\small Krishna Teja Ayinala, Department of Computer Science, University of Nebraska at Omaha}
+\end{center}
+
+% =========================================
+\setcounter{page}{1}
+
+\pagenumbering{arabic} 
+% =========================================
+
+% =========================================
+%			proposed work
+% =========================================
+%\section{Introduction}
+% Describe concepts/ideas of "recurring changes".
+\noindent{\bf Overview.} As software evolves, developers usually spend 65\% of their time for fixing bugs, refactoring, adding new features to existing code. In these maintenance activities, they often make {\em recurring changes}, similar but different changes across multiple locations~\cite{kim2013identifying,kim2005empirical,Nguyen2010:fixwizard}. Recent work finds that on average 75\% of structural changes to mature software are recurring changes~\cite{kim2013identifying,kim2005empirical}.
+% and 17\% to 45\% of bug repairs are recurring fixes by similar edits~\cite{Nguyen2010:fixwizard}. 
+ To understand such code changes during peer code reviews, developers inspect {\em diff patches}, program differences between original and edited versions. For example, a developer inspect diff patches changed by other team members.
+%
+Questions the developer asks are often of the following types~\cite{sillito2008asking,tao2012software}: ``What other code changes are made similar to this change?'' and ``Is there any location required to be changed similarly but is not modified?''
+%
+% Describe "code reviews" and "code review tools".
+Answers to these types of questions are related to developers' information needs for understanding the rationale behind code changes and their requirements for the corresponding tool support. Developers typically rely on less formal and more lightweight tools for peer code reviews~\cite{bacchelli2013expectations,tao2012software}. 
+%For example, code reviews at Microsoft, Google, Facebook and other open source projects are informal and tool-based, and occurs regularly in practice nowadays~\cite{kennedy2006google,tsotsis2006meet,Rigby2008:apache}, which shows a clear trend toward the usage of tools to support peer code reviews.
+%\footnote{https://goo.gl/xaE4Pe, https://goo.gl/oBz3ea, http://phabricator.org, and https://www.gerritcodereview.com/}
+%
+% Limitations of "code review tools".
+Current code review tools~\cite{kennedy2006google,tsotsis2006meet,Rigby2008:apache} accurately identify individual additions and deletions at a particular granularity by computing line-level differences per file~\cite{Hunt1977b}. {However, developers using code review tools need to inspect program differences on diff patches file by file despite recurring changes, a group of similar, related edits in multiple locations. They are left to manually examine individual edits, thus, leading to a tedious and error-prone process.}
+%
+%
+% Limitations of other program analysis tools for code reviews.
+%Previous studies adopt program analysis techniques to limit the inefficiencies of code reviews, distilling fine-grained change entities~\cite{Fluri2007}, inferring high-level structural differences~\cite{Kim2009}, and computing Abstract Syntax Tree (AST)-level structural differences for grouping related differences~\cite{Ren2004,Chesley2005}. Clone detectors are used to locate similar code fragments
+%\footnote{In this paper we use the terms clones, code clones, and similar code fragments interchangeably.} 
+%at a particular granularity: tokens~\cite{Hunt1977b}, AST tree nodes~\cite{Jiang2007:deckard}, and control flow graph nodes~\cite{JDiff}. Modern Integrated Development Environments (IDE) support code exploration and manipulation and Version Control Systems (VCS) track and manage code changes. 
+Also, previous approaches~\cite{Fluri2007,Ren2004,Chesley2005,Jiang2007:deckard} computing Abstract Syntax Tree (AST)-level structural differences {\bf do not summarize similar, recurring changes nor report potential change anomalies in a diff patch; thus, developers sometimes still get stuck when understanding such code changes.}
+
+
+\newcommand{\FootnoteClonetype}{T1 clones are syntactically identical with variations in whitespace or layout. T2 clones are similar to T1 with variations in identifiers or literals. T3 clones include T2 allowing extra modifications at the statement level. T4 clones are semantically equivalent but syntactically different.}
+
+
+% Solution
+{\bf To address the problem, I propose a novel code inspection technique, {\systemName} ({\system}).} 
+My project plan is to focus this summer on demonstration of this approach by implementing a proof-of-concept prototype, {\system}, and integrating it with Integrated Development Environments (IDEs) as a plug-in.
+Specifically, first, to train a binary-class classifier, {\system} learns similar code fragments from a clone database~\cite{svajlenko2016bigcloneeval}. The clone database has been mined from over 25,000 open source programs.
+%, consisting of four types of clones, Type-1 (T1), Type-2 (T2), Type-3 (T3), and Type-4 (T4) clones.\footnote{\FootnoteClonetype} 
+Given the clone database, {\system} trains the classifier by using 
+%\textcolor{red}{\NumClonesTotal} true and false clones, 
+cloned and non-cloned pairs of code fragments. 
+Second, given a specified change, {\system} extracts an edit script by analyzing data and control flow context. 
+Then, it forms change patterns of edit scripts by leveraging the classifier to (i) {\bf summarize recurring changes} and (ii) {\bf detect  potential change anomalies} in the codebase. {\bf Thus, \sys{} helps developers easily understand all related changes and focus their attentions on incorrect edits that are likely to pass unnoticed since these anomalies do not create any compilation errors.}
+
+
+{\bf To demonstrate the benefits of our approach,  I will conduct two case studies for the evaluation.} First, I will evaluate the accuracy of {\system}'s code pattern search. I will construct the ground truth of similar code fragments on a sampled data set from the clone database~\cite{svajlenko2016bigcloneeval}. The comparison between the {\system}'s results against this ground truth will demonstrates precision and recall of \sys{}'s capability.
+%
+In the second case study, I will apply {\system} to a data set with recurring changes performed by real developers from open source projects, and will show how accurately {\system} will summarize such changes and detect change anomalies, respectively. 
+
+Overall, my proposed research makes the following contributions:
+%
+{\bf (1) I present a new code inspection approach, {\system} for examining recurring changes of diff outputs with deep learning.} 
+%{\system} provides novel tool support for learning recurring change patterns in the training data and for identifying recurring changes in the testing data.
+{\bf (2) I plan to implement the proposed approach by an open-source plugin for the Eclipse IDE.} Our plugin implementation, also called {\system} supports code reviewers with the summarization of recurring changes and the detection of missing or inconsistent changes as potential anomalies.
+%, while leveraging the trained classifier with deep learning.
+%{\bf (3) I will evaluate {\system} by conducting two case studies with (i) the clone database~\cite{svajlenko2016bigcloneeval} minded from 25,000 subject applications and (ii) recurring changes performed by real developers from {\NumSubjectProg} open source projects.}
+
+
+% =========================================
+\section{Description of the GRACA Project} \label{sec:description}
+% =========================================
+
+
+The proposed project presents {\system} that consists of the following three phases in Figure~\ref{fig:deepLearningConceptOverview2}. Phase I extracts features from categorized syntactic structures and computes token-level similarities to identify similar change patterns.  Phase II conducts program differencing analysis for AST edits and computes data and control dependences for change contexts to create an edit script. Phase III summarizes recurring changes by leveraging a trained classifier and detects change anomalies where required edits are incorrect or missing.
+
+
+% =================================================
+\begin{figure}[!h]
+\centering
+\centerline{\includegraphics[width=.98\columnwidth]{./figure/fig_system_overview.pdf}}
+\vspace{-.1in}
+\caption{Overview of {\system}'s workflow.}
+\label{fig:deepLearningConceptOverview2}
+\end{figure}
+% =================================================
+
+
+
+% =================================================
+\noindent\textbf{Phase I: Feature Extraction for Change Patterns}. 
+% =================================================
+Our approach parses cloned code fragments mined from a clone database~\cite{svajlenko2016bigcloneeval} at the method level. 
+To extract features that characterize the relationship of similar (or nonsimilar) code fragment pairs, \sys{} parses methods to Abstract Syntax Trees (AST) and matches each pair of AST subtrees. \sys{} applies an efficient and worst-case optimal tree matching algorithm, Robust Tree Edit Distance (RTED)~\cite{pawlik2011}.
+
+
+Our approach extracts a set of various aligned nodes from a method pair, which may have different capabilities to characterize different types of AST node. Regarding T1, T2, and T3 types of clones,\footnote{\FootnoteClonetype} 
+aligned nodes are more likely to form common AST node types between matched subtrees, because these clone types almost consist of syntactically identical AST structures. Therefore, our approach will summarize different types of disparate features that enable to classify AST nodes into the categories.
+
+
+To precisely categorize nodes, \sys{} computes features using similarity scores of tokens. The token-level mappings avoid many false positives produced by node-level alignment between AST nodes. While matching labels of two nodes, we match the parameterized expressions such as normalized identifiers.
+%
+%
+The similarity, $\mathcal{S} = 1 - {LevenshteinDistance({\mathcal T_i}, {\mathcal T_j})}/{max(|{\mathcal T_i}|, |{\mathcal T_j}|)}$, is defined for the similarity between matched tokens $\mathcal T_i$ and $\mathcal T_j$.
+%  The value of $\mathcal{S}$ is in the interval (0, 1]. 
+Our technique computes the similarity scores between expressions for a portion of normalized identifiers from matched AST subtrees $m_i$ and $m_j$. With the extracted features by computing similarity vectors, \sys{} further leverages deep learning to train and test a classifier for determining similar code fragments. 
+
+
+\begin{wrapfigure}{r}{0.45\textwidth}
+\vspace{-.3in}
+\begin{center}
+\centerline{\includegraphics[width=.87\textwidth]{./figure/fig_deep_learning_model}}
+\end{center}
+\vspace{-.392in}
+\caption{Deep neural network (DNN) architecture for training a deep learning model.}
+\label{fig:deep_learning_model}
+\end{wrapfigure}
+Figure~\ref{fig:deep_learning_model} shows the design and architecture of a deep neural network (DNN) model~\cite{fukushima1980neocognitron}, $\overrightarrow{X} = [x_0, x_1, \cdots, x_{\LastIndexHNode}]^T$, which is used in the proposed approach. The binary-class classifier is trained to identify change patterns by characterizing the relationship of cloned (or non-cloned) AST subtree pairs. The feature vectors of AST subtree pairs are extracted from cloned and non-cloned method pairs from a clone database, respectively~\cite{svajlenko2016bigcloneeval}.
+In the training data set, each data point forms <$node\_type\_vector$, $label$>, where
+$node\_type\_vector$ is a vector of each category score (i.e., node alignment frequency and token similarity), $label$ is either 1 to denote cloned AST subtree pairs or 0 to non-cloned AST subtree pairs.
+%
+All models are trained using the minibatch stochastic gradient descent algorithm(SGD)~\cite{bottou2010large,li2014efficient}, which automatically adjusts the learning rate. 
+%For implementation, I will use Keras, a deep neural network library~\cite{chollet2015keras} to train a binary-class classifier. Our models will be trained in a server with Intel Xeon CPU  2.40GHz in our research lab. 
+
+
+\noindent{\bf Phase II: Differencing and Dependence Analysis}. To compute differences of original and edited versions of the program, Our approach leverages an AST differencing technique, ChangeDistiller~\cite{Fluri2007} for an edit script. \sys{} computes one-to-one node mappings by using ChangeDistiller which produces concise AST edit operations such as deletes, inserts, and updates and organizes fine-grained expression edits at the level of statements (e.g., VariableDeclarationStatement, VariableAssignmentStatement, and MethodInvocation). The extracted differences then are represented as tree edit operations that are required to identify recurring changes. 
+%In Figure~\ref{fig:edit_operations}, returning to the motivating example, \sys{} parses the clone region before changes as shown in Figure~\ref{fig:edit_operations}(a), and parses the corresponding portion after changes as shown in Figure~\ref{fig:edit_operations}(b).
+%
+%
+Regarding data and control dependence analysis, our approach analyzes specified changes by a static analysis technique, performing intraprocedural slicing~\cite{Horwitz:1990slice}.  
+
+%Regarding data and control dependence analysis, given the user-selected change regions from a diff patch of original and edited versions, \sys{} parses code fragments into AST subtrees and relates change portions within a same method by using a static analysis technique, performing static intra procedural slicing~\cite{Horwitz:1990slice}.  
+
+
+
+\noindent{\bf Phase III: Recurring Change Summarization and Change Anomaly Detection with Trained Models}. Our approach creates an edit script that consists of pre- and post-edit versions of a program.
+%, parsing methods to abstract syntax trees and extracting changes from a diff patch. 
+Each edit script interoperates a pair of pre- and post-edit matchers such as $M_{pre}$ and $M_{post}$.
+%
+$M_{pre}$ is an implementation to match patterns before applying recurring changes, and $M_{post}$ an implementation to match patterns after applying recurring changes.
+%
+$M_{pre}$ and $M_{post}$ exploit the edit script to extract from a portion of a diff patch the categories of AST node types. These matching implementations leverage the trained classifier to match specified changes against the code base to search for recurring change patterns. These matchers also detect potential change anomalies such as missing and inconsistent edits.
+
+
+%\sys{} also detects potential change anomalies such as missing and inconsistent edits. Using the trained DNN model, \sys{} finds two sets of similar code fragments, matching the pre- and post-edit versions by reusing the summarization technique above. \sys{} reports missing or inconsistent edits when it detects a method that matches the pre-edit version but not the post-edit version since the developer is like to make an incorrect edit or miss to update the location of the post-edit version. Then, \sys{} reports a method that matches the post-edit version but not the pre-edit version since the developer is likely to apply recurring changes to an incorrect location.
+
+
+\noindent{\bf Project Timeline.} The estimated timeline for the entire project from May to December 2019 is as follows. 
+%
+\textbf{May -- July:} I will develop algorithms for training a classifier for change patterns and a code inspection plug-in {\system} for change summarization and anomaly detection.
+%
+\textbf{August -- October:} I will perform rigorous evaluation of the algorithms and {\system} by applying to open source projects to measure the performance and accuracy, and conduct user studies where participants use {\system} during code reviews.
+%
+\textbf{November -- December:} I will analyze evaluation results, write research article, and submit a technical manuscript in the form of a journal.
+
+
+\noindent\textbf{Student and Faculty Mentor Roles.}
+My adviser Dr. Myoungkyu Song, Assistant Professor, Computer Science Department, will provide technical guidance in terms of empirical studies, design of program analysis algorithms, software plug-in implementation, and tool evaluation.
+% Plan.
+For summer 2019, I will focus on my thesis work, (1) development of a deep learning technique for change patterns and (2) the code inspection implementation for {\system}, achieving one of the major milestone towards my Ph.D. 
+%
+Along with my adviser, I plan to publish the research result in a peer-reviewed journal such as the IEEE Transactions on Software Engineering (TSE). The final report will be presented at the Student Research and Creative Activity Fair.
+
+\noindent\textbf{Contributions.}
+The successful completion of this project will provide a new aspect of inspecting complex changes by analyzing an underlying relationship between changes. To best of my knowledge, currently there are no other results on applying a deep neural network (DNN)  technique for learning recurring changes to summarize similar changes and detect incorrect edits. I expect the proposed research to improve software quality by helping developers effectively investigate code modifications in a flexible, scalable, and accurate manner.
+
+
+\noindent\textbf{Overview of Current Work.} I have already started this project by conducting an empirical study. To construct training data sets for a deep learning technique, I have been exploring a clone database with over 6 million tagged true clones and over 260 thousand tagged false clones. 
+%The clone data set containing both intra- and inter- project clones is mined by analyzing feature implementations.
+% (e.g., file input/output and data transmission via network). 
+%Specific feature implementations are identified by heuristics using keywords and source code patterns and then the results are tagged as true or false by manual inspections. The clone types and syntactical similarity of clone pairs are identified in a post-processing step. The clones are classified into different categories based on a similarity range such as VST3 with 90\% to 100\%, ST3 with 70\% to 90\%, MT3 with 50\% to 70\%, and WT3/4 with 0\% to 50\%. 
+To investigate recurring changes, I have been developing a mining tool to assess the impact of recurring code changes.
+%
+%I will use these resources and metrics for the proposed analysis to measure the impact of recurring changes on various productivity and quality dimensions, such as size, complexity, and dependency. 
+
+
+% =========================================
+%\pagebreak
+%\input{proposal_old.tex}
+% =========================================
+
+
+
+% =========================================
+% Budget Justification
+% =========================================
+\pagebreak
+\section{Budget Justification}
+This GRACA grant will support {\GracaStudent} with a graduate summer stipend to perform all the research activities for successfully completing the proposed project. There are no equipment costs since the proposed research is primarily involved in developing the software system. Table~\ref{tab:budget} shows details on budget justification.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lllll}
+\toprule
+\textbf{Item} & \multicolumn{3}{l}{\textbf{Justification}} & \textbf{Cost} \\
+\midrule
+Graduate Student Stipend & \multicolumn{3}{l}{Summer stipend for {\GracaStudent}} & \$5,000.00 \\ \midrule
+          & \multicolumn{3}{l}{\textbf{Working Schedules \& Hours}} & \\ \cline{2-4}
+          & Week 1 & 23-May & 25 hours &  \\
+          & Week 2 & 31-May & 25 hours &  \\
+          & Week 3 & 6-Jun & 25 hours &  \\
+          & Week 4 & 13-Jun & 25 hours &  \\
+          & Week 5 & 20-Jun & 25 hours &  \\
+          & Week 6 & 27-Jun & 25 hours &  \\
+          & Week 7 & 5-Jul & 25 hours &  \\
+          & Week 8 & 11-Jul & 25 hours &  \\
+          & Week 9 & 18-Jul & 25 hours &  \\
+          & Week 10 & 25-Jul & 25 hours &  \\
+          & Week 11 & 1-Aug & 25 hours &  \\
+          & Week 12 & 8-Aug & 25 hours &  \\
+          & Week 13 & 15-Aug & 25 hours &  \\ \cline{2-4}
+          & \textbf{Total} & & \textbf{325 hours} &  \\
+\bottomrule
+\end{tabular}%
+\caption{Budget Justification of the GRACA Research Project.}
+\label{tab:budget}%
+\end{table}
+% =========================================
+%			References
+% =========================================
+\pagebreak
+\bibliographystyle{ieeetr}
+\bibliography{mainbib}
+% =========================================
+\end{document}
+
+
+
+
+
+
+
+\begin{comment}
+\section{Research Proposal} 
+A code clone is a code fragment that is identical or similar to another. When many fragments identical or similar, they form a clone group. Clones are introduced largely because of bugs fixing, refactoring, and feature additions. All of them are essential software maintenance tasks and important practices for quality assurance.
+
+Good development practices prescribe that developers perform small and cohesive commits. However, when interacting with version control systems, developers often commits unrelated or loosely related code changes in a single transaction. Generally, in terms of purposes of development tasks, the code changes include bug fixes, refactoring, feature requests, etc. These tangled change sets threaten any analysis of the corresponding history, thereby compromising the accuracy of analysis. What's more important: this situation hinders the process of developers' validation and verification. Developers cannot easily manipulate any kind of code changes among multiple changes, thereby hampering the debugging and testing process. 
+
+To tackle such a problem, we proposed to first conduct a code clone detection for ArgoUML, an open source project, using CCFinder, a multilinguistic token-based code clone detection system, with which we will produce all clone groups in every diff file between any two adjacent revision versions. We will then perform a manual investigation of different sorts of code changes and classify them into different categories. Specifically in terms of purposes of development tasks, we particularly investigate these three important main classifications of code clones consisting of bug fixes, feature additions, and refactoring or code cleanup. We will eventually generate multiple versions of the revision file each of which only containing one specific kind of code group, which facilitates developers' testing process.
+
+Bug fixing is an essential software maintenance task. We could collect and identify most frequently common bug patterns, and could explore and then produce corresponding bug fix templates to significantly reduce manual effort in software maintenance. Refactoring is also one of crucially important activities. Our composite change analyzer can also be designed to mine commonly recurring refactoring patterns and generate their corresponding templates. Feature addition is the third category in classifications, for instance, database transaction, web service, etc. Our composite change analyzer can make it more manipulable for programmers to troubleshoot and verify codes.
+
+Suppose a developer is assigned testing tasks A, B and C, all with a separate purpose: A is a testing task for a specific refactoring pattern, B is to test for a feature addition of database transaction, and C is to test for another feature request of web service. Developers, when committing changes, frequently group separate changes into a single commit, resulting in a tangled change. Therefore, software testers could be overwhelmed by mixed changes in a single commit and can find it difficult to conduct individual testing tasks for individual classification respectively. 
+
+To facilitate the analysis and testing in software maintenance, we proposed to design a composite change analyzer to separate and classify code groups and to output different versions with a single different kind of changes. It is easier and more manipulable for programmers to troubleshoot and verify codes via our proposed analyzer.
+\end{comment}
+

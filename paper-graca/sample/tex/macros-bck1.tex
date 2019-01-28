@@ -1,0 +1,256 @@
+% !TEX root = ./proposal_graca.tex
+%\usepackage{subfigure}
+\usepackage{graphics}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{palatino}
+\usepackage{epsfig}
+\usepackage{color}
+\usepackage[override]{cmtt}
+\usepackage{url}
+\usepackage{wrapfig}
+\usepackage{fullpage}
+%\usepackage{bibentry,natbib}
+\usepackage{xspace}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{alltt}
+% \usepackage{listings}
+\usepackage[listings]{tcolorbox}
+\usepackage{color}
+\usepackage{subfig}
+\usepackage{verbatim}
+\usepackage{color}
+\usepackage{fancyvrb}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{booktabs} 
+\usepackage{url} 
+\usepackage{mdwlist} 
+\usepackage{setspace}
+\usepackage{marvosym}
+\usepackage{alltt}
+\usepackage{alnumsec} 
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{framed,color}
+\usepackage{soul}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+% =========================================
+% margin
+% =========================================
+\usepackage[top=.5in, bottom=.5in, left=.5in, right=.5in]{geometry}
+% =========================================
+\lstset{basicstyle=\ttfamily\bfseries,
+  morekeywords={virtualinvoke}, 
+%  keywordstyle=\color{blue},
+  ndkeywordstyle=\color{red},
+  commentstyle=\color{dkred},
+  stringstyle=\color{dkgreen},
+  numbers=left,
+  numberstyle=\ttfamily\color{gray},
+  stepnumber=1,
+  numbersep=10pt,
+  backgroundcolor=\color{white},
+  tabsize=4,
+  showspaces=false,
+  showstringspaces=false,
+  xleftmargin=.23in
+}
+
+% =========================================
+% 		bib spacing
+% =========================================
+\let\oldthebibliography=\thebibliography
+\let\endoldthebibliography=\endthebibliography
+\renewenvironment{thebibliography}[1]{%
+  \begin{oldthebibliography}{#1}%
+    \setlength{\parskip}{0ex}%
+    \setlength{\itemsep}{.5ex}%
+}%
+{%
+  \end{oldthebibliography}%
+}\usepackage{xspace}
+%\usepackage{floatflt}
+\usepackage[noend]{algorithmic}
+\usepackage{algorithm}
+
+\chardef\oc=`\{
+\chardef\cc=`\}
+\chardef\us=`\_
+
+\def\Note#1{\emph{\textbf{\small $<$#1$>$}}}
+
+\newcommand*{\smalltt}[1]{\texttt{\small{}#1}}
+
+\newenvironment{narrow}[1][\parindent]{%
+  \list{}{%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\rightmargin}{#1}%
+  }%
+  \item\relax%
+}{%
+  \endlist%
+}
+
+\newcommand{\jinnconstraint}[4]{%
+\centerline{  
+\vspace*{1ex}\noindent{%
+    %\framebox{\begin{minipage}{0.973\columnwidth}%
+    {\begin{minipage}{0.9\columnwidth}%
+        \vspace*{4pt}\centerline{\hspace*{-1em}\rule{40em}{0.4pt}}
+        \begin{list}{}{
+            \setlength{\topsep}{0pt}
+            \setlength{\parsep}{0pt}
+          }
+        \item[{\bf{#1}}:]    {#2}
+        %\hspace*{-1em}\rule{20em}{0.4pt}
+        \item[\emph{State}:] \hspace*{3pt}{#3}
+        \item[\emph{Check}:] {#4}
+        \end{list}%
+        \vspace*{-6pt}\centerline{\hspace*{-1em}\rule{40em}{0.4pt}}
+              \end{minipage}}}}}
+
+
+\newcommand{\jinn}{Jinn\xspace}
+\newcommand{\hidden}[1]{}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+% =========================================
+% abbreviations
+% =========================================
+\newcommand{\xtc}{{\small\textsf{xtc}}}
+\newcommand{\rats}{\textit{Rats!}}
+\newcommand{\typical}{{\small\textsf{Typical}}}
+% =========================================
+\newcommand{\gctk}{GCTk\xspace}
+\newcommand{\mmtk}{MMTk\xspace}
+\newcommand{\jikes}{Jikes RVM\xspace}
+\newcommand{\jikesrvm}{\jikes\xspace}
+\newcommand{\jala}{Jalape\~{n}o\xspace}
+\newcommand{\jalapeno}{Jalape\~{n}o\xspace}
+\newcommand{\specjvm}{SPEC JVM\xspace}
+\newcommand{\jess}{\textsf{\_202\_jess}\xspace}
+\newcommand{\raytrace}{\textsf{\_205\_raytrace}\xspace}
+\newcommand{\db}{\textsf{\_209\_db}\xspace}
+\newcommand{\javac}{\textsf{\_213\_javac}\xspace}
+\newcommand{\jack}{\textsf{\_228\_jack}\xspace}
+\newcommand{\compress}{\textsf{\_201\_compress}\xspace}
+\newcommand{\mpegaudio}{\textsf{\_222\_mpegaudio}\xspace}
+\newcommand{\mtrt}{\textsf{\_227\_mtrt}\xspace}
+\newcommand{\jbb}{\textsf{pseudojbb}\xspace}
+% =========================================
+\newcommand{\dacapo}{\textsf{DaCapo}\xspace}
+\newcommand{\dacapover}{\textsf{DaCapo b.050224}\xspace}
+\newcommand{\antlr}{\textsf{antlr}\xspace}
+\newcommand{\bloat}{\textsf{bloat}\xspace}
+\newcommand{\chart}{\textsf{chart}\xspace}
+\newcommand{\eclipse}{\textsf{eclipse}\xspace}
+\newcommand{\fop}{\textsf{fop}\xspace}
+\newcommand{\hsqldb}{\textsf{hsqldb}\xspace}
+\newcommand{\jython}{\textsf{jython}\xspace}
+\newcommand{\luindex}{\textsf{luindex}\xspace}
+\newcommand{\lusearch}{\textsf{lusearch}\xspace}
+\newcommand{\pmd}{\textsf{pmd}\xspace}
+\newcommand{\ps}{\textsf{ps}\xspace}
+\newcommand{\xalan}{\textsf{xalan}\xspace}
+\newcommand{\psfun}{\textsf{ps-fun}\xspace}
+\newcommand{\ipsixql}{\textsf{ipsixql}\xspace}
+\newcommand{\Ginseng}{{\sc Ginseng}\xspace}
+\newcommand{\system}{\textsc{Review Assist}} 
+% =========================================
+\newcommand{\fixme} [1] {\textcolor{red}{{\it FIXME}: #1}}
+\newcommand{\factfont}[1]{\scriptsize{{{#1}}}\normalsize}
+\newcommand{\codefont}[1]{\footnotesize{\texttt{#1}}\normalsize}
+\newcommand{\sydit}{\small \sc Sydit}
+\newcommand{\reffinder}{\small \sc Ref-Finder}
+\newcommand{\iberry}{\small \sc Iberry}
+% =========================================
+% misc
+% =========================================
+\newcommand{\fix}[2]{\textbf{#1 asks:~\emph{ #2}}}
+\newcommand{\todo}[1]{\textcolor{red}{TODO: {#1}}}
+\newcommand{\ignore}[1]{}
+\newcommand{\mccenter}[1]{\multicolumn{1}{c|}{#1}}
+\newcommand{\cmark}{\ding{51}}%
+% =========================================
+% spacing
+% =========================================
+%\clubpenalty 10000
+%\widowpenalty 10000
+%\def\topfraction{0.9}
+%\def\bottomfraction{0.9}
+%\def\textfraction{0.1}
+%\newcommand{\snglespace}{\renewcommand{\baselinestretch}{1.00}\small\normalsize}
+%\newcommand{\dblespace}{\renewcommand{\baselinestretch}{1.5}\small\normalsize}
+%\newcommand{\tight}{\renewcommand{\baselinestretch}{1.10}\small\normalsize}
+%\newcommand{\dense}{\renewcommand{\baselinestretch}{-.5in}\small\normalsize}
+%\renewcommand{\subfigbottomskip}{0.25ex}
+%\renewcommand{\subfigcapskip}{0ex}
+
+% =========================================
+% margins
+% =========================================
+%\topmargin -0.1truein
+%\textheight 9truein
+%\oddsidemargin .25truein
+%\evensidemargin .25truein
+%\textwidth 6truein
+
+% =========================================
+% sectioning commands See Latex Companion, pp24-30 for details
+% =========================================
+\setcounter{secnumdepth}{2}
+\makeatletter
+%\parskip=0pt
+\renewcommand\section{\@startsection{section}
+        {1}%    level
+        {\z@}%  indent
+        {-2ex}% beforeskip
+        {.5ex}% afterskip
+        {\normalfont\large\bfseries\parskip=0pt}}% style
+\renewcommand\subsection{\@startsection{subsection}
+        {2}%    level
+        {\z@}%  indent
+        {-1ex}% beforeskip
+        {.2ex}% afterskip
+        {\normalfont\normalsize\bfseries\parskip=0pt}}
+\renewcommand\subsubsection{\@startsection{subsubsection}%
+        {3}%    level
+        {0em}%  indent
+        {1ex}%  beforeskip
+        {-.5em}% afterskip
+        {\normalfont\normalsize\bfseries\parskip=0pt}}% style
+% The following will generate compact para headings
+\renewcommand\paragraph{\@startsection{paragraph}%
+        {4}%    level
+        {0em}%  indent
+        {.5ex}%  beforeskip
+        {-.5em}% afterskip
+        {\normalfont\normalsize\bfseries\parskip=0pt}}% style
+\setlength\partopsep{0pt}
+\setlength\parskip{1ex}
+\setlength\parindent{0pt}
+\makeatother
+
+% =========================================
+% listings config
+% =========================================
+%\lstloadlanguages{java} % set Java as the default language
+%\lstset{
+%  labelstyle=\tiny,
+%  labelstep=1,
+%  labelsep=5pt,
+%  language=java,                         % the language
+%%  basicstyle=\footnotesize\ttfamily,     % the basic font family to use
+%  basicstyle=\scriptsize\ttfamily,     % the basic font family to use
+%  commentstyle=\scriptsize\it\ttfamily,% the font for comments
+%  morekeywords={ADDRESS,Object}
+%}
+%\newcommand{\textjava}[1]{{\lstset{basicstyle=\tiny\ttfamily}\lstinline@#1@}}

@@ -1,0 +1,24 @@
+% !TEX root = ../project-firebugs.tex
+% ================================================= 
+% motivating example.
+% ================================================= 
+\begin{figure}[!h]
+% 1st code example.
+\begin{lstlisting}[style=MyJavaSmallStyle] 
+public void processKeyEvent(KeyEvent evt, int from) {
+    Event focusKeyTyped, focusKeyPressed;
+    switch(evt.getID()) {
+    case Event.KEY_TYPED: 
+-   @if(inputHandler.isActive() && from != VK_CANCEL) { .. @
+-     @focusKeyTyped = evt.getEvent();@
+-     @..}@
++   focusKeyTyped = processEvent(from, focusKeyTyped);
+
+\end{lstlisting}
+\vspace{-.1in}
+\begin{scriptsize}(a) Add caption.\end{scriptsize}
+% ================================================= 
+\caption{Sample code examples. Some regions are highlighted, deleted code is marked with `-' and added code marked with `+'.}
+\label{fig:motiExample}
+% ================================================= 
+\end{figure}
