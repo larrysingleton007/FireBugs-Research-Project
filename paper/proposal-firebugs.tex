@@ -102,8 +102,30 @@ To apply a repair patch to a buggy program, {\system} incorporates an approach o
 
 Due to time constraints, our work will be limited to programs written in the Java programming language. Java was selected due to its widespread use in both web and mobile applications, and embedded systems. Such applications and systems have been common targets of attacks as they are easy to access through the Internet. Furthermore, Java's static type system makes it easier for tools to identify vulnerability-inducing behavior by simply analyzing the code. 
 
+
+% =================================================
+\subsubsection{Evaluation Plan}
+\label{sec:experiment}
+% =================================================
+
+To evaluate the effectiveness of this tool, we make use of existing open source projects as our testbed. An example of such a system is Apache Tomcat application server (Apache Tomcat), in which a number of vulnerabilities have been uncovered over the years. Open source projects maintain a public repository that contains: 
+\begin{itemize}
+\item
+A history of all code modifications so that previous versions can be reconstructed. 
+\item
+A defect tracking system that lists all bugs and vulnerabilities reported and fixed. This makes it possible to identify when professional software developers have patched such problems.
+\end{itemize}
+
+Our overall strategy is to identify, collect, and analyze a corpus of such project repositories. For each project, we identify a subset of code modifications where vulnerabilities have been fixed. For each vulnerability, we extract two versions of the system, $V_1$ and $V_2$, representing the versions of the code before and after the vulnerability was fixed, respectively. We then analyze $V_1$ and apply our generated patch to it, creating a new version $V_g$. The behavior of $V_g$ is compared to $V_2$ to verify that the vulnerability in $V_1$ has been fixed in identical manner. The behavior can be compared by running tests which are typically included in the project repository. For fixes where tests are not available, they can be created using existing test generators such as Randoop~\cite{pacheco2007randoop}. 
+
 % ==================================================
-\begin{table}[!b]
+\subsubsection{Timetable}
+% ==================================================
+Table~\ref{tb:timetable} shows the timetable for the proposed research from February to June in 2019.
+
+
+% ==================================================
+\begin{table}[t]
 \begin{tabular}{@{}p{.86in}|p{5.3in}@{}}
 {\textbf{Interval}} & {\textbf{Activity (February -- June 2019)}}\\\midrule
 %\multirow{3}{*}
@@ -131,26 +153,6 @@ Due to time constraints, our work will be limited to programs written in the Jav
 \end{table}
 % ==================================================
 
-
-% =================================================
-\subsubsection{Evaluation Plan}
-\label{sec:experiment}
-% =================================================
-
-To evaluate the effectiveness of this tool, we make use of existing open source projects as our testbed. An example of such a system is Apache Tomcat application server (Apache Tomcat), in which a number of vulnerabilities have been uncovered over the years. Open source projects maintain a public repository that contains: 
-\begin{itemize}
-\item
-A history of all code modifications so that previous versions can be reconstructed. 
-\item
-A defect tracking system that lists all bugs and vulnerabilities reported and fixed. This makes it possible to identify when professional software developers have patched such problems.
-\end{itemize}
-
-Our overall strategy is to identify, collect, and analyze a corpus of such project repositories. For each project, we identify a subset of code modifications where vulnerabilities have been fixed. For each vulnerability, we extract two versions of the system, $V_1$ and $V_2$, representing the versions of the code before and after the vulnerability was fixed, respectively. We then analyze $V_1$ and apply our generated patch to it, creating a new version $V_g$. The behavior of $V_g$ is compared to $V_2$ to verify that the vulnerability in $V_1$ has been fixed in identical manner. The behavior can be compared by running tests which are typically included in the project repository. For fixes where tests are not available, they can be created using existing test generators such as Randoop~\cite{pacheco2007randoop}. 
-
-% ==================================================
-\subsubsection{Timetable}
-% ==================================================
-Table~\ref{tb:timetable} shows the timetable for the proposed research from February to June in 2019.
 
 % ==================================================
 \subsection{Products and Dissemination Plan}
@@ -186,4 +188,170 @@ Funds will be used to hire a Computer Science graduate student as an hourly work
 %\balance
 \bibliographystyle{abbrv}
 \bibliography{bib/mainbib.bib}
+
+
+% ==================================================
+\section{How the Project Builds Capacity}
+% ==================================================
+
+% ==================================================
+\subsection{How Funding will Expand Capacity for Research}
+% ==================================================
+This project is intended to start a collaboration between three faculty members in the College of Information Science and Technology:
+
+Prof. Rui Zhao will be responsible for identifying common vulnerability patterns and their fixes. This work benefits his research in vulnerability exploration and its automatic fixing as well as program analysis techniques.
+
+Prof. Myoungkyu Song will be responsible for vulnerable code analysis and dynamic patch weaving. This work benefits his research in program analysis, code pattern search, and automatic code generation.
+
+Prof. Harvey Siy will be responsible for tool evaluation and assist with template creation. This work benefits his research in maintaining legacy software systems.
+
+Our past research are all related to the improvement of software dependability, including maintainability, quality, and security. The synergy resulting from combining our expertise will enable us to produce outcomes that none of us can achieve alone, and can lead to larger projects as described below.
+
+% ==================================================
+\subsection{Future Proposals}
+% ==================================================
+The expected outcome of this project is the creation of a tool for automatic generation and application of patches to common security bugs. This is a starting point for a bigger project that seeks to further automate the vulnerability remediation workflow and expand the range of programs that can be analyzed and fixed. 
+
+Our tool assumes that the detection of vulnerabilities is performed by a separate analyzer. Vulnerability detection tools have been in wide use, though a common drawback is that they produce too many false positives. A long term goal is to expand our work to include our own detector geared to find precisely the types of vulnerabilities we can fix. 
+
+Due to time constraints, our work is limited to programs written in the Java programming language. Another long term goal is to expand the work to dynamic programming languages such as Javascript. Dynamically typed languages such as Javascript are more complex to analyze from source code alone since most of the interesting behavior that could lead to vulnerabilities can only be detected by running the program.
+
+% ==================================================
+\subsection{External Funding Sources}
+% ==================================================
+A proposal that includes the extensions discussed in the previous section will be submitted to the National Science Foundation's Secure and Trustworthy Cyberspace (SaTC) program next year. SaTC is NSF's main program for funding cybersecurity research, thus software vulnerability detection and remediation is a central topic in such solicitations.
+
+
+% ==================================================
+\section{Prior and Current Support}
+% ==================================================
+Rui Zhao, Principal Investigator, ``A Security Investigation on the Android Permission Bypass'', Nebraska Research Initiative (NRI), 2018-2021, \$299,537.
+
+Rui Zhao, Principal Investigator, ``Investigation of Android Permission Bypass Threat'', UNO University Committee on Research and Creative Activity (UCRCA), 2018-2018, \$5,000.
+
+Myoungkyu Song, Principal Investigator, ``CAREER: Tool Support for Applying Refactorings and Validating Refactoring Changes in Evolving Software'', NSF, Division of Computing and Communication Foundations, Software and Hardware Foundations (SHF), \$417K, Pending.
+
+Harvey Siy, Principal Investigator, ``Strategic Problem-based Approach to Rouse Computer Science (SPARCS)'', NSF Division of Education and Human Resources (EHR), 2015-2019, \$1.1M.
+
+
+% ==================================================
+\section{Abbreviated Current Vita}
+% ==================================================
+
+\subsection{Rui Zhao}
+
+\begin{enumerate}
+\item Name: Rui Zhao
+
+\item Academic Rank: Assistant Professor
+
+\item Educational Background:
+\begin{description}
+\item[Ph.D.] Colorado School of Mines, Computer Science, 2016.
+\item[M.E.] Xidian University, Control Science and Engineering, 2008.
+\item[B.E.] Xidian University, Information Countermeasures Technology, 2004.
+\end{description}
+
+\item Professional Experience:
+\begin{description}
+\item[2017-present] Assistant Professor of Cybersecurity, University of Nebraska at Omaha
+\item[2017] Adjunct Faculty, Department of Computer Science, Colorado School of Mines
+\item[2015-2016] Research Assistant, Department of Computer Science, Colorado School of Mines
+\item[2015-2015] Summer Research Internship, NEC Laboratories America, Inc.
+\item[2011-2015] Research Assistant, Department of Computer Science, University of Colorado Colorado Springs
+\item[2008-2011] System Engineer, ZTE Co.
+\end{description}
+
+
+\item Publications (recent and relevant):
+\begin{enumerate}
+\item Rui Zhao, Chuan Yue, and Qing Yi, ``Automatic Detection of Information Leakage Vulnerabilities in Browser Extensions,'' \textit{Proceedings of the International World Wide Web Conference (WWW 2015)}. 
+
+\item Rui Zhao, Chuan Yue, and Qi Han, ``Sensor-based Mobile Web Cross-site Input Inference Attacks and Defenses'', \textit{IEEE Transactions on Information Forensics and Security (TIFS 2018)}. 
+
+\item Rui Zhao, Samantha John, Stacy Karas, Cara Bussell, Jennifer Roberts, Daniel Six, Brandon Gavett, and Chuan Yue, ``Design and Evaluation of the Highly Insidious Extreme Phishing Attacks,'' \textit{Journal of Computers & Security (COMPSEC 2017)}, Elsevier, 70: 634--647. 
+
+\item Rui Zhao, Chuan Yue, Byungchul Tak, and Chunqiang Tang, ``SafeSky: A Secure Cloud Storage Middleware for End-user Applications,'' \textit{Proceedings of the Symposium on Reliable Distributed Systems (SRDS 2015)}. 
+
+\item Rui Zhao and Chuan Yue, ``Toward A Secure and Usable Cloud-based Password Manager for Web Browsers,'' \textit{Journal of Computers & Security (COMPSEC 2014)}, Elsevier, 46(3): 32--47, 2014. 
+\end{enumerate}
+
+\end{enumerate}
+
+
+\subsection{Myoungkyu Song}
+
+\begin{enumerate}
+\item Name: Myoungkyu Song
+
+\item Academic Rank: Assistant Professor
+
+\item Educational Background:
+\begin{description}
+\item[Ph.D.]  Virginia Tech, Computer Science, 2013.
+\item[M.S.]  Virginia Tech, Computer Science, 2009.
+\item[B.S.]  Virginia Tech, Computer Science, 2001.
+\end{description}
+
+\item Professional Experience:
+\begin{description}
+\item[2015-present] Assistant Professor, Computer Science, University of Nebraska at Omaha
+\item[2013-2015]  Postdoctoral Researcher, Computer Science, University of Texas at Austin
+\item[2008-2013] Research Assistant, Computer Science, Virginia Tech
+\item[2004-2007] Software Engineer, Mobile Communication, LG Electronics, Inc.
+\item[2002-2004] Software Engineer, Network Systems, Samsung Electronics, Inc.
+\end{description}
+
+\item Publications (recent and relevant):
+\begin{enumerate}
+\item Alves, Everton LG, Myoungkyu Song, Tiago Massoni, Patricia DL Machado, and Miryung Kim. ``Refactoring Inspection Support for Manual Refactoring Edits,'' \textit{IEEE Transactions on Software Engineering (TSE 2018)}, 44(4): 365--383.
+
+\item Zhiyuan Chen, Hai-Feng Guo, and Myoungkyu Song, ``Improving Regression Test Efficiency with an Awareness of Refactoring Changes,'' \textit{Journal of Information and Software Technology (JIST 2018)}, 103: 174--187.
+
+\item Zhang, Tianyi, Myoungkyu Song, Joseph Pinedo, and Miryung Kim. ``Interactive Code Review for Systematic Changes.'' \textit{Proceedings of the 37th International Conference on Software Engineering (ICSE 2015)}, pp.111--122.
+
+\item Zhiyuan Chen, Young‐Woo Kwon, and Myoungkyu Song, ``Clone Refactoring Inspection by Summarizing Clone Refactorings and Detecting Inconsistent Changes during Software Evolution,'' \textit{Journal of Software: Evolution and Process (JSEP 2018)}, e1951.
+
+\item Myoungkyu Song, and Eli Tilevich. ``Systematic Adaptation of Dynamically Generated Source Code via Domain-Specific Examples,'' \textit{Journal of IET Software (JIET 2018)}, 12(2): 112--119.
+\end{enumerate}
+
+\end{enumerate}
+
+\subsection{Harvey Siy}
+
+\begin{enumerate}
+\item Name: Harvey Siy
+
+\item Academic Rank: Associate Professor
+
+\item Educational Background:
+\begin{description}
+\item[Ph.D.]  University of Maryland-College Park, Computer Science, 1996.
+\item[M.S.]  University of Maryland-College Park, Computer Science, 1994.
+\item[B.S.]  University of the Philippines, Computer Science, 1989.
+\end{description}
+
+\item Professional Experience:
+\begin{description}
+\item[2011-present] Associate Professor, Computer Science, University of Nebraska at Omaha
+\item[2005-2011] Assistant Professor, Computer Science, University of Nebraska at Omaha
+\item[1996-2005] Member of Technical Staff, Bell Labs/Lucent Technologies
+\item[1994]  Summer Intern, Bell Labs/Lucent Technologies
+\item[1992-1996] Research Assistant, Computer Science, University of Maryland-College Park
+\item[1991-1992] Instructor, Computer Science, University of the Philippines
+\end{description}
+
+\item Publications (recent and relevant):
+\begin{enumerate}
+\item Mandal, Sayonnha, Robin Gandhi, and Harvey Siy. ``Semantic web representations for reasoning about applicability and satisfiability of federal regulations for information security.'' \textit{International Workshop on Requirements Engineering and Law (RELAW 2015)}, pp.1--9.
+
+\item Gandhi, Robin A., Keesha Crosby, Harvey P. Siy, and Sayonnha Mandal. ``Gauging the Impact of FISMA on Software Security.'' \textit{IEEE Computer}, 2014, 47(9): 103--107.
+
+\item Wu, Yan, Robin Gandhi, and Harvey Siy. ``Semi-Automatic Annotation of Natural Language Vulnerability Reports.'' \textit{International Journal of Secure Software Engineering (IJSSE 2013)}, 4(3): 18--41.
+
+\item Gandhi, Robin A., Harvey Siy, and Yan Wu. ``Studying software vulnerabilities.'' \textit{Crosstalk: The Journal of Defense Software Engineering}, 2010, pp.16--20.
+\end{enumerate}
+
+\end{enumerate}
+
 \end{document}
