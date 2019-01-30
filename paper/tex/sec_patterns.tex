@@ -13,7 +13,8 @@ Based on these requirements, {\system} focuses on the fix of two categories of c
 weak cryptographic algorithms and weak parameter values used in them.
 The first category contains four types of misuses on the selection of weak encryption algorithms,
 weak hash function, weak random number generator, and weak password-based encryption algorithms as shown in Table\ref{tb:weakalgo}.
-Within all the symmetric encryption algorithms provided by the \ll{javax.crypto} library, we categorize the AES CTR mode as weak because all NIST-approved block cipher modes of operations involve feedback~\cite{Stallings_CNS_2013},
+In this project, we only consider the basic cipher algorithms.
+Within all basic encryption algorithms provided by the \ll{javax.crypto} library, we categorize the AES CTR mode as weak because all NIST-approved block cipher modes of operations involve feedback~\cite{Stallings_CNS_2013},
 and the Blowfish algorithm as weak because it was proved to be vulnerable to birthday attack~\cite{Bhargavan_CCS_2016}.
 Although RC4 has been criticized for its security, in essence, the problem is not with RC4 itself but the way how the keys are generated for using RC4~\cite{Stallings_CNS_2013}.
 In terms of algorithms for the password-based encryption (PBE), password-based key derivation function 1 (PBKDF1) algorithm was no longer recommended~\cite{RFC2898}.
@@ -45,6 +46,8 @@ and its Mode            & AES       & AES-CBC \\
                         & AES-CTR   & AES-OFB \\
                         & Blowfish  & AES-CCM \\
                         &           & AES-GCM \\
+                        &           & RSA \\
+                        &           & Elliptic Curve \\
                         & RC2       & RC4, RC5 \\
 \midrule
 Hash Function   & MD2, MD5  & HMAC \\
