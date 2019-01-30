@@ -1,0 +1,13 @@
+% !TEX root = ../project-firebugs.tex
+% =================================================
+\section{Experimentation and Preliminary Results}
+\label{sec:experiment}
+% =================================================
+
+To evaluate the effectiveness of our tool, we use existing open source projects, such as {\totalRepositories} Android app repositories where {\numSubjectApp} apps use \ll{javax.crypto} APIs to implement their security features. 
+%An example of such a system is Apache Tomcat application server (Apache Tomcat), in which 
+In these subject Android apps, a number of vulnerabilities have been uncovered over the years. Open source projects maintain a public repository that contains: 
+A history of all code modifications so that previous versions can be reconstructed. 
+A defect tracking system that lists all bugs and vulnerabilities reported and fixed. This makes it possible to identify when professional software developers have patched such problems.
+
+Our overall strategy is to identify, collect, and analyze a corpus of such project repositories. For each project, we identify a subset of code modifications where vulnerabilities have been fixed. For each vulnerability, we extract two versions of the system, V1 and V2, representing the versions of the code before and after the vulnerability was fixed, respectively. We then analyze V1 and apply our generated patch to it, creating a new version Vg. The behavior of Vg is compared to V2 to verify that the vulnerability in V1 has been fixed in identical manner. The behavior can be compared by running tests which are typically included in the project repository. For fixes where tests are not available, they can be created using existing test generators such as Randoop. 
