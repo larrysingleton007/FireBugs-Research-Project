@@ -27,20 +27,18 @@ The secure manner should be using at least 128-bit, pseudo-randomly generated or
 \end{itemize}
 
 In Figure\ref{fig:motiExample}, we show a cryptographic misuse example which contains both weak encryption algorithms and the weak key value.
-At line 4, an encryption key $key$ is generated from a secret string $secret$.
-At line 6, an AES-ECB encryption algorithm is initialized.
-From line 8 to 9, the $plaintext$ is encrypted by AES-ECB with the $key$.
-From line 11 to 13, a SHA-1 hash function is used to obtain the hash value form the $plaintext$.
+An encryption key $key$ is generated from a secret string $secret$ at line 4. 
+An AES-ECB encryption algorithm is initialized at line 6. 
+The $plaintext$ is encrypted by AES-ECB with the $key$ at lines 8 and 9. 
+A SHA-1 hash function is used to obtain the hash value form the $plaintext$ at lines  11--13.
 Based on our specification of cryptographic misuse shown above, 
-this code example has used the weak ECB mode of AES encryption algorithm at line 6 and the weak SHA-1 hash function at line 11,
-and has used a constant value for the key at line 1.
+this code example uses (1) the weak ECB mode of AES encryption algorithm at line 6,  (2) the weak SHA-1 hash function at line 11, and  (3) a constant value for the key at line 1.
 
+% ================================================= 
 \begin{table}[!t]
 \centering
 \begin{tabular}{@{}lll@{}}
-\hline
-   & Weak & Strong \\ 
-\hline
+   & Weak & Strong \\\midrule 
 Encryption Algorithm    & DES       & 3-DES \\
 and its Mode            & AES       & AES-CBC \\
                         & AES-ECB   & AES-CFB \\
@@ -48,20 +46,21 @@ and its Mode            & AES       & AES-CBC \\
                         & Blowfish  & AES-CCM \\
                         &           & AES-GCM \\
                         & RC2       & RC4, RC5 \\
-\hline
+\midrule
 Hash Function   & MD2, MD5  & HMAC \\
                 & SHA-1     & SHA-2 \\
                 &           & SHA-3 \\
-\hline
+\midrule
 Random Number   &   & TRNG \\
 Generator       &   & PRNG \\
-\hline
+\midrule
 Password-Based  & PBKDF1 & PBKDF2 \\
 Encryption      &       & \\
 \end{tabular}
 \caption{Selection of Cryptographic Algorithms}
 \label{tb:weakalgo}
 \end{table}
+% ================================================= 
 
 % ================================================= 
 \begin{figure}[!h]
