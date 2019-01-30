@@ -23,7 +23,7 @@ Security is often a critical problem in software systems. The consequences of th
 %
 In the evaluation, we investigated {\totalRepositories} Android app repositories to apply our approach to {\numSubjectApp} subject projects that use \ll{javax.crypto} APIs.
 %
-Our automated approach reduces software maintenance burdens of the number of outstanding software defects exceeding available resources, and security patterns have a positive impact on software quality by disseminating correlated sets of best security design practices and knowledge.
+The vision of our automated approach is to reduce software maintenance burdens of the number of outstanding software defects exceeding available resources. Our ultimate vision is to design more security patterns that have a positive impact on software quality by disseminating correlated sets of best security design practices and knowledge.
 \end{abstract}
 
 % =================================================
@@ -86,10 +86,6 @@ and (3) we have established a thorough evaluation plan for our experimental anal
 \input{tex/sec_patterns.tex}
 % =================================================
 
-% =================================================
-\input{tex/tb_subject_app_size.tex}
-% =================================================
-
 % ================================================= 
 \subsection{Security Bug Detection and Repair Patch Generation}
 % ================================================= 
@@ -109,8 +105,11 @@ and (3) we have established a thorough evaluation plan for our experimental anal
 \section{Conclusion}
 \label{sec:conclusion}
 % ==================================================
-
-
+Security failures often cause crucial issues in software systems. Isolating security faults in software is challenging and inspecting legacy systems to find security bugs is even more difficult. This paper presents {\system}  to find and repair security bugs based on {\numPatterns} common security patterns.
+%
+In the evaluation, we investigated {\totalRepositories} Android app repositories to apply our approach to {\numSubjectApp} subject projects that use \ll{javax.crypto} APIs.
+%
+Our vision is to provide tool-assisted capabilities to automatically reduces software maintenance burdens of the number of outstanding software defects exceeding available resources. Our ultimate goal is to design more security patterns that have a positive impact on software quality by disseminating correlated sets of best security design practices and knowledge.
 %\balance
 \bibliographystyle{unsrt}%abbrv}
 \bibliography{bib/mainbib.bib}

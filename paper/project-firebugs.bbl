@@ -127,6 +127,11 @@ Steven Arzt, Sarah Nadi, Karim Ali, Eric Bodden, Sebastian Erdweg, and Mira
   New Paradigms, and Reflections on Programming and Software (Onward!)}, pages
   1--13, 2015.
 
+\bibitem{filman2004aspect}
+Robert Filman, Tzilla Elrad, Siobh{\'a}n Clarke, and Mehmet Ak{\c{s}}it.
+\newblock {\em Aspect-oriented software development}.
+\newblock Addison-Wesley Professional, 2004.
+
 \bibitem{Stallings_CNS_2013}
 William Stallings.
 \newblock {\em Cryptography and Network Security: Principles and Practice}.
@@ -150,9 +155,11 @@ Xiaoxia Ren, Ophelia~C Chesley, and Barbara~G Ryder.
 \newblock {\em IEEE transactions on software engineering}, 32(9):718--732,
   2006.
 
-\bibitem{filman2004aspect}
-Robert Filman, Tzilla Elrad, Siobh{\'a}n Clarke, and Mehmet Ak{\c{s}}it.
-\newblock {\em Aspect-oriented software development}.
-\newblock Addison-Wesley Professional, 2004.
+\bibitem{pacheco2007randoop}
+Carlos Pacheco and Michael~D Ernst.
+\newblock Randoop: feedback-directed random testing for java.
+\newblock In {\em Companion to the 22nd ACM SIGPLAN conference on
+  Object-oriented programming systems and applications companion}, pages
+  815--816. ACM, 2007.
 
 \end{thebibliography}
