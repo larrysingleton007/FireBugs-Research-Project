@@ -1,0 +1,63 @@
+% !TEX root = ../project-firebugs.tex
+% =================================================
+\section{Related Work}
+% =================================================
+
+%\subsection{Security of Legacy Systems}
+%Legacy systems refer to software-controlled systems that have been maintained and in use for a long period of time. In many cases, security was not a primary concern when these systems were first developed. Vulnerabilities may lay dormant for a long time before they are discovered~\cite{clark2010familiarity}. Vulnerabilities also tend to be introduced in more complex code that is constantly being changed~\cite{shin2011evaluating}. 
+
+\subsection{Encryption-related Security Problems}
+Of the many types of vulnerabilities commonly encountered, encryption-related problems appear to be prevalent. Lazar et al.~\cite{Lazar:2014:WCS} analyzed a sample of application bugs from the nationally curated Common Vulnerabilities and Exposures (CVE) database and found that 83\% are caused by the misuse of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} found that it is hard for developers, who lack of domain knowledge in cryptography, to determine the correct way to use Java cryptographic APIs, which are too complex to use. In Section~\ref{sec:patterns}, we classify essential strengths and weaknesses of cryptographic libraries.
+
+
+\begin{table}[t]
+\footnotesize
+%\begin{tabular}{|p{1in}|p{0.4in}|p{0.4in}|p{0.4in}|p{0.4in}|}
+\begin{tabular}{|>{\raggedright}p{1.5in}<{}|p{0.4in}|p{0.4in}|p{0.4in}|}
+\hline
+{\bf Misuse Pattern}	& {\bf iCrypto-Tracer \cite{li2014:iCryptoTracer}}	& {\bf Crypto-Lint \cite{Egele:2013:ESC}}	& {\bf Crypto Misuse Analyzer \cite{Shuai:2014:Modelling}} \\
+\hline
+ECB mode	& $\surd$	& $\surd$	& $\surd$	\\
+\hline
+risky or broken symmetric encryption algorithm 	& 	& 	& $\surd$	\\
+\hline
+RSA algorithm without OAEP	& 	& 	& $\surd$	\\
+\hline
+reversible one-way hash	& 	& 	& $\surd$	\\
+\hline
+non-random IV for CBC encryption	& $\surd$	& $\surd$	& $\surd$	\\
+\hline
+constant encryption keys	& $\surd$	& $\surd$	& 	\\
+\hline
+static seeds for SecureRandom	& 	& $\surd$	& 	\\
+\hline
+insufficient key length	& 	& 	& $\surd$	\\
+\hline
+reusing same cryptographic key	& 	& 	& $\surd$	\\
+\hline
+constant salts for PBE	& 	& $\surd$	& 	\\
+\hline
+fewer than 1000 interations for PBE	& 	& $\surd$	& 	\\
+\hline
+\end{tabular}
+\caption{Encryption misuse patterns detected by existing tools.}
+\label{tb:misuse-patterns}
+\end{table}
+
+\subsection{Software Vulnerability Patterns}
+Several tools have been shown to be effective at detecting cryptographic vulnerabilities by finding common patterns in the code and its execution, see Table~\ref{tb:misuse-patterns}. For example, iCryptoTracer~\cite{li2014:iCryptoTracer} uses static analysis techniques to identify crucial cryptographic APIs and analyzes the runtime logs to trace the use of cryptographic APIs in three patterns in iOS applications. Of 98 applications diagnosed by iCryptoTracer, 64 contain security flaws caused by cryptographic misuse. CryptoLint~\cite{Egele:2013:ESC} is a lightweight static analysis tool for identifying cryptographic misuse in Android apps based on seven misuse patterns. In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately. Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} combines static and dynamic analysis techniques to monitor the cryptographic APIs invoked in Android applications and then determine if there is any cryptographic misuse based on 13 misuse patterns. In 45 applications, the tool found 40 applications had misused cryptographic APIs. In our paper, we investigated {\totalRepositories} repositories to analyze {\numSubjectApp} Android apps as to whether they had misused \ll{javax.crypto} APIs for their security implementations. 
+
+\subsection{Automatic Detection and Program Repair}
+%Developers typically address each new vulnerabilities relying on the penetrate-and-patch approach. However, they are hard to anticipate new security vulnerabilities that are constantly unraveled~\cite{hafiz2012growing}. To cope with this shortcoming, {\system} allows developers to systematically specify declarative expressions in a repair template for either old and new vulnerabilities. It then searches for vulnerable program locations based on the template, and automatically generate repair patches for detected security bugs. To provide correctness, safety, and security guarantees, relevant regression tests are selectively executed achieving significant savings in time~\cite{gligoric2015practical}. To fix a deployed buggy program, a patch is weaved dynamically at runtime by avoiding recompilation or restart of the application~\cite{popovici2002dynamic}.
+
+%Although existing program repair approaches~\cite{genprog:tse2012,kim2013automatic} showed the promising results, they have inherent limitations; their algorithms rely on random program generation possibly producing nonsensical patches, and the techniques often repair minor or rare bugs that are only academic interest. In contrast to these approaches, {\system} enables applications to safely recover from or avoid common security bugs or attacks to complete the original mission. Also, it helps developers understand patches correctly, address defects safely, and maintain software securely.
+
+The closest existing work is CDRep~\cite{Ma:2016:CDRep}, a static analysis tool that searches and fixes cryptographic misuse in Android apps with seven rules from Egele et. al's work~\cite{Egele:2013:ESC}, most of which are related to the use of constant values. CDRep repaired vulnerabilities by manually created templates. Different from CDRep, {\system} processes the values weakly generated by problematic pseudorandom number generators besides the constant ones. In contrast to CDRep that only focuses on bytecode, our approach allows developers to interactively inspect the code changes for understanding repaired locations and debugging the root cause of vulnerabilities~\cite{rigby2013convergent, tao2012software}. {\system} is designed to provide the code inspection support during maintenance activities for code reviews by extracting edits~\cite{fluri2007change} of bug-fixing changes, analyzing the impact and risk of the changes.
+
+Arzt et al. ~\cite{Arzt:2015:TSI} proposed an automatic program generation tool, OpenCCE to guide adequate uses of cryptographic APIs. OpenCCE generates code for securely using cryptographic APIs in a program, and it also validates code that uses cryptography based on user's specifications by answering high-level questions. In contrast, {\system} focuses on isolating security bugs and generating {\it safe} repair patches by regression testing.
+
+
+
+
+
+

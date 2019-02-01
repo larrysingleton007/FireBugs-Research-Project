@@ -4,6 +4,7 @@
 % Double-spaced with one-inch margins, 12-point font size
 % =================================================
 \documentclass[12pt]{article}
+\usepackage{floatrow}
 % =================================================
 \newcommand*{\UCRCA}{}%
 \input{./tex/macro}
@@ -26,7 +27,7 @@
 % =================================================
 \subsection{Abstract}
 % =================================================
-Security is a critical software problem. The consequences of the failure lead to substantial economic loss or cause extensive environmental damage~\cite{ashford2018}. Developing secure software is challenging, retrofitting existing systems to introduce security is even harder. We propose an automated approach to repairing defects causing security vulnerabilities. To locate and fix security bugs, we will apply security patterns that are reusable solutions comprising large amounts of software design experience in many different situations. Our automated approach will reduce software maintenance burdens of the number of outstanding software defects exceeding available resources, and security patterns will have a positive impact on software quality by disseminating correlated sets of best security design practices and knowledge~\cite{hafiz2007organizing}.
+Security is a critical software problem. The consequences of failure lead to substantial economic loss or cause extensive environmental damage~\cite{ashford2018}. Developing secure software is challenging; retrofitting existing systems to introduce security is even harder. We propose an automated approach to repairing defects causing security vulnerabilities. To locate and fix security bugs, we will apply security patterns that are reusable solutions comprising large amounts of software design experience in many different situations. Our automated approach will reduce software maintenance burdens of the number of outstanding software defects exceeding available resources, and security patterns will have a positive impact on software quality by disseminating correlated sets of best security design practices and knowledge~\cite{hafiz2007organizing}.
 
 % =================================================
 \subsection{Purpose}
@@ -35,7 +36,7 @@ Developing and maintaining secure software is a difficult undertaking. Many soft
 
 Therefore, there is a need to repair these systems by detecting and patching the vulnerabilities. An automated approach is needed to cope with the scale of the work involved in repairing a large number of such systems.
 
-In this proposal, we propose an automated approach for {\systemName} ({\system}). Our approach leverages security patterns~\cite{hafiz2007organizing} to generate a repair patch automatically which is dynamically adapted into detected vulnerabilities at runtime.
+We propose an automated approach for {\systemName} ({\system}). Our approach leverages security patterns~\cite{hafiz2007organizing} to generate a repair patch automatically, which is dynamically adapted into detected vulnerabilities at runtime.
 
 
 % =================================================
@@ -47,7 +48,7 @@ In this proposal, we propose an automated approach for {\systemName} ({\system})
 %As people use mobile applications for important purposes such as banking and health monitoring, the security of such systems is critical. 
 
 \subsubsection{Encryption-related Security Problems}
-Of the many types of vulnerabilities commonly encountered, encryption-related problems appear to be prevalent. Lazar, et al.~\cite{Lazar:2014:WCS} analyzed a sample of application bugs from the nationally curated Common Vulnerabilities and Exposures (CVE) database and found 83\% are caused by the misuse of cryptographic libraries. Nadi, et al.~\cite{Nadi:2016:JTH} found that it is hard for developers, who lack of domain knowledge in cryptography, to determine the correct way to use Java cryptographic APIs, which are too complex to use. 
+Of the many types of vulnerabilities commonly encountered, encryption-related problems appear to be prevalent. Lazar, et al.~\cite{Lazar:2014:WCS} analyzed a sample of application bugs from the nationally curated Common Vulnerabilities and Exposures (CVE) database and found 83\% are caused by the misuse of cryptographic libraries. Nadi, et al.~\cite{Nadi:2016:JTH} found that it is hard for developers, who lack domain knowledge in cryptography, to determine the correct way to use Java cryptographic application programming interfaces (APIs), which are too complex to use. 
 
 \subsubsection{Automatic Detection of Vulnerabilities}
 
@@ -59,22 +60,34 @@ CryptoLint~\cite{Egele:2013:ESC}
 %is a lightweight static analysis tool for identifying 
 identifies cryptographic misuse in Android applications based on seven misuse patterns. 
 %In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately. 
-Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} monitors the cryptographic APIs invoked in Android applications using static and dynamic analysis, and then determines if there is any cryptographic misuse based on thirteen misuse patterns. 
+Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} monitors the cryptographic APIs invoked in Android applications using static and dynamic analysis, and then determines if there is any cryptographic misuse based on 13 misuse patterns. 
 %In 45 applications, the tool found 40 had misused cryptographic APIs.
-In their studies, these tools were all able to detect cases of cryptographic misuse with high accuracy~\cite{li2014:iCryptoTracer,Egele:2013:ESC,Shuai:2014:Modelling}.
+%
+%In their studies, these tools were all able to detect cases of cryptographic misuse with high accuracy~\cite{li2014:iCryptoTracer,Egele:2013:ESC,Shuai:2014:Modelling}.
+While these tools only focus on bug detection~\cite{li2014:iCryptoTracer,Egele:2013:ESC,Shuai:2014:Modelling}, our tool automatically generates repair patches to fix identified vulnerabilities.
+
+
 
 \subsubsection{Automatic Program Repair}
-Developers typically address each new vulnerability relying on the penetrate-and-patch approach, i.e., fixing the problem after an attack has occurred, because it is hard to anticipate new security vulnerabilities~\cite{hafiz2012growing}. An approach that automatically repairs vulnerabilities can address this challenge.
+Developers typically address each new vulnerability relying on the penetrate-and-patch approach (fixing the problem after an attack has occurred), because it is hard to anticipate new security vulnerabilities~\cite{hafiz2012growing}. An approach that automatically repairs vulnerabilities can address this challenge.
 %{\system} allows developers to systematically specify declarative expressions in a repair template for either old and new vulnerabilities. It then searches for vulnerable program locations based on the template, and automatically generate repair patches for detected security bugs. To provide correctness, safety, and security guarantees, relevant regression tests are selectively executed achieving significant savings in time~\cite{gligoric2015practical}. To fix a deployed buggy program, a patch is weaved dynamically at runtime by avoiding recompilation or restart of the application~\cite{popovici2002dynamic}.
 
-Although existing program repair approaches~\cite{genprog:tse2012,kim2013automatic} showed promising results, they have inherent limitations; their algorithms rely on random program generation possibly producing nonsensical patches, and the techniques often repair minor or rare bugs that are only of academic interest. In contrast to these approaches, {\system} enables applications to safely recover from or avoid common security bugs or attacks to complete the original mission. Also, it helps developers understand patches correctly, address defects safely, and maintain software securely.
+Although existing program repair approaches~\cite{genprog:tse2012,kim2013automatic} showed promising results, they have inherent limitations; their algorithms rely on random program generation, possibly producing nonsensical patches, and the techniques often repair minor or rare bugs that are only of academic interest. In contrast to these approaches, {\system} enables applications to safely recover from or avoid common security bugs or attacks. Also, it helps developers understand patches correctly, address defects safely, and maintain software securely.
 
-The closest existing work to this project is CDRep~\cite{Ma:2016:CDRep}. In that project, the authors proposed a static tool for searching and fixing cryptographic misuse in Android applications. CDRep detects seven misuse patterns, mostly related to the use of constant values. CDRep repairs each misuse based on manually created patch templates. CDRep's evaluation study showed it successfully repaired 94.5\% of 1,262 vulnerable apps~\cite{Ma:2016:CDRep}. 
+Ma et al.~\cite{Ma:2016:CDRep} presented a static tool, CDRep for searching and fixing cryptographic misuse in Android applications. While CDRep detects misuse that is mostly related to the use of constant values, our approach identifies insecure parameter values, including constant ones, weakly generated ones, reused ones, and accidentally leaked ones. Similar to CDRep, our approach constructs repair templates based on security patterns~\cite{hafiz2007organizing}.
+
+%The closest existing work to this project is CDRep~\cite{Ma:2016:CDRep}. In that project, the authors proposed a static tool for searching and fixing cryptographic misuse in Android applications. CDRep detects seven misuse patterns, mostly related to the use of constant values. CDRep repairs each misuse based on manually created patch templates. 
+%%
+%%CDRep's evaluation study showed it successfully repaired 94.5\% of 1,262 vulnerable apps~\cite{Ma:2016:CDRep}. 
+%Similar to CDRep, our approach constructs repair templates based on security patterns~\cite{hafiz2007organizing}.
+
 %Different from this work, {\system} focuses on the cryptographic misuses in general Java applications, and considers the values weakly generated by problematic pseudorandom number generators besides the constant ones.
  
-While CDRep only focuses on bytecode, our approach allows developers to interactively inspect the code changes for understanding repaired locations and debugging the root cause of vulnerabilities~\cite{rigby2013convergent,tao2012software}. {\system} is designed to provide code inspection support during maintenance activities for code reviews by extracting edits~\cite{fluri2007change} of bug-fixing changes, analyzing the impact and risk of the changes.
+While CDRep only focuses on bytecode, our approach allows developers to interactively inspect the code changes for understanding repaired locations and debugging the root cause of vulnerabilities~\cite{rigby2013convergent,tao2012software}. {\system} is designed to provide code inspection support during maintenance activities for code reviews by extracting edits~\cite{fluri2007change} of bug-fixing changes and analyzing the impact and risk of the changes.
 
-Related to repair is automatic generation of program code. Arzt et. al. ~\cite{Arzt:2015:TSI} proposed OpenCCE, an interactive Eclipse plugin that can automatically generate code for securely using cryptographic APIs in Java programs and can validate code that uses cryptography based on user's specifications by answering high-level questions. In contrast, {\system} will focus on fixing security bugs in Java programs.
+Arzt et al. ~\cite{Arzt:2015:TSI} proposed an automatic program generation tool, OpenCCE to guide adequate uses of cryptographic APIs. OpenCCE generates code for securely using cryptographic APIs in a program, and it also validates code that uses cryptography based on users' specifications by answering high-level questions. In contrast, {\system} will focus on isolating security bugs and generating repair patches {\it safely} by regression testing.
+
+%Related to repair is automatic generation of program code. Arzt et. al. ~\cite{Arzt:2015:TSI} proposed OpenCCE, an interactive Eclipse plugin that can automatically generate code for securely using cryptographic APIs in Java programs and can validate code that uses cryptography based on user's specifications by answering high-level questions. In contrast, {\system} will focus on fixing security bugs in Java programs.
 
 
 % =================================================
@@ -85,29 +98,31 @@ Related to repair is automatic generation of program code. Arzt et. al. ~\cite{A
 \subsubsection{Approach}\label{sec:approach}
 % =================================================
 
-In this project, we propose to create a software tool such that, given a software vulnerability, it will automatically generate the program code needed to patch that vulnerability and guide a developer to apply it at appropriate points in the software. We leverage the notion that most common vulnerabilities have recurring patterns and thus the program can be analyzed and the patch can be generated by utilizing a template-based approach. To provide correctness, safety, and security guarantees, relevant regression tests are selectively executed achieving significant savings in time~\cite{gligoric2015practical}. To fix a deployed buggy program, a patch is weaved dynamically at runtime,  avoiding recompilation or restart of the application~\cite{popovici2002dynamic}.
+In this project, we propose to create a software tool such that, given a software vulnerability, it will automatically generate the program code needed to patch that vulnerability and guide a developer to apply it at appropriate points in the software. We leverage the notion that most common vulnerabilities have recurring patterns, and thus the program can be analyzed and the patch can be generated by utilizing a template-based approach. To provide correctness, safety, and security guarantees, relevant regression tests are selectively executed achieving significant savings in time~\cite{gligoric2015practical}. To fix a deployed buggy program, a patch is weaved dynamically at runtime,  avoiding recompilation or restart of the application~\cite{popovici2002dynamic}.
 
 
 {\system} focuses on six types of cryptographic misuse listed as below. For each type, the corresponding remedy is also provided.
 \begin{itemize}
 \item 
-Weak encryption: the use of weak cryptographic encryption algorithms such as DES and the use of weak mode in cryptographic encryption algorithms such as the ECB mode in AES. It is more secure to use 3-DES or AES in CBC mode.
+{\bf Weak encryption}: the use of weak cryptographic encryption algorithms, such as Data Encryption Standard (DES), instead of 3-DES, and the use of weak mode in cryptographic encryption algorithms, such as the Electronic Codebook (ECB) mode, instead of Cipher Block Chaining (CBC) mode in Advanced Encryption Standard (AES). 
+ 
+\item 
+{\bf Weak key}: Use or reuse of short-length, constant, or predictable key value. It is more secure to use pseudo-randomly generated keys that are longer than 128 bits.
 
 \item 
-Weak key: the use of short-length, constant, or predictable key value; the reuse of the key. It is more secure to use pseudo-randomly generated keys which are longer than 128 bits.
+{\bf Weak initial vector (IV) or nonce}: Use or reuse of short-length, constant, or predictable initial vector or nonce value. It is more secure to use pseudo-randomly generated IV or nonce that are longer than 128 bits.
 
 \item 
-Weak initial vector (IV) or nonce: the use of short-length, constant, or predictable initial vector or nonce value; the reuse of the IV or nonce. It is more secure to use pseudo-randomly generated IV or nonce which are longer than 128 bits.
+{\bf Weak hash function}: Use of weak hash function, such as Message Digest (MD5) algorithm or Secure Hash Algorithm 1 (SHA1). It is more secure to use Message Authentication Code (MAC) or SHA2 functions.
 
 \item 
-Weak hash function: the use of weak hash function such as MD5 and SHA1. It is more secure to use MAC or SHA2 functions.
+{\bf Weak key stretching algorithm}: Use of fewer than 1000 iterations for Password-Based Key Derivation Functions (PBKDFs). It is more secure to use at least 1000 iterations.
 
 \item 
-Weak key stretching algorithm: the use of fewer than 1000 iterations for password based key derivation functions (PBKDFs). It is more secure to use 1000 iterations or even more.
+{\bf Weak pseudorandom number generation (PRNG)}: Use of problematic PRNG algorithms. It is more secure to use secure pseudorandom number generation functions.
 
-\item 
-Weak pseudorandom number generation (PRNG): the use of problematic PRNG algorithms. It is more secure to use secure pseudorandom number generation functions.
-Weak seed in PRNG: the use of constant, or predictable seed value; the reuse of the seed. Instead, it is more secure to use the current timestamp as the seed value.
+\item
+{\bf Weak seed in PRNG}: Use or reuse of constant, or predictable seed value. It is more secure to use the current timestamp as the seed value.
 \end{itemize}
 
 {\system} takes as input a program with security bugs and a set of repair templates. It parses the source code into Abstract Syntax Trees (AST). While scanning the given program's AST, it analyzes the vulnerable locations and its adjacent locations to determine whether the matched locations can be edited by repair templates. If editable locations are found, {\system} generates a repair patch that modifies the given program's AST based on the corresponding edit operations in the templates. 
@@ -116,7 +131,7 @@ Weak seed in PRNG: the use of constant, or predictable seed value; the reuse of 
 
 {\system} perform change impact analysis~\cite{ren2006identifying} to identify a subset of regression test suites whose execution behavior may have been altered by repair changes. It constructs call graphs by tracing the execution and then determines a subset to be executed against the modified version by correlating the changes against the call graphs of the pre-repair program.
 
-To apply a repair patch to a buggy program, {\system} incorporates an approach of Aspect-Oriented Programming~\cite{filman2004aspect}. It encapsulates adaptation concerns for repairs with aspects to be woven into joint points of matched vulnerable locations through dynamic runtime adaptation~\cite{popovici2002dynamic}. {\system} composes crosscutting repair concerns specified in repair templates by using the dynamic AOP technique.
+To apply a repair patch to a buggy program, {\system} incorporates an approach of Aspect-Oriented Programming (AOP)~\cite{filman2004aspect}. It encapsulates adaptation concerns for repairs with aspects to be woven into joint points of matched vulnerable locations through dynamic runtime adaptation~\cite{popovici2002dynamic}. {\system} composes crosscutting repair concerns specified in repair templates by using the dynamic AOP technique.
 
 {\system} will focus on programs written in the Java programming language. Java was selected due to its widespread use in both web and mobile applications, and embedded systems. Such applications and systems have been common targets of attacks as they are easy to access through the Internet. Furthermore, Java's static type system makes it easier for tools to identify vulnerability-inducing behavior by simply analyzing the code. 
 
@@ -134,7 +149,7 @@ A history of all code modifications so that previous versions can be reconstruct
 A defect tracking system that lists all bugs and vulnerabilities reported and fixed. This makes it possible to identify when software developers have patched such problems.
 \end{itemize}
 
-Our overall strategy is to identify, collect, and analyze a corpus of such project repositories. For each project, we identify a subset of code modifications where vulnerabilities have been fixed. For each vulnerability, we extract two versions of the system, $V_1$ and $V_2$, representing the versions of the code before and after the vulnerability was fixed, respectively. We then analyze and automatically patch $V_1$, creating a fixed version $V_g$. The behavior of $V_g$ is compared to $V_2$ to verify that the vulnerability in $V_1$ has been fixed in identical manner. The behavior can be compared by running tests which are typically included in the project repository. For fixes where tests are not available, test generators such as Randoop~\cite{pacheco2007randoop} can be used to test them. 
+Our overall strategy is to identify, collect, and analyze a corpus of such project repositories. We plan to identify and collect repositories of at least 200 projects that use encryption. For each project, we identify a subset of code modifications where vulnerabilities have been fixed. For each vulnerability, we extract two versions of the system, $V_1$ and $V_2$, representing the versions of the code before and after the vulnerability was fixed, respectively. We then analyze and automatically patch $V_1$, creating a fixed version $V_g$. The behavior of $V_g$ is compared to $V_2$ to verify that the vulnerability in $V_1$ has been fixed in identical manner. The behavior can be compared by running tests which are typically included in the project repository. For fixes where tests are not available, test generators such as Randoop~\cite{pacheco2007randoop} can be used to test them. 
 
 % ==================================================
 \subsubsection{Timetable}
@@ -188,8 +203,8 @@ Table~\ref{tb:budget} shows the amount of budget and the expense description for
 \begin{table}[!t]
 \begin{tabular}{@{}p{.6in}|p{5.8in}@{}}
 {\textbf{Amount}} & {\textbf{Expense}}\\\midrule
-{\$4,800}
-& Grant-in-aid: hourly graduate student worker to assist in the implementation of the patching tool. 4 months $\times$ 80 hours per month $\times$ \$15/hour $=$ \$4,800
+{\$6,000}
+& Grant-in-aid: hourly graduate student worker to assist in the implementation of the patching tool. 5 months $\times$ 80 hours per month $\times$ \$15/hour $=$ \$6,000. The student will be working in an existing laboratory space; no additional equipment will be purchased.
 %
 \end{tabular}
 \caption{The budget for the proposed research.}
@@ -201,12 +216,16 @@ Table~\ref{tb:budget} shows the amount of budget and the expense description for
 % ==================================================
 \subsection{Budget Justification}
 % ==================================================
-Funds will be used to hire a Computer Science graduate student as an hourly worker over the spring 2019 semester. The student will assist in developing the tool.
+Funds will be used to hire a Computer Science graduate student as an hourly worker from February to June 2019. The student will assist in developing the tool.
+
+We examined other internal funding sources but did not find any that would support starting up a collaboration among faculty members within the campus. The closest one is the NU Collaboration Initiative but it requires a collaborator from a different campus. As this work becomes better developed, we will consider expanding the collaboration to include faculty from other campuses.
 
 %\balance
 \bibliographystyle{abbrv}
 \bibliography{bib/mainbib.bib}
 
+\noindent
+\textbf{Word Count: 2274}
 
 % ==================================================
 \section{How the Project Builds Capacity}
@@ -238,20 +257,25 @@ Due to time constraints, our work is limited to programs written in the Java pro
 % ==================================================
 \subsection{External Funding Sources}
 % ==================================================
-A proposal that includes the extensions discussed in the previous section will be submitted to the National Science Foundation's Secure and Trustworthy Cyberspace (SaTC) program next year. SaTC is NSF's main program for funding cybersecurity research, thus software vulnerability detection and remediation is a central topic in such solicitations.
+A proposal that includes the extensions discussed in the previous section will be submitted to the National Science Foundation's Secure and Trustworthy Cyberspace (SaTC) program. SaTC is NSF's main program for funding cybersecurity research. Software vulnerability detection and remediation is a central topic in such solicitations.
 
 
 % ==================================================
 \section{Prior and Current Support}
 % ==================================================
-Rui Zhao, Principal Investigator, ``A Security Investigation on the Android Permission Bypass'', Nebraska Research Initiative (NRI), 2018-2021, \$299,537.
+\begin{itemize}
+\item Rui Zhao, Principal Investigator, ``A Security Investigation on the Android Permission Bypass'', Nebraska Research Initiative (NRI), 2018-2021, \$299,537.
 
-Rui Zhao, Principal Investigator, ``Investigation of Android Permission Bypass Threat'', UNO University Committee on Research and Creative Activity (UCRCA), 2018-2018, \$5,000.
+\item Rui Zhao, Principal Investigator, ``Investigation of Android Permission Bypass Threat'', UNO University Committee on Research and Creative Activity (UCRCA), 2018, \$5,000.  This past UCRCA project explored vulnerability issues in the Android permission system.  It focused on the security of the underlying Android operating system. The Final Report has been submitted. This current proposal is a separate project that studies application-level security.  In particular, it explores security bugs in Java applications and their automatic fix.  
 
-Myoungkyu Song, Principal Investigator, ``CAREER: Tool Support for Applying Refactorings and Validating Refactoring Changes in Evolving Software'', NSF, Division of Computing and Communication Foundations, Software and Hardware Foundations (SHF), \$417K, Pending.
+\item Myoungkyu Song, Principal Investigator, ``Collaborative Research: Tool Support for Managing Recurring Changes in Evolving Software via a Deep Learning Approach on a Cluster Computing Framework'', NSF, Division of Computing and Communication Foundations, Software and Hardware Foundations (SHF), \$500K, Pending.
 
-Harvey Siy, Principal Investigator, ``Strategic Problem-based Approach to Rouse Computer Science (SPARCS)'', NSF Division of Education and Human Resources (EHR), 2015-2019, \$1.1M.
+\item Myoungkyu Song, Principal Investigator, ``AEVO: Deep Learning-based Adaptive Evolution for Waste Containment Systems'', NU Collaboration Initiative, \$2,000, Pending.
 
+\item Myoungkyu Song, Co-PI, ``RSTA: A Real-Time Self-Adaptive Systems for Smart Building using Deep Reinforcement Learning and Wireless Sensor Networks'', NU Collaboration Initiative, \$2,000, Pending.
+
+\item Harvey Siy, Principal Investigator, ``Strategic Problem-based Approach to Rouse Computer Science (SPARCS)'', NSF Division of Education and Human Resources (EHR), 2015-2019, \$1.1M.
+\end{itemize}
 
 % ==================================================
 \section{Abbreviated Current Vita}
@@ -288,7 +312,7 @@ Harvey Siy, Principal Investigator, ``Strategic Problem-based Approach to Rouse 
 
 \item Rui Zhao, Chuan Yue, and Qi Han, ``Sensor-based Mobile Web Cross-site Input Inference Attacks and Defenses'', \textit{IEEE Transactions on Information Forensics and Security (TIFS 2018)}. 
 
-\item Rui Zhao, Samantha John, Stacy Karas, Cara Bussell, Jennifer Roberts, Daniel Six, Brandon Gavett, and Chuan Yue, ``Design and Evaluation of the Highly Insidious Extreme Phishing Attacks,'' \textit{Journal of Computers & Security (COMPSEC 2017)}, Elsevier, 70: 634--647. 
+\item Rui Zhao, Samantha John, Stacy Karas, Cara Bussell, Jennifer Roberts, Daniel Six, Brandon Gavett, and Chuan Yue, ``Design and Evaluation of the Highly Insidious Extreme Phishing Attacks,'' \textit{Journal of Computers \& Security (COMPSEC 2017)}, Elsevier, 70: 634--647. 
 
 \item Rui Zhao, Chuan Yue, Byungchul Tak, and Chunqiang Tang, ``SafeSky: A Secure Cloud Storage Middleware for End-user Applications,'' \textit{Proceedings of the Symposium on Reliable Distributed Systems (SRDS 2015)}. 
 

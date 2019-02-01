@@ -1,3 +1,7 @@
+% !TEX root = ../project-firebugs.tex
+% ================================================= 
+% Security patterns and examples.
+% ================================================= 
 There are four requirements for secure use of cryptography on data protection.
 \begin{itemize}
 \item The algorithm must be strong and resistant to cryptanalytic attacks.
@@ -9,59 +13,62 @@ Based on these requirements, {\system} focuses on the fix of two categories of c
 weak cryptographic algorithms and weak parameter values used in them.
 The first category contains four types of misuses on the selection of weak encryption algorithms,
 weak hash function, weak random number generator, and weak password-based encryption algorithms as shown in Table\ref{tb:weakalgo}.
-Within all the symmetric encryption algorithms provided by the \ll{javax.crypto} library, we categorize the AES CTR mode as weak because all NIST-approved block cipher modes of operations involve feedback~\cite{Stallings_CNS_2013},
+In this project, we only consider the standard cipher algorithms.
+Within all standard encryption algorithms provided by the \ll{javax.crypto} library, we categorize the AES CTR mode as weak because all NIST-approved block cipher modes of operations involve feedback~\cite{Stallings_CNS_2013},
 and the Blowfish algorithm as weak because it was proved to be vulnerable to birthday attack~\cite{Bhargavan_CCS_2016}.
-Although RC4 has been criticized for its security, in essence, the problem is not with RC4 itself but the way how the keys are generated for using RC4~\cite{Stallings_CNS_2013}.
-In terms of algorithms for the password-based encryption (PBE), password-based key derivation function 1 (PBKDF1) algorithm was no longer recommended~\cite{RFC2898}.
+Although RC4 has been criticized for its security, in essence, the problem is not with RC4 itself but the way in which the keys are generated for using RC4~\cite{Stallings_CNS_2013}.
+In terms of algorithms for the password-based encryption (PBE), the password-based key derivation function 1 (PBKDF1) algorithm was no longer recommended~\cite{RFC2898}.
 
 The second category contains three types of misuses.
 \begin{itemize}
 \item The selection/generation of parameter values for encryption algorithms, including short-length, constant, predictable, or reused values for the keys, IVs, salts, and seeds.
 The secure manner should be using at least 128-bit, pseudo-randomly generated or securely derived values for encryption parameters.
-\item The improper post-process of the encryption key, including writing or sending key values to files or the network.
-\item The using of a small number for the iteration count in PBE algorithms. A minimum of 1000 iterations is recommended~\cite{RFC2898}.
+\item The improper post-processing of the encryption key, including writing or sending key values to files or the network.
+\item The use of a small number for the iteration count in PBE algorithms. A minimum of 1000 iterations is recommended~\cite{RFC2898}.
 \end{itemize}
 
 In Figure\ref{fig:motiExample}, we show a cryptographic misuse example which contains both weak encryption algorithms and the weak key value.
-At line 4, an encryption key $key$ is generated from a secret string $secret$.
-At line 6, an AES-ECB encryption algorithm is initialized.
-From line 8 to 9, the $plaintext$ is encrypted by AES-ECB with the $key$.
-From line 11 to 13, a SHA-1 hash function is used to obtain the hash value form the $plaintext$.
+An encryption key $key$ is generated from a secret string $secret$ at line 4. 
+An AES-ECB encryption algorithm is initialized at line 6. 
+The $plaintext$ is encrypted by AES-ECB with the $key$ at lines 8 and 9. 
+A SHA-1 hash function is used to obtain the hash value from the $plaintext$ at lines  11--13.
 Based on our specification of cryptographic misuse shown above, 
-this code example has used the weak ECB mode of AES encryption algorithm at line 6 and the weak SHA-1 hash function at line 11,
-and has used a constant value for the key at line 1.
+this code example uses (1) the weak ECB mode of the AES encryption algorithm at line 6,  (2) the weak SHA-1 hash function at line 11, and  (3) a constant value for the key at line 1.
 
+% ================================================= 
 \begin{table}[!t]
+\small
 \centering
 \begin{tabular}{@{}lll@{}}
-\hline
-   & Weak & Strong \\ 
-\hline
+   & Weak & Strong \\\midrule 
 Encryption Algorithm    & DES       & 3-DES \\
 and its Mode            & AES       & AES-CBC \\
                         & AES-ECB   & AES-CFB \\
                         & AES-CTR   & AES-OFB \\
                         & Blowfish  & AES-CCM \\
                         &           & AES-GCM \\
+                        &           & RSA \\
+                        &           & Elliptic Curve \\
                         & RC2       & RC4, RC5 \\
-\hline
+\midrule
 Hash Function   & MD2, MD5  & HMAC \\
                 & SHA-1     & SHA-2 \\
                 &           & SHA-3 \\
-\hline
+\midrule
 Random Number   &   & TRNG \\
 Generator       &   & PRNG \\
-\hline
+\midrule
 Password-Based  & PBKDF1 & PBKDF2 \\
 Encryption      &       & \\
 \end{tabular}
 \caption{Selection of Cryptographic Algorithms}
 \label{tb:weakalgo}
 \end{table}
+% ================================================= 
 
 % ================================================= 
 \begin{figure}[!h]
-\begin{lstlisting}[style=MyJavaStyle] 
+\begin{lstlisting}[style=MyJavaSmallStyle] 
 String secret = "Secret";
 String plaintext = "PlainMessage";
 // Generate a key from the secret
