@@ -11,21 +11,20 @@
 \title{Automated Tool Support for Repairing Security Bugs in Android Mobile Apps}
 \author{
 \IEEEauthorblockN{Larry Singleton}
-\IEEEauthorblockA{Dept. of Computer Science, University of Nebraska, Omaha, NE 68182, USA,\\
-\{authors\}@unomaha.edu}
+\IEEEauthorblockA{Dept. of Computer Science, University of Nebraska, Omaha, NE 68182, USA \\
+larrysingleton@unomaha.edu}
 \\[-5ex]
 }
 \maketitle
 
 \begin{abstract} 
 %
-\textcolor{blue}{TODO: Summarize into 2 pages for https://mobilesoftconf.org/2019/index.php/student-research-competition/. See a sample paper.}
+Mobile application development in the modern era requires a solid understanding of both security techniques and knowledge of encryption protocols. With more than a dozen different cipher algorithms available to developers, deciding upon the best choice to use is a challenging task for many mobile developers. A poor selection can result in loss of revenue and credibility.
 %
-Security is often a critical problem in software systems. The consequences of the failure lead to substantial economic loss or cause extensive environmental damage. Developing secure software is challenging, retrofitting existing systems to introduce security is even harder. In this paper, we propose an automated approach for {\systemName} ({\system}), to repair defects causing security vulnerabilities. To locate and fix security bugs, we apply security patterns that are reusable solutions comprising large amounts of software design experience in many different situations. 
+This research presents an approach for {\systemName} ({\system}), which focuses on automation and repair of security vulnerabilities in Android applications using predefined security patterns.
 %
-In the evaluation, we investigated {\numSubjectApp} of {\totalRepositories} Android apps to apply {\system} to subject applications that use \ll{javax.crypto} APIs.
+A total of {\totalRepositories} Android github repositories were selected, of which {\numSubjectApp} contained the use of \ll{javax.crypto} APIs and are the focus of this research.
 %
-Our automated approach reduces software maintenance burdens of the number of outstanding software defects exceeding available resources, and security patterns have a positive impact on software quality by disseminating correlated sets of best security design practices and knowledge.
 \end{abstract}
 
 % =================================================
