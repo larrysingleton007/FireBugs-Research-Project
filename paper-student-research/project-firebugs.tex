@@ -1,0 +1,189 @@
+% =================================================
+% MobileSoft 2019: Paper submission Due
+% =================================================
+\documentclass[10pt,conference]{IEEEtran}
+% =================================================
+\newcommand*{\MobileSoft}{}%
+\input{./tex/macro}
+\input{./tex/macroslst}
+% =================================================
+\begin{document}
+\title{Automated Tool Support for Repairing Security Bugs in Android Mobile Apps}
+\author{
+\IEEEauthorblockN{Larry Singleton}
+\IEEEauthorblockA{Dept. of Computer Science, University of Nebraska, Omaha, NE 68182, USA \\
+larrysingleton@unomaha.edu}
+\\[-5ex]
+}
+\maketitle
+
+\begin{abstract} 
+%
+Mobile application development in the modern era requires a solid understanding of both security techniques and knowledge of encryption protocols. With more than a dozen different cipher algorithms available to developers, deciding upon the best choice to use is a challenging task for many mobile developers. A poor selection can result in loss of revenue and credibility.
+%
+This research presents an approach for {\systemName} ({\system}), which focuses on automation and repair of security vulnerabilities in Android applications using predefined security patterns.
+%
+A total of {\totalRepositories} Android github repositories were selected, of which {\numSubjectApp} contained the use of \ll{javax.crypto} APIs and are the focus of this research.
+%
+\end{abstract}
+
+% =================================================
+\section{Introduction}
+% =================================================
+
+Many legacy software applications were written with little considerations for software security issues. For example, old software embedded in internet-connected appliances and medical devices have traditionally neglected security and contain many latent vulnerabilities~\cite{zhang2014iot}. As these systems become commonly used, the potential consequences of attacks that exploit these vulnerabilities also increase in severity and impact~\cite{ashford2018}. Therefore, there is a need to repair these old systems by detecting and patching the vulnerabilities. An automated approach is needed to cope with the scale of the work involved in repairing a large number of such systems.
+
+Although existing program repair approaches~\cite{genprog:tse2012, kim2013automatic} showed the promising results, they have inherent limitations; their algorithms rely on random program generation possibly producing nonsensical patches, and the techniques often repair minor or rare bugs that are only academic interest. In contrast to these approaches, applications must safely recover from or avoid {\it common security bugs or attacks} to complete the original mission. Also, developers need to understand patches correctly to address defects safely and maintain software securely.
+
+
+In this proposal, we propose an automated approach for {\systemName} ({\system}). Our approach leverages security patterns~\cite{hafiz2007organizing} to generate a repair patch automatically which is dynamically adapted into detected vulnerabilities at runtime.
+%
+Developers typically address each new vulnerabilities relying on the penetrate-and-patch approach. However, they are hard to anticipate new security vulnerabilities that are constantly unraveled~\cite{hafiz2012growing}. To cope with this shortcoming, {\system} allows developers to systematically specify declarative expressions in a repair template for either old and new vulnerabilities. It then searches for vulnerable program locations based on the template, and automatically generate repair patches for detected security bugs. To provide correctness, safety, and security guarantees, relevant regression tests are selectively executed achieving significant savings in time~\cite{gligoric2015practical}. To fix a deployed buggy program, a patch is weaved dynamically at runtime by avoiding recompilation or restart of the application~\cite{popovici2002dynamic}.
+
+In the evaluation, we investigated {\totalRepositories} Android apps where {\numSubjectApp} apps use \ll{javax.crypto} APIs to implement their security features. Given the subject applications, our experiment measures the repair capability of {\system} how accurately {\system} can detect security bugs and how correctly it generates repair patches to pass all tests and to not fail those encoding bugs.
+
+The main contributions of this research are:
+
+\begin{itemize}
+\item Security patterns representing required behaviors for security functionalities, while encoding common repair patterns to fix vulnerable anomalies susceptible to security bugs.
+\item {\system}, an automated approach that leverages security patterns to detect security vulnerabilities and generates a repair patch that is dynamically weaved in a program at runtime.
+\item Experimental analysis for the evaluation of {\system}'s repair capability by inspecting {\totalRepositories} repositories to apply {\system} to {\numSubjectApp} Android apps that use \ll{javax.crypto} APIs for security implementations.
+\end{itemize}
+
+
+% =================================================
+\section{Related Work}
+% =================================================
+
+\subsection{Security of Legacy Systems}
+Legacy systems refer to software-controlled systems that have been maintained and in use for a long period of time. In many cases, security was not a primary concern when these systems were first developed. Vulnerabilities may lay dormant for a long time before they are discovered~\cite{clark2010familiarity}. Vulnerabilities also tend to be introduced in more complex code that is constantly being changed~\cite{shin2011evaluating}. Of the many types of vulnerabilities commonly encountered, encryption-related problems appear to be prevalent. Lazar et al.~\cite{Lazar:2014:WCS} analyzed a sample of application bugs from the nationally curated Common Vulnerabilities and Exposures (CVE) database and found 83\% are caused by the misuse of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} found that it is hard for developers, who lack of domain knowledge in cryptography, to determine the correct way to use Java cryptographic APIs, which are too complex to use.
+
+\subsection{Software Vulnerability Patterns}
+Several tools have been shown to be effective at detecting cryptographic vulnerabilities by finding common patterns in the code and its execution. For example, iCryptoTracer~\cite{li2014:iCryptoTracer} uses static analysis techniques to identify crucial cryptographic APIs and analyzes the runtime logs to trace the use of cryptographic APIs in three patterns in iOS applications. Of 98 applications diagnosed by iCryptoTacer, 64 contain security flaws caused by cryptographic misuse. CryptoLint~\cite{Egele:2013:ESC} is a lightweight static analysis tool for identifying cryptographic misuse in Android applications based on seven misuse patterns. In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately. Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} combines static and dynamic analysis techniques to monitor the cryptographic APIs invoked in Android applications and then determine if there is any cryptographic misuse based on thirteen misuse patterns. In 45 applications, the tool found 40 had misused cryptographic APIs.
+
+\subsection{Automatic Detection and Program Repair}
+%Developers typically address each new vulnerabilities relying on the penetrate-and-patch approach. However, they are hard to anticipate new security vulnerabilities that are constantly unraveled~\cite{hafiz2012growing}. To cope with this shortcoming, {\system} allows developers to systematically specify declarative expressions in a repair template for either old and new vulnerabilities. It then searches for vulnerable program locations based on the template, and automatically generate repair patches for detected security bugs. To provide correctness, safety, and security guarantees, relevant regression tests are selectively executed achieving significant savings in time~\cite{gligoric2015practical}. To fix a deployed buggy program, a patch is weaved dynamically at runtime by avoiding recompilation or restart of the application~\cite{popovici2002dynamic}.
+
+%Although existing program repair approaches~\cite{genprog:tse2012,kim2013automatic} showed the promising results, they have inherent limitations; their algorithms rely on random program generation possibly producing nonsensical patches, and the techniques often repair minor or rare bugs that are only academic interest. In contrast to these approaches, {\system} enables applications to safely recover from or avoid common security bugs or attacks to complete the original mission. Also, it helps developers understand patches correctly, address defects safely, and maintain software securely.
+
+The closest existing work to this project is CDRep~\cite{Ma:2016:CDRep}. In that project, the authors proposed a static tool for searching and fixing cryptographic misuse in Android applications. In terms of the misuse of cryptographic functions, they leveraged and further modeled seven security rules from the paper of CRYPTOLINT~\cite{Egele:2013:ESC}, most of which were related to the use of constant values. For every identified misuse, CDRep repaired it based on the manually created patch templates. As shown in the paper, CDRep successfully repaired 94.5\% of 1,262 vulnerable apps. Different from this work, {\system} focuses on the cryptographic misuses in general Java applications, and considers the values weakly generated by problematic pseudorandom number generators besides the constant ones.
+ 
+In contrast to CDRep that only focuses on bytecode, our approach allows developers to interactively inspect the code changes for understanding repaired locations and debugging the root cause of vulnerabilities~\cite{rigby2013convergent,tao2012software}. {\system} is designed to provide the code inspection support during maintenance activities for code reviews by extracting edits~\cite{fluri2007change} of bug-fixing changes, analyzing the impact and risk of the changes.
+
+In terms of the automatic code generation for using cryptographic algorithms, Arzt et. al. ~\cite{Arzt:2015:TSI} proposed OpenCCE, an interactive Eclipse plugin that can automatically generate code for securely using cryptographic APIs in Java programs and can validate code that uses cryptography based on user's specifications by answering high-level questions. In contrast, {\system} focuses on fixing security bugs in Java programs.
+
+
+% =================================================
+\section{{\system}: Finding and Repairing Security Bugs}
+\label{sec:approach}
+% =================================================
+
+Figure~\ref{fig:workflow} shows the workflow of our approach where (1) we have collected data sets from over 3800 Android app repositories and {\numPatterns} common security patterns, (2) we are currently working on phases I and II, and (3) we have established a thorough evaluation plan for our experimental analysis along side engineering a runtime adaptation environment on phase III.
+
+% =================================================
+\begin{figure}[!h]
+\centering
+\centerline{\includegraphics[width=0.99\columnwidth]{./figure/fig_overview.pdf}}
+\caption{Overview of {\system}'s workflow.}
+\label{fig:workflow}
+\end{figure}
+% =================================================
+
+
+% ================================================= 
+\subsection{Security Patterns}
+% ================================================= 
+
+
+% ================================================= 
+\begin{figure}[!h]
+\begin{lstlisting}[style=MyJavaSmallStyle] 
+public void processKeyEvent(KeyEvent evt, int from) {
+    Event focusKeyTyped, focusKeyPressed;
+    switch(evt.getID()) {
+    case Event.KEY_TYPED: 
+    @if(inputHandler.isActive() && from != VK_CANCEL) { .. @
+      @focusKeyTyped = evt.getEvent();@
+     @..}@
+    focusKeyTyped = processEvent(from, focusKeyTyped);
+
+\end{lstlisting}
+\vspace{-.1in}
+\begin{scriptsize}(a) Add caption.\end{scriptsize}
+\caption{Sample code examples. Some regions are highlighted, deleted code is marked with `-' and added code marked with `+'.}
+\label{fig:motiExample}
+\end{figure}
+% ================================================= 
+
+
+In this project, we propose to create a software tool such that, given a software vulnerability, it will automatically generate the program code needed to patch that vulnerability and guide a developer to apply it at appropriate points in the software. We leverage the notion that most common vulnerabilities have recurring patterns and thus the patch can be generated by utilizing a template-based approach. For applying the generated patch, we adapt code weaving techniques similar to those used by aspect-oriented programming. 
+
+{\system} focuses on six types of cryptographic misuse listed as below. For each type, the corresponding remedy is also provided.
+\begin{itemize}
+\item 
+Weak encryption: the use of weak cryptographic encryption algorithms such as DES and the use of weak mode in cryptographic encryption algorithms such as the ECB mode in AES. It is more secure to use 3-DES or AES in CBC mode.
+
+\item 
+Weak key: the use of short-length, constant, or predictable key value; the reuse of the key. It is more secure to use pseudo-randomly generated keys which are longer than 128 bits.
+
+\item 
+Weak initial vector (IV) or nonce: the use of short-length, constant, or predictable initial vector or nonce value; the reuse of the IV or nonce. It is more secure to use pseudo-randomly generated IV or nonce which are longer than 128 bits.
+
+\item 
+Weak hash function: the use of weak hash function such as MD5 and SHA1. It is more secure to use MAC or SHA2 functions.
+
+\item 
+Weak key stretching algorithm: the use of fewer than 1000 iterations for password based key derivation functions (PBKDFs). It is more secure to use 1000 iterations or even more.
+
+\item 
+Weak pseudorandom number generation (PRNG): the use of problematic PRNG algorithms. It is more secure to use secure pseudorandom number generation functions.
+Weak seed in PRNG: the use of constant, or predictable seed value; the reuse of the seed. Instead, it is more secure to use the current timestamp as the seed value.
+\end{itemize}
+
+
+% =================================================
+\begin{table*}[!t]
+\centering
+%\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+   & LOC & \#CLASS & \#METHOD & \#FIELD & \#COMMITS & TO BE ADDED \\\midrule 
+C1 &  5K &  500       &          &         &           &             \\
+C2 &     &         &          &         &           &             \\
+C3 &     &         &          &         &           &             \\
+\end{tabular}%
+%}
+\caption{My caption}
+\label{tb:subjectAppSize}
+\end{table*}
+% =================================================
+
+% ================================================= 
+\subsection{Security Bug Detection and Repair Patch Generation}
+% ================================================= 
+
+\input{tex/sec_static_analysis.tex}
+
+% =================================================
+\section{Experimentation and Preliminary Results}
+\label{sec:experiment}
+% =================================================
+
+To evaluate the effectiveness of our tool, we use existing open source projects, such as {\totalRepositories} Android app repositories where {\numSubjectApp} apps use \ll{javax.crypto} APIs to implement their security features. 
+%An example of such a system is Apache Tomcat application server (Apache Tomcat), in which 
+In these subject Android apps, a number of vulnerabilities have been uncovered over the years. Open source projects maintain a public repository that contains: 
+A history of all code modifications so that previous versions can be reconstructed. 
+A defect tracking system that lists all bugs and vulnerabilities reported and fixed. This makes it possible to identify when professional software developers have patched such problems.
+
+Our overall strategy is to identify, collect, and analyze a corpus of such project repositories. For each project, we identify a subset of code modifications where vulnerabilities have been fixed. For each vulnerability, we extract two versions of the system, V1 and V2, representing the versions of the code before and after the vulnerability was fixed, respectively. We then analyze V1 and apply our generated patch to it, creating a new version Vg. The behavior of Vg is compared to V2 to verify that the vulnerability in V1 has been fixed in identical manner. The behavior can be compared by running tests which are typically included in the project repository. For fixes where tests are not available, they can be created using existing test generators such as Randoop. 
+
+
+% ==================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ==================================================
+
+
+%\balance
+\bibliographystyle{abbrv}
+\bibliography{bib/mainbib.bib}
+\end{document}
