@@ -30,7 +30,12 @@ The vision of our automated approach is to reduce software maintenance burdens w
 \section{Introduction}
 % =================================================
 
-Developing and maintaining secure software is a difficult undertaking. Many mobile applications were written with little consideration for software security issues. For example, software embedded in IoT and medical devices have traditionally neglected security and contain many latent vulnerabilities~\cite{zhang2014iot}. Vulnerabilities may lay dormant for a long time before they are discovered~\cite{clark2010familiarity}. Vulnerabilities also tend to be introduced in more complex code that is constantly being changed~\cite{shin2011evaluating}. As mobile applications become commonly used, the potential consequences of attacks that exploit these vulnerabilities also increase in severity and impact~\cite{ashford2018}. Therefore, there is a need to repair these systems by detecting and patching the vulnerabilities. An automated approach is needed to cope with the scale of the work involved in repairing a large number of such systems.
+Developing and maintaining secure software is a difficult undertaking. Many mobile applications were written with little consideration for software security issues.
+% 
+% For example, software embedded in IoT and medical devices have traditionally neglected security and contain many latent vulnerabilities~\cite{zhang2014iot}. 
+% Vulnerabilities may lay dormant for a long time before they are discovered~\cite{clark2010familiarity}. Vulnerabilities also tend to be introduced in more complex code that is constantly being changed~\cite{shin2011evaluating}. 
+% 
+As mobile applications become commonly used, the potential consequences of attacks that exploit these vulnerabilities also increase in severity and impact~\cite{ashford2018}. Therefore, there is a need to repair these systems by detecting and patching the vulnerabilities. An automated approach is needed to cope with the scale of the work involved in repairing a large number of such systems.
 
 Although existing program repair approaches~\cite{genprog:tse2012, kim2013automatic} showed  promising results, they have inherent limitations; their algorithms rely on random program generation that could produce nonsensical patches, and the techniques often repair minor or rare bugs that are only of academic interest. There is a need for automatic repair approaches which enable applications to safely recover from or avoid {\it common security bugs or attacks}. In addition, it is desirable for such approaches to help developers understand patches correctly so they can review and confirm that the repairs have addressed defects safely.
 

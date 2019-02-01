@@ -7,7 +7,8 @@
 %Legacy systems refer to software-controlled systems that have been maintained and in use for a long period of time. In many cases, security was not a primary concern when these systems were first developed. Vulnerabilities may lay dormant for a long time before they are discovered~\cite{clark2010familiarity}. Vulnerabilities also tend to be introduced in more complex code that is constantly being changed~\cite{shin2011evaluating}. 
 
 \subsection{Encryption-related Security Problems}
-Of the many types of vulnerabilities commonly encountered, encryption-related problems appear to be prevalent. Lazar et al.~\cite{Lazar:2014:WCS} analyzed a sample of application bugs from the nationally curated Common Vulnerabilities and Exposures (CVE) database and found that 83\% are caused by the misuse of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} found that it is hard for developers, who lack of domain knowledge in cryptography, to determine the correct way to use Java cryptographic APIs, which are too complex to use. In Section~\ref{sec:patterns}, we classify essential strengths and weaknesses of cryptographic libraries.
+Of the many types of vulnerabilities commonly encountered, encryption-related problems appear to be prevalent. Lazar et al.~\cite{Lazar:2014:WCS} analyzed a sample of application bugs from the nationally curated Common Vulnerabilities and Exposures (CVE) database and found that 83\% are caused by the misuse of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} found that it is hard for developers, who lack of domain knowledge in cryptography, to determine the correct way to use Java cryptographic APIs, which are too complex to use. 
+% In Section~\ref{sec:patterns}, we classify essential strengths and weaknesses of cryptographic libraries.
 
 
 \begin{table}[t]
@@ -26,23 +27,25 @@ RSA algorithm without OAEP	& 	& 	& $\surd$	\\
 reversible one-way hash	& 	& 	& $\surd$	\\
 \hline
 non-random IV for CBC encryption	& $\surd$	& $\surd$	& $\surd$	\\
-\hline
-constant encryption keys	& $\surd$	& $\surd$	& 	\\
-\hline
-static seeds for SecureRandom	& 	& $\surd$	& 	\\
-\hline
-insufficient key length	& 	& 	& $\surd$	\\
-\hline
-reusing same cryptographic key	& 	& 	& $\surd$	\\
-\hline
-constant salts for PBE	& 	& $\surd$	& 	\\
-\hline
-fewer than 1000 interations for PBE	& 	& $\surd$	& 	\\
-\hline
+
 \end{tabular}
 \caption{Encryption misuse patterns detected by existing tools.}
 \label{tb:misuse-patterns}
 \end{table}
+
+% \hline
+% constant encryption keys	& $\surd$	& $\surd$	& 	\\
+% \hline
+% static seeds for SecureRandom	& 	& $\surd$	& 	\\
+% \hline
+% insufficient key length	& 	& 	& $\surd$	\\
+% \hline
+% reusing same cryptographic key	& 	& 	& $\surd$	\\
+% \hline
+% constant salts for PBE	& 	& $\surd$	& 	\\
+% \hline
+% fewer than 1000 interations for PBE	& 	& $\surd$	& 	\\
+% \hline
 
 \subsection{Software Vulnerability Patterns}
 Several tools have been shown to be effective at detecting cryptographic vulnerabilities by finding common patterns in the code and its execution, see Table~\ref{tb:misuse-patterns}. For example, iCryptoTracer~\cite{li2014:iCryptoTracer} uses static analysis techniques to identify crucial cryptographic APIs and analyzes the runtime logs to trace the use of cryptographic APIs in three patterns in iOS applications. Of 98 applications diagnosed by iCryptoTracer, 64 contain security flaws caused by cryptographic misuse. CryptoLint~\cite{Egele:2013:ESC} is a lightweight static analysis tool for identifying cryptographic misuse in Android apps based on seven misuse patterns. In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately. Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} combines static and dynamic analysis techniques to monitor the cryptographic APIs invoked in Android applications and then determine if there is any cryptographic misuse based on 13 misuse patterns. In 45 applications, the tool found 40 applications had misused cryptographic APIs. In our paper, we investigated {\totalRepositories} repositories to analyze {\numSubjectApp} Android apps as to whether they had misused \ll{javax.crypto} APIs for their security implementations. 
