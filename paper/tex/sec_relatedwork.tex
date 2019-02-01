@@ -14,38 +14,32 @@ Of the many types of vulnerabilities commonly encountered, encryption-related pr
 \begin{table}[t]
 \footnotesize
 %\begin{tabular}{|p{1in}|p{0.4in}|p{0.4in}|p{0.4in}|p{0.4in}|}
-\begin{tabular}{|>{\raggedright}p{1.5in}<{}|p{0.4in}|p{0.4in}|p{0.4in}|}
-\hline
-{\bf Misuse Pattern}	& {\bf iCrypto-Tracer \cite{li2014:iCryptoTracer}}	& {\bf Crypto-Lint \cite{Egele:2013:ESC}}	& {\bf Crypto Misuse Analyzer \cite{Shuai:2014:Modelling}} \\
-\hline
-ECB mode	& $\surd$	& $\surd$	& $\surd$	\\
-\hline
-risky or broken symmetric encryption algorithm 	& 	& 	& $\surd$	\\
-\hline
+\begin{tabular}{@{}l|lll@{}}%{|>{\raggedright}p{1.5in}<{}|p{0.4in}|p{0.4in}|p{0.4in}|}
+{Misuse Pattern}	& 
+{\cite{li2014:iCryptoTracer}}	& 
+{\cite{Egele:2013:ESC}}	& 
+{\cite{Shuai:2014:Modelling}} \\\midrule
+ECB Mode	& $\surd$	& $\surd$	& $\surd$	\\
+Risky/broken Symmetric Encryption Algorithm 	& 	& 	& $\surd$	\\
 RSA algorithm without OAEP	& 	& 	& $\surd$	\\
-\hline
-reversible one-way hash	& 	& 	& $\surd$	\\
-\hline
-non-random IV for CBC encryption	& $\surd$	& $\surd$	& $\surd$	\\
-
+Reversible One-way Hash	& 	& 	& $\surd$	\\
+Non-random IV for CBC Encryption	& $\surd$	& $\surd$	& $\surd$	\\
+Constant Encryption Keys	& $\surd$	& $\surd$	& 	\\
+Static Seeds for SecureRandom	& 	& $\surd$	& 	\\
+Insufficient Key Length	& 	& 	& $\surd$	\\
+Reusing Same Cryptographic Key	& 	& 	& $\surd$	\\
+Constant Salts for PBE	& 	& $\surd$	& 	\\
+Fewer than 1000 Iterations for PBE	& 	& $\surd$	& 	\\
 \end{tabular}
 \caption{Encryption misuse patterns detected by existing tools.}
 \label{tb:misuse-patterns}
 \end{table}
 
-% \hline
-% constant encryption keys	& $\surd$	& $\surd$	& 	\\
-% \hline
-% static seeds for SecureRandom	& 	& $\surd$	& 	\\
-% \hline
-% insufficient key length	& 	& 	& $\surd$	\\
-% \hline
-% reusing same cryptographic key	& 	& 	& $\surd$	\\
-% \hline
-% constant salts for PBE	& 	& $\surd$	& 	\\
-% \hline
-% fewer than 1000 interations for PBE	& 	& $\surd$	& 	\\
-% \hline
+
+%{\bf iCrypto-Tracer \cite{li2014:iCryptoTracer}}	& 
+%{\bf Crypto-Lint \cite{Egele:2013:ESC}}	& 
+%{\bf Crypto Misuse Analyzer \cite{Shuai:2014:Modelling}} \\
+
 
 \subsection{Software Vulnerability Patterns}
 Several tools have been shown to be effective at detecting cryptographic vulnerabilities by finding common patterns in the code and its execution, see Table~\ref{tb:misuse-patterns}. For example, iCryptoTracer~\cite{li2014:iCryptoTracer} uses static analysis techniques to identify crucial cryptographic APIs and analyzes the runtime logs to trace the use of cryptographic APIs in three patterns in iOS applications. Of 98 applications diagnosed by iCryptoTracer, 64 contain security flaws caused by cryptographic misuse. CryptoLint~\cite{Egele:2013:ESC} is a lightweight static analysis tool for identifying cryptographic misuse in Android apps based on seven misuse patterns. In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately. Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} combines static and dynamic analysis techniques to monitor the cryptographic APIs invoked in Android applications and then determine if there is any cryptographic misuse based on 13 misuse patterns. In 45 applications, the tool found 40 applications had misused cryptographic APIs. In our paper, we investigated {\totalRepositories} repositories to analyze {\numSubjectApp} Android apps as to whether they had misused \ll{javax.crypto} APIs for their security implementations. 

@@ -72,9 +72,9 @@ Encryption      &       & \\
 String secret = "Secret";
 String plaintext = "PlainMessage";
 // Generate a key from the secret
-SecretKeySpec key = new SecretKeySpec(secret.getBytes(), "AES");
+SecretKeySpec key = new SecretKeySpec(secret.getBytes(), $~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~$ "AES");
 // Select a cipher algorithm
-Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5PADDING");
+Cipher cipher =Cipher.getInstance("AES/ECB/PKCS5PADDING");
 // Encrypt
 cipher.init(Cipher.ENCRYPT_MODE, key);
 byte[] ciphertext = cipher.doFinal(plaintext.getBytes());
