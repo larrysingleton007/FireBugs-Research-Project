@@ -1,11 +1,8 @@
 % !TEX root = ../project-firebugs.tex
 % =================================================
 
-{\system} utilizes program slicing and data flow analysis techniques to only identify semantically dependent statements for finding vulnerabilities in each program.
-{\system} automatically generates and evaluates repair patches to dynamically fix bugs at runtime. 
-Given fault locations, {\system} takes as input a program with security bugs and a set of repair templates. 
-It parses the source code into Abstract Syntax Trees (AST) and scans it to analyze the vulnerable \& adjacent locations to determine whether the matched locations can be edited by repair templates. 
+{\system} utilizes program slicing and data flow analysis techniques to identify semantically dependent statements for finding vulnerabilities in each program and automatically generates and evaluates repair patches to dynamically fix bugs at runtime. 
+Given fault locations, a program with security bugs and a set of repair templates, it parses the source code into ASTs and scans it to analyze the vulnerable \& adjacent locations to determine whether the matched locations can be edited by repair templates. 
 If editable locations are found, {\system} generates a repair patch that modifies the given program's AST based on the corresponding edit operations in the templates. 
-{\system} defines a set of repair edit operations that compute AST differences between a pre- and post-repair patch. 
-{\system} performs change impact analysis to identify a subset of regression test suites whose execution behavior may have been altered by repair changes. 
+It then defines a set of repair edit operations that compute AST differences between a pre- and post-repair patch, then performs change impact analysis to identify a subset of regression test suites whose execution behavior may have been altered by repair changes. 
 To apply a repair patch to a buggy program, {\system} incorporates an approach of Aspect-Oriented Programming. It encapsulates adaptation concerns for repairs with aspects to be woven into joint points of matched vulnerable locations through dynamic runtime adaptation.
