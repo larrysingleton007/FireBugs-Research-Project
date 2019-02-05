@@ -30,7 +30,7 @@ The intent of this evaluation is to design a series of extensible security patte
 \end{abstract}
 
 % =================================================
-\section{Introduction}
+\section{\textbf{Introduction}}
 % =================================================
 
 Design and development of a successful and secure mobile application takes a great deal of effort and can be a daunting task even for the most seasoned and experienced. 
@@ -64,15 +64,6 @@ patch is weaved dynamically at runtime~\cite{popovici2002dynamic}.
 
 %
 
-In this evaluation, {\totalRepositories} Android repositories where cloned from GitHub, with {\numSubjectApp} found to use \ll{javax.crypto} APIs for security features. 
-Given these {\numSubjectApp} projects, {\system} seeks to measure:	
-the accuracy of security vulnerability detection,
-the effectiveness and capability to repair bugs,
-the correctness of generated repair patches,
-and the ability to pass all related tests.
-
-%	
-
 The main contributions of this research are:
 (1) Security patterns representing required behaviors,
 (2) encoding common repair patterns to fix vulnerable anomalies,
@@ -103,11 +94,24 @@ Fewer than 1000 Iterations for PBE	& 	& $\surd$	& 	\\
 \caption{Encryption misuse patterns detected by existing tools.}
 \label{tb:misuse-patterns}
 \end{table}
+
 % =================================================
+\section{\textbf{Research Questions}}
+% =================================================
+In this evaluation, {\totalRepositories} Android repositories where cloned from GitHub, with {\numSubjectApp} found to use \ll{javax.crypto} APIs for security features. 
+Given these {\numSubjectApp} projects, {\system} seeks to measure:	
+the accuracy of security vulnerability detection,
+the effectiveness and capability to repair bugs,
+the correctness of generated repair patches,
+and the ability to pass all related tests. Through this research, the following research questions are asked:
+\begin{itemize}
+  \item \textbf{RQ1}: Can mobile applications be repaired dynamically using security patterns?
+  \item \textbf{RQ2}: Are the repairs acceptable to the contributors of the mobile application?
+\end{itemize}
 
 
 % =================================================
-\section{{\system}: Finding and Repairing Security Bugs}
+\section{\textbf{\system: Finding and Repairing Security Bugs}}
 \label{sec:approach}
 % =================================================
 {\system} is presented, which given a buggy program, automatically locates vulnerabilities and generates a repair patch that passes a test suite encoding the required behavior. 
@@ -148,7 +152,7 @@ and use of a small number for the iteration count in PBE algorithms (min 1k iter
 		Social & 23 & 62,658 &   594   &	4,317   &  3,386 & 1,861\\
 		Utility & 11 & 29,673 &	303   &	2,346   &  1,424 & 2,379 \\
 	\end{tabular}%
-	\caption{\footnotesize{{\numSubjectApp} Android projects partitioned by {\numCategory} categories with the average number of Lines of Source Code (LOC),  classes, methods, fields and commits}}
+	\caption{\footnotesize{{\numSubjectApp} Android projects partitioned into {\numCategory} groups with the average number of Lines of Source Code (LOC), classes, methods, fields and commits}}
 	\label{tb:subjectAppSize}
 	\vspace{-.1in}
 \end{table}
@@ -162,14 +166,14 @@ and use of a small number for the iteration count in PBE algorithms (min 1k iter
 \input{tex/sec_static_analysis.tex}
 
 % =================================================
-\section{Experimentation and Preliminary Results}
+\section{\textbf{Experimentation and Preliminary Results}}
 \label{sec:experiment}
 % =================================================
 
 To evaluate the effectiveness of {\system}, {\totalRepositories} repositories where cloned from GitHub, {\numSubjectApp} were found to use \ll{javax.crypto} APIs. A batch script was used to crawl GitHub repositories based on four search queries: Java programming language, Android platform, commits pushed after January 1st 2018, and start rates > 100. Table~\ref{tb:subjectAppSize} shows the size of each subject project, measuring the number of LOC and the average number of classes, methods, and fields. The {\numSubjectApp} projects are grouped by {\numCategory} categories based on a manual review of the project descriptions. 
 
 % ==================================================
-\section{Conclusion}
+\section{\textbf{Conclusion}}
 \label{sec:conclusion}
 % ==================================================
 This paper presents {\system} to find and repair security bugs based on {\numPatterns} common security patterns.
