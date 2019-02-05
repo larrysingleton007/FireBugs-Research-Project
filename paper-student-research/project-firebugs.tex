@@ -34,7 +34,7 @@ The intent of this evaluation is to design a series of extensible security patte
 % =================================================
 
 Design and development of a successful and secure mobile application takes a great deal of effort and can be a daunting task even for the most seasoned and experienced. 
-With cyber crime on the rise~\cite{ashford2018} it is extremely important to get security right the first time.
+With cyber crime on the rise it is extremely important to get security right the first time.
 Failure can expose vulnerabilities and make applications susceptible to attack, potentially resulting in financial loss or degraded credibility. 
 Given the large amount of mobile applications in the wild, an automated approach to detect and repair vulnerabilities is needed.
 
@@ -53,13 +53,13 @@ which aims to detect vulnerabilities, automate the generation of repair patches 
 
 %
 
-The typical approach most organizations take to detecting security vulnerabilities is penetrate-and-patch~\cite{mcgraw2001} (only fixing the problem once it has been exploited), which is indeed a bad approach given the constant growth of newly discovered security vulnerabilities~\cite{hafiz2012growing}.
+The typical approach most organizations take to detecting security vulnerabilities is penetrate-and-patch  (only fixing the problem once it has been exploited), which is indeed a bad approach given the constant growth of newly discovered security vulnerabilities.
 
-In contrast, {\system} has the follow benefits to developers:
+In contrast, {\system} has the following benefits to developers:
 systematically specify declarative expressions in a repair template,
 search vulnerable program locations based on templates,
 automatically generate repair patches for detected security vulnerabilities,
-regression tests selection (RTS)~\cite{gligoric2015practical} are executed achieving significant savings in time,
+regression tests selection (RTS) are executed achieving significant savings in time,
 patch is weaved dynamically at runtime~\cite{popovici2002dynamic}.
 
 %
@@ -103,7 +103,7 @@ weak hash function, weak random number generator, and weak password-based encryp
 The second category contains three types of misuses: 
 selection/generation of parameter values for encryption algorithms,
 improper post-processing of the encryption key,
-and use of a small number for the iteration count in PBE algorithms (min 1k iterations recommended~\cite{RFC2898})
+and use of a small number for the iteration count in PBE algorithms (min 1k iterations recommended)
 
 % =================================================
 \begin{table}[!t]
