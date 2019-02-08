@@ -13,18 +13,17 @@
 \IEEEauthorblockN{Larry Singleton}
 \IEEEauthorblockA{Dept. of Computer Science, University of Nebraska, Omaha, NE 68182, USA \\
 larrysingleton@unomaha.edu}
-\\[-5ex]
+%\\[-5ex]
 }
 \maketitle
 
 \begin{abstract} 
+While many advanced cryptography algorithms are available to developers, using corresponding APIs is challenging. The misuse of cryptography APIs often causes vulnerability issues.
 %
-Mobile application development in the modern era requires a solid understanding of both security techniques and knowledge of encryption protocols. With more than a dozen different cipher algorithms available to developers, deciding upon the best choice to use is a challenging task. A poor selection can result in loss of revenue and credibility.
+This paper presents an approach for {\systemName} ({\system}), which focuses on security vulnerabilities\textemdash misuse of cryptographic APIs in Android apps.
 %
-This research presents an approach for {\systemName} ({\system}), which focuses on automation and repair of security vulnerabilities in Android applications using predefined security patterns.
-%
-The intent of this evaluation is to design a series of extensible security patterns to automate and reduce maintenance cycles, improve quality and knowledge of security best practices.
-%
+In our evaluation, we investigated {\totalRepositories} Android app repositories to evaluate our approach by applying {\system} to {\numSubjectApp} Android apps that use \ll{javax.crypto} APIs to implement security functionalities.
+
 \end{abstract}
 
 % =================================================
