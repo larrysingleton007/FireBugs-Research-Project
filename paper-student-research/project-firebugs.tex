@@ -40,8 +40,8 @@ Given the large number of mobile applications in the wild, an automated approach
 Recent research has been performed in the area of automated patch repair~\cite{genprog:tse2012, kim2013automatic}. 
 Although these works have presented some impressive results, they rely upon random code generation to provide patch mutations, 
 which do not always produce commonsense output, thus making it difficult for developers to review and accept the generated patch.
-Their repair approaches are not specific to security-related bugs,  
-thus realizing the need for an automated repair approach focused on {common security bug patterns}. Table~\ref{tb:misuse-patterns} shows common security bugs that misuse encryption algorithms.
+These repair methods are not specific to security-related bugs, thus realizing the need for an automated repair approach focused on {common security bug patterns}. 
+Table~\ref{tb:misuse-patterns} shows common security bugs that misuse encryption algorithms.
 
 %
 
@@ -108,7 +108,7 @@ Fewer than 1000 Iterations for PBE	& 	& $\surd$	& 	\\
 %the effectiveness and capability to repair bugs,
 %the correctness of generated repair patches,
 %and the ability to pass all related tests. 
-Through this research, the following research questions are asked.
+Through this research, the following questions are asked:
 \begin{itemize}
 \item 
 \textbf{RQ1}: How correctly does {\system} represent security patterns?
@@ -197,7 +197,7 @@ To apply a repair patch to a buggy program, {\system} uses Aspect-Oriented Progr
 \label{sec:experiment}
 % =================================================
 
-To evaluate the effectiveness of {\system}, {\totalRepositories} repositories where cloned from GitHub, {\numSubjectApp} were found to use \ll{javax.crypto} APIs. A batch script was used to crawl GitHub repositories based on four search queries: Java programming language, Android platform, commits pushed after January 1st 2018, and start rates > 100. Table~\ref{tb:subjectAppSize} shows the size of each subject project, measuring the number of LOC and the average number of classes, methods, and fields. The {\numSubjectApp} projects are grouped by {\numCategory} categories based on a manual review of the project descriptions. 
+To evaluate the effectiveness of {\system}, {\totalRepositories} repositories where cloned from GitHub, {\numSubjectApp} were found to use \ll{javax.crypto} APIs. A batch script was used to crawl GitHub repositories based on four search queries: Java programming language, Android platform, commits pushed after January 1\textsuperscript{st} 2018, and more than 100 stars. Table~\ref{tb:subjectAppSize} shows the size of each subject project, measuring the number of LOC and the average number of classes, methods, and fields. The {\numSubjectApp} projects are grouped by {\numCategory} categories based on a manual review of the project descriptions. 
 
 %In these subject Android apps, a number of vulnerabilities have been reported and fixed over the years. A bug tracking system can be used to find security bugs in real-world applications where professional software developers have patched such issues.
 
