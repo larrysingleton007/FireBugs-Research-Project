@@ -109,20 +109,15 @@ Fewer than 1000 Iterations for PBE	& 	& $\surd$	& 	\\
 %the correctness of generated repair patches,
 %and the ability to pass all related tests. 
 Through this research, the following questions are asked:
-\begin{itemize}
-\item 
 \textbf{RQ1}: How correctly does {\system} represent security patterns?
-\item 
 \textbf{RQ2}: How accurately does {\system} generate repair patches?
-\end{itemize}
-
 
 
 % =================================================
 \begin{figure}[!b]
 \centering
-\centerline{\includegraphics[width=0.99\columnwidth]{./figure/fig_overview.pdf}}
-\vspace{-10pt}
+\centerline{\includegraphics[width=0.99\columnwidth]{./figure/FireBugs_Workflow_Overview.png}}
+\vspace{-15pt}
 \caption{Overview of {\system}'s workflow.}
 \label{fig:workflow}
 \end{figure}
@@ -139,9 +134,9 @@ A dynamic adaptation technique Aspect-Oriented Programming~\cite{filman2004aspec
 
 
 From the workflow shown in Figure~\ref{fig:workflow}, 
-the first step is to collect a set of Android repositories and identify common security patterns across 2 categories of cryptographic misuse.
-Secondly, during phases I \& II, perform static analysis for bug detection and create a code transformation tool for patch generation.
-Finally, establish a thorough evaluation plan for experimental analysis along side engineering a runtime adaptation environment in phase III.
+the first step is to collect a set of Android repositories and identify common security patterns across 2 categories of cryptographic misuse,
+then perform static analysis for bug detection and create a code transformation tool for patch generation.
+Finally, after user inspection of generated patches, establish a thorough evaluation plan for experimental analysis along side engineering a runtime adaptation environment.
 
 % ================================================= 
 \subsection{Security Patterns}
