@@ -1,0 +1,164 @@
+% =========================================
+% A Proposal - GRACA
+% =========================================
+\documentclass[11pt]{article}
+
+\input{./tex/macro}
+\usepackage{graphicx}
+
+% =========================================
+%			begin document
+% =========================================
+\begin{document}
+
+\singlespacing
+% =========================================
+%			overview
+% =========================================
+\thispagestyle{empty}
+
+\begin{center}
+{\large\bf Automated Tool Support for Repairing \\
+Security Bugs in Android Mobile Applications }\\
+\system: \systemName \\
+{\small {\GracaStudent}, Department of Computer Science, University of Nebraska at Omaha}
+\end{center}
+
+% =========================================
+\setcounter{page}{1}
+
+\pagenumbering{arabic} 
+% =========================================
+
+% =========================================
+%			proposed work
+% =========================================
+% Describe concepts/ideas of "recurring changes".
+\noindent{\bf Overview.} 
+
+The development of secure software can sometimes be a challenging task, even for the most experienced. It takes time and patience, through many interations to produce a stable, usable and a secure software platform that can service the needs of end users by providing a sufficiently high enough level of assurance and confidence in the final product. The failure to follow a secure lifecycle development process can lead to exploitation of vulnerabilities, causing stakeholders to be suseptible to losses in finance, reputation and credibility.  Since the average mobile developer making use of GitHub repositories typically does not have the background or support of a large organization to ensure software quality, there is a vast potential for vulnerable applications to expose private information with increases in severity and impact on the rise~\cite{ashford2018}. The steaks are high.
+
+
+% Describe "code reviews" and "code review tools".
+
+% Limitations of "code review tools".
+
+% Limitations of other program analysis tools for code reviews.
+
+% Solution
+
+%
+Overall, my proposed research makes the following contributions:
+%
+
+
+% =========================================
+\section{Description of the GRACA Project} \label{sec:description}
+% =========================================
+
+% =================================================
+\begin{figure}[!h]
+\centering
+\centerline{\includegraphics[width=.98\columnwidth]{./figure/FireBugs_Workflow_Overview.png}}
+\vspace{-.1in}
+\caption{Overview of {\system}'s workflow.}
+\label{fig:workflowOverview}
+\end{figure}
+% =================================================
+
+
+The proposed project presents {\system} that consists of the following three phases ...
+
+% =================================================
+\subsection{\textbf{Phase I: Feature Extraction for Change Patterns}} 
+% =================================================
+
+% =================================================
+\subsection{{\bf Phase II: Differencing and Dependence Analysis}}
+% =================================================
+
+% =================================================
+\subsection{{\bf Phase III: Recurring Change Summarization and Change Anomaly Detection with Trained Models}}
+Our approach creates an edit script that consists of pre- and post-edit versions of a program.
+
+% =================================================
+
+% =================================================
+\subsection{{\bf Project Timeline}}
+The estimated timeline for the entire project from May to December 2019 is as follows. 
+
+% =================================================
+\textbf{May -- July:} I will develop algorithms for training a classifier for change patterns and a code inspection plug-in {\system} for change summarization and anomaly detection.
+%
+\textbf{August -- October:} I will perform rigorous evaluation of the algorithms and {\system} by applying to open source projects to measure the performance and accuracy, and conduct user studies where participants use {\system} during code reviews.
+%
+\textbf{November -- December:} I will analyze evaluation results, write research article, and submit a technical manuscript in the form of a journal.
+
+% =================================================
+\subsection{\textbf{Student and Faculty Mentor Roles}}
+% =================================================
+My adviser Dr. Myoungkyu Song, Assistant Professor, Computer Science Department, will provide technical guidance in terms of empirical studies, design of program analysis algorithms, software plug-in implementation, and tool evaluation.
+% Plan.
+
+%
+Along with my adviser, I plan to publish the research result in a peer-reviewed journal such as the IEEE Transactions on Software Engineering (TSE). The final report will be presented at the Student Research and Creative Activity Fair.
+
+% =================================================
+\subsection{\textbf{Contributions}}
+% =================================================
+The successful completion of this project will provide a new aspect of inspecting complex changes by analyzing an underlying relationship between changes. To best of my knowledge, currently there are no other results on applying a deep neural network (DNN)  technique for learning recurring changes to summarize similar changes and detect incorrect edits. I expect the proposed research to improve software quality by helping developers effectively investigate code modifications in a flexible, scalable, and accurate manner.
+
+% =================================================
+\subsection{\textbf{Overview of Current Work}} 
+% =================================================
+
+% =========================================
+% Budget Justification
+% =========================================
+\pagebreak
+\section{Budget Justification}
+This GRACA grant will support {\GracaStudent} with a graduate summer stipend to perform all the research activities for successfully completing the proposed project. There are no equipment costs since the proposed research is primarily involved in developing the software system. Table~\ref{tab:budget} shows details on budget justification.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lllll}
+\toprule
+\textbf{Item} & \multicolumn{3}{l}{\textbf{Justification}} & \textbf{Cost} \\
+\midrule
+Graduate Student Stipend & \multicolumn{3}{l}{Summer stipend for {\GracaStudent}} & \$5,000.00 \\ \midrule
+          & \multicolumn{3}{l}{\textbf{Working Schedules \& Hours}} & \\ \cline{2-4}
+          & Week 1 & 23-May & 25 hours &  \\
+          & Week 2 & 31-May & 25 hours &  \\
+          & Week 3 & 6-Jun & 25 hours &  \\
+          & Week 4 & 13-Jun & 25 hours &  \\
+          & Week 5 & 20-Jun & 25 hours &  \\
+          & Week 6 & 27-Jun & 25 hours &  \\
+          & Week 7 & 5-Jul & 25 hours &  \\
+          & Week 8 & 11-Jul & 25 hours &  \\
+          & Week 9 & 18-Jul & 25 hours &  \\
+          & Week 10 & 25-Jul & 25 hours &  \\
+          & Week 11 & 1-Aug & 25 hours &  \\
+          & Week 12 & 8-Aug & 25 hours &  \\
+          & Week 13 & 15-Aug & 25 hours &  \\ \cline{2-4}
+          & \textbf{Total} & & \textbf{325 hours} &  \\
+\bottomrule
+\end{tabular}%
+\caption{Budget Justification of the GRACA Research Project.}
+\label{tab:budget}%
+\end{table}
+
+% =========================================
+%			References
+% =========================================
+\pagebreak
+
+\bibliographystyle{ieeetr}
+\bibliography{bib/mainbib.bib}
+
+% =========================================
+\end{document}
+
+
+
+
+
