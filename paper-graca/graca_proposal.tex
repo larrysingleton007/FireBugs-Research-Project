@@ -34,22 +34,107 @@ Security Bugs in Android Mobile Applications }\\
 %			proposed work
 % =========================================
 % Describe concepts/ideas of "recurring changes".
-\noindent{\bf Overview.} 
+\noindent{\bf Overview} 
 
-The development of secure software can sometimes be a challenging task, even for the most experienced. It takes time and patience, through many interations to produce a stable, usable and a secure software platform that can service the needs of end users by providing a sufficiently high enough level of assurance and confidence in the final product. The failure to follow a secure lifecycle development process can lead to exploitation of vulnerabilities, causing stakeholders to be suseptible to losses in finance, reputation and credibility.  Since the average mobile developer making use of GitHub repositories typically does not have the background or support of a large organization to ensure software quality, there is a vast potential for vulnerable applications to expose private information with increases in severity and impact on the rise~\cite{ashford2018}. The steaks are high.
-
-
-% Describe "code reviews" and "code review tools".
-
-% Limitations of "code review tools".
-
-% Limitations of other program analysis tools for code reviews.
-
-% Solution
+The development of secure software can sometimes be a challenging task, even for the most experienced. It takes time and patience, through many iterations to produce a stable, usable and a secure software platform that can service the needs of end users by providing a sufficiently high enough level of assurance and confidence in the final product. Failure to follow a secure life-cycle development process can lead to exploitation of vulnerabilities, causing stakeholders to be susceptible to losses in finance, reputation and credibility.  Since the average mobile developer making use of GitHub repositories typically does not have the background or support of a large organization to ensure software quality, there is a vast potential for vulnerable applications to expose private information with increases in severity and impact on the rise~\cite{ashford2018}, steaks are high. An automated approach is needed to address the security issues of mobile applications, one that provides for both the ability to automatically detect pre-established patterns of security vulnerabilities as well as the ability to dynamically repair those issues.
 
 %
+
+The idea of automated program repair is not new, several important works have recently provided impressive results in the area of genetic programming~\cite{genprog:tse2012, kim2013automatic}. There are underlying limitations to this methodology however. Since genetic programming techniques rely upon a randomness element to generate program output and code fragments, not all results are intelligible. Additionally, the types of bugs these works focus on are typically minor in nature, are primarily of academic interest only and are not specific to security. With the large number of open source projects being developed at any given point in time, there is a need for an automated repair approach to aid developers in safely recovering from and avoiding common security misuse patterns. The patches generated from this automated approach must also be in human readable form, with little code obfuscation to help developers understand the patch output provided during the review process of the defect under inspection.
+
+%
+
+A method of bug detection in application security analysis is to perform penetrate-and-patch activities. There are many problems with this approach to security. For example, only known problems can be patched~\cite{mcgraw2001}. Unless a zero day attack is published, the developers may never know a vulnerability has been exploited.
+
+%
+
+There are a significant and varying amount of vulnerabilities typically encountered in application development, however in the domain of security, problems with encryption are the most prevailing pattern that arises. Lazar et al.~\cite{Lazar:2014:WCS} found that 83\% of application bugs found in the Common Vulnerabilities and Exposures (CVE) database are primarily associated with misuse and misunderstanding of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} reported that Java cryptographic libraries are complex, and difficult for developers to use, especially for those who lack domain specific security knowledge. A variety of tools making use of common security patterns have shown promise in the detection of cryptographic vulnerabilities~\cite{li2014:iCryptoTracer, Egele:2013:ESC, Shuai:2014:Modelling}.  Table~\ref{tb:misuse-patterns} presents a summary of common security misuse encryption algorithms.
+
+%
+
 Overall, my proposed research makes the following contributions:
-%
+(A) security patterns representing required behaviors and encoding common repair patterns to fix vulnerable anomalies,
+(B) an automated approach that leverages security patterns to detect security vulnerabilities and generates a repair patch that is dynamically weaved in a program at runtime,
+and (C)	experimental analysis for the evaluation of repair capability.
+
+% =================================================
+\begin{table}[t]
+	\footnotesize
+	%\begin{tabular}{|p{1in}|p{0.4in}|p{0.4in}|p{0.4in}|p{0.4in}|}
+	\begin{tabular}{@{}l|lll@{}}%{|>{\raggedright}p{1.5in}<{}|p{0.4in}|p{0.4in}|p{0.4in}|}
+		{Misuse Pattern}	& 
+		{\cite{li2014:iCryptoTracer}}	& 
+		{\cite{Egele:2013:ESC}}	& 
+		{\cite{Shuai:2014:Modelling}} \\\midrule
+		ECB Mode	& $\surd$	& $\surd$	& $\surd$	\\
+		Risky/broken Symmetric Encryption Algorithm 	& 	& 	& $\surd$	\\
+		RSA algorithm without OAEP	& 	& 	& $\surd$	\\
+		Reversible One-way Hash	& 	& 	& $\surd$	\\
+		Non-random IV for CBC Encryption	& $\surd$	& $\surd$	& $\surd$	\\
+		Constant Encryption Keys	& $\surd$	& $\surd$	& 	\\
+		Static Seeds for SecureRandom	& 	& $\surd$	& 	\\
+		Insufficient Key Length	& 	& 	& $\surd$	\\
+		Reusing Same Cryptographic Key	& 	& 	& $\surd$	\\
+		Constant Salts for PBE	& 	& $\surd$	& 	\\
+		Fewer than 1000 Iterations for PBE	& 	& $\surd$	& 	\\
+	\end{tabular}
+	\caption{Encryption misuse patterns detected by existing tools.}
+	\label{tb:misuse-patterns}
+\end{table}
+% =================================================
+\begin{table}[!t]
+	\footnotesize
+	\centering
+	\begin{tabular}{@{}lll@{}}
+		& Weak & Strong \\\midrule 
+		Encryption Algorithm    & DES       & 3-DES \\
+		and its Mode            & AES       & AES-CBC \\
+		& AES-ECB   & AES-CFB \\
+		& AES-CTR   & AES-OFB \\
+		& Blowfish  & AES-CCM \\
+		&           & AES-GCM \\
+		&           & RSA \\
+		&           & Elliptic Curve \\
+		& RC2       & RC4, RC5 \\
+		\midrule
+		Hash Function   & MD2, MD5  & HMAC \\
+		& SHA-1     & SHA-2 \\
+		&           & SHA-3 \\
+		\midrule
+		Random Number   &   & TRNG \\
+		Generator       &   & PRNG \\
+		\midrule
+		Password-Based  & PBKDF1 & PBKDF2 \\
+		Encryption      &       & \\
+	\end{tabular}
+	\caption{Selection of Cryptographic Algorithms}
+	\label{tb:weakalgo}
+\end{table}
+% ================================================= 
+\begin{table}[!t]
+	\footnotesize
+	\centering
+	\begin{tabular}{l|c|c|c|c|c|c}
+		Group & Prj & LOC & Class & Method & Field & Commit  \\\midrule 
+		Browser & 2 & 229,389 & 2,944	  & 22,917  & 13,731 & 61 \\
+		Client & 8 & 48,233  &   386   & 3,165   &  2,250 & 4,150 \\
+		Demo & 4 & 10,435  &	267   &	1,020   &    429 & 276 \\
+		Devtool & 66 & 31,340  &	393   &	2,991   &  1,296 & 960 \\
+		Entmnt & 22 & 33,626  &	414   &	2,907   &  1,805 & 1,988 \\
+		Finance & 11 & 41,541  &	441   &	3,866   &  1,890 & 2,139 \\
+		Health & 3 & 50,550  &	504   &	4,217   &  3,029 & 1,917 \\
+		Library & 11 & 28,831  &	570   &	2,727	&  2,988 & 217 \\
+		Security & 39 & 22,426  &	253   &	1,480   &	 794 & 460 \\
+		Social & 23 & 62,658 &   594   &	4,317   &  3,386 & 1,861\\
+		Utility & 11 & 29,673 &	303   &	2,346   &  1,424 & 2,379 \\
+	\end{tabular}%
+	\caption{\footnotesize{{\numSubjectApp} Android projects partitioned into {\numCategory} groups with the average number of Lines of Source Code (LOC), classes, methods, fields and commits}}
+	\label{tb:subjectAppSize}
+	\vspace{-.1in}
+\end{table}
+
+% =================================================
+
 
 
 % =========================================
