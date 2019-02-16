@@ -5,6 +5,9 @@
 
 \input{./tex/macro}
 \usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage[font=footnotesize, labelfont=bf]{caption}
 
 % =========================================
 %			begin document
@@ -46,41 +49,54 @@ The idea of automated program repair is not new, several important works have re
 
 A method of bug detection in application security analysis is to perform penetrate-and-patch activities. There are many problems with this approach to security. For example, only known problems can be patched~\cite{mcgraw2001}. Unless a zero day attack is published, the developers may never know a vulnerability has been exploited.
 
-%
+% =================================================
+% Encryption Misuse Table
+% =================================================
+\input{table/encryptionMisuse.tex}
 
-There are a significant and varying amount of vulnerabilities typically encountered in application development, however in the domain of security, problems with encryption are the most prevailing pattern that arises. Lazar et al.~\cite{Lazar:2014:WCS} found that 83\% of application bugs found in the Common Vulnerabilities and Exposures (CVE) database are primarily associated with misuse and misunderstanding of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} reported that Java cryptographic libraries are complex, and difficult for developers to use, especially for those who lack domain specific security knowledge. A variety of tools making use of common security patterns have shown promise in the detection of cryptographic vulnerabilities~\cite{li2014:iCryptoTracer, Egele:2013:ESC, Shuai:2014:Modelling}. Another tool of importance is CDRep~\cite{Ma:2016:CDRep}, which is the closest existing work to this project, which builds upon the work of Egele et. al~\cite{Egele:2013:ESC} with the use of a set of rules to fix cryptographic misuse via manually created templates that are predominately focused on the use of constant values. Table~\ref{tb:misuse-patterns} presents a summary of common security misuse encryption algorithms.
-
-%
+There are a significant and varying amount of vulnerabilities typically encountered in application development, however in the domain of security, problems with encryption are the most prevailing pattern that arises. Lazar et al.~\cite{Lazar:2014:WCS} found that 83\% of application bugs found in the Common Vulnerabilities and Exposures (CVE) database are primarily associated with misuse and misunderstanding of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} reported that Java cryptographic libraries are complex, and difficult for developers to use, especially for those who lack domain specific security knowledge. A variety of tools making use of common security patterns have shown promise in the detection of cryptographic vulnerabilities~\cite{li2014:iCryptoTracer, Egele:2013:ESC, Shuai:2014:Modelling}. Another tool of importance is CDRep~\cite{Ma:2016:CDRep}, which is the closest existing work to this project, which builds upon the work of Egele et. al~\cite{Egele:2013:ESC} with the use of a set of rules to fix cryptographic misuse via manually created templates that are predominately focused on the use of constant values. Table~\ref{tb:misuse-patterns} presents a summary of common security misuse encryption algorithms found to be in use by these existing tools.
 
 % =========================================
 \section{Description of the GRACA Project} \label{sec:description}
 % =========================================
+
+% =================================================
+% Project Workflow Figure
+% =================================================
+\input{figure/workflow.tex}
+
 My proposed research project named {\system}, a novel approach for automatically {\systemName}, makes the following contributions:
-(A) security patterns representing required behaviors and encoding common repair patterns to fix vulnerable anomalies,
-(B) an automated approach that leverages security patterns to detect security vulnerabilities and generates a repair patch that is dynamically weaved in a program at runtime,
-and (C)	experimental analysis for the evaluation of repair capability. The following phases of the project are outlined in the workflow shown in Figure~\ref{fig:workflowOverview} and described below.
+\begin{itemize}[noitemsep]
+	\item Security patterns representing required behaviors and encoding common repair patterns to fix vulnerable anomalies.
+	\item An automated approach that leverages security patterns to detect security vulnerabilities and generates a repair patch that is dynamically weaved in a program at run-time, and experimental analysis for the evaluation of repair capability. 
+\end{itemize}
 
 % =================================================
-\subsection{\textbf{Phase 0: Setup}} 
+\subsection{\textbf{Phase 0: Setup}} \label{subsec:phase0}
 % =================================================
-During the setup phase, a bash crawler was implemented to collect {\totalRepositories} Android applications from GitHub. Through a series of additional bash scripts and a Java AST Visitor implementation, {\numPatterns} common security patterns in two categories of cryptographic misuse were identified in {\numSubjectApp} repositories that were partitioned into {\numCategory} groups, which is represented in Table~\ref{tb:subjectAppSize}.
+During the setup phase, a bash crawler will be implemented to collect {\totalRepositories} Android applications from GitHub. The criteria for selection will include projects that (1) use the Java programming language, (2) are built on the Android platform, (3) are active with commits after 2018/01/01, and (4) have at least 100 stars showing a base level of interest.
+
+Through a series of additional bash scripts and a Java AST Visitor implementation, common security patterns will be identified in two categories of cryptographic misuse shown in Table~\ref{tb:misuse-patterns}. A minimum target of {\numSubjectApp} out of {\totalRepositories} repositories collected that make use of the \ll{javax.crypto} API will be the focus of static analysis techniques, and then manually partitioned into categories for grouping. Data collection points will also include measurements of the number of lines of codes, and counts of classes, methods and fields.
 
 % =================================================
-\subsection{\textbf{Phase I: Security Bug Detection}} 
+\subsection{\textbf{Phase I: Security Bug Detection}} \label{subsec:phase1}
 % =================================================
+To determine vulnerabilities in each of the {\numSubjectApp} repositories that use \ll{javax.crypto}, program slicing and data flow analysis techniques will be used to determine and identify only those statements that are semantically dependent. From the program dependence graphs generated from program slicing, variables will be tracked backwards starting at one of the predetermined security patterns. Semantic differences will be identified between methods using inter-procedural control and data flow analysis.
 
 % =================================================
-\subsection{{\bf Phase II: Repair Patch Generation}}
+\subsection{{\bf Phase II: Repair Patch Generation}} \label{subsec:phase2}
 % =================================================
 
+
+
 % =================================================
-\subsection{{\bf Phase III: Dynamic Patch Adaptation}}
+\subsection{{\bf Phase III: Dynamic Patch Adaptation}} \label{subsec:phase3}
 Our approach creates an edit script that consists of pre- and post-edit versions of a program.
 
 % =================================================
 
 % =================================================
-\subsection{{\bf Project Timeline}}
+\subsection{{\bf Project Timeline}} \label{subsec:timeline}
 The estimated timeline for the entire project from May to December 2019 is as follows. 
 
 % =================================================
@@ -93,7 +109,7 @@ The estimated timeline for the entire project from May to December 2019 is as fo
 \textbf{November -- December:} I will analyze evaluation results, write research article, and submit a technical manuscript in the form of a journal.
 
 % =================================================
-\subsection{\textbf{Student and Faculty Mentor Roles}}
+\subsection{\textbf{Student and Faculty Mentor Roles}} \label{subsec:roles}
 % =================================================
 My adviser Dr. Myoungkyu Song, Assistant Professor, Computer Science Department, will provide technical guidance in terms of empirical studies, design of program analysis algorithms, software plug-in implementation, and tool evaluation.
 
@@ -101,12 +117,12 @@ My adviser Dr. Myoungkyu Song, Assistant Professor, Computer Science Department,
 Along with my adviser, I plan to publish the research results in a peer-reviewed journal such as the IEEE Transactions on Software Engineering (TSE). The final report will be presented at the Student Research and Creative Activity Fair.
 
 % =================================================
-\subsection{\textbf{Contributions}}
+\subsection{\textbf{Contributions}} \label{subsec:contributions}
 % =================================================
 
 
 % =================================================
-\subsection{\textbf{Overview of Current Work}} 
+\subsection{\textbf{Overview of Current Work}} \label{subsec:overview}
 % =================================================
 
 % =========================================
@@ -116,42 +132,15 @@ Along with my adviser, I plan to publish the research results in a peer-reviewed
 \section{Budget Justification}
 This GRACA grant will support {\GracaStudent} with a graduate summer stipend to perform all the research activities for successfully completing the proposed project. There are no equipment costs since the proposed research is primarily involved in developing the software system. Table~\ref{tab:budget} shows details on budget justification.
 
-\begin{table}[htbp]
-\centering
-\begin{tabular}{lllll}
-\toprule
-\textbf{Item} & \multicolumn{3}{l}{\textbf{Justification}} & \textbf{Cost} \\
-\midrule
-Graduate Student Stipend & \multicolumn{3}{l}{Summer stipend for {\GracaStudent}} & \$5,000.00 \\ \midrule
-          & \multicolumn{3}{l}{\textbf{Working Schedules \& Hours}} & \\ \cline{2-4}
-          & Week 1 & 23-May & 25 hours &  \\
-          & Week 2 & 31-May & 25 hours &  \\
-          & Week 3 & 6-Jun & 25 hours &  \\
-          & Week 4 & 13-Jun & 25 hours &  \\
-          & Week 5 & 20-Jun & 25 hours &  \\
-          & Week 6 & 27-Jun & 25 hours &  \\
-          & Week 7 & 5-Jul & 25 hours &  \\
-          & Week 8 & 11-Jul & 25 hours &  \\
-          & Week 9 & 18-Jul & 25 hours &  \\
-          & Week 10 & 25-Jul & 25 hours &  \\
-          & Week 11 & 1-Aug & 25 hours &  \\
-          & Week 12 & 8-Aug & 25 hours &  \\
-          & Week 13 & 15-Aug & 25 hours &  \\ \cline{2-4}
-          & \textbf{Total} & & \textbf{325 hours} &  \\
-\bottomrule
-\end{tabular}%
-\caption{Budget Justification of the GRACA Research Project.}
-\label{tab:budget}%
-\end{table}
+% =================================================
+% Encryption Misuse Table
+% =================================================
+\input{table/budget.tex}
 
 % =========================================
 % Tables and Figures
 % =========================================
-%\pagebreak
-% =================================================
-% Encryption Misuse Table
-% =================================================
-\input{table/encryptionMisuse.tex}
+\pagebreak
 
 % =================================================
 % Cryptographic Algorithms Table
@@ -162,11 +151,6 @@ Graduate Student Stipend & \multicolumn{3}{l}{Summer stipend for {\GracaStudent}
 % Android Projects Table
 % =================================================
 \input{table/androidProjects.tex}
-
-% =================================================
-% Project Workflow Figure
-% =================================================
-\input{figure/workflow.tex}
 
 % =========================================
 %			References

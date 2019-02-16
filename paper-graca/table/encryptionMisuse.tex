@@ -1,16 +1,15 @@
 % !TEX root = ../graca_proposal.tex
 % =================================================
 
-\begin{table}[t]
+\begin{wrapfigure}{r}{0.45\textwidth}
 	\footnotesize
-	%\begin{tabular}{|p{1in}|p{0.4in}|p{0.4in}|p{0.4in}|p{0.4in}|}
-	\begin{tabular}{@{}l|lll@{}}%{|>{\raggedright}p{1.5in}<{}|p{0.4in}|p{0.4in}|p{0.4in}|}
-		{Misuse Pattern}	& 
-		{\cite{li2014:iCryptoTracer}}	& 
-		{\cite{Egele:2013:ESC}}	& 
-		{\cite{Shuai:2014:Modelling}} \\\midrule
+	\begin{tabular}{@{}l|lll@{}}
+		\bf{Encryption Misuse Pattern}	& 
+		\bf{\cite{li2014:iCryptoTracer}}	& 
+		\bf{\cite{Egele:2013:ESC}}	& 
+		\bf{\cite{Shuai:2014:Modelling}} \\\midrule
 		ECB Mode	& $\surd$	& $\surd$	& $\surd$	\\
-		Risky/broken Symmetric Encryption Algorithm 	& 	& 	& $\surd$	\\
+		Risky/broken Symmetric Encryption 	& 	& 	& $\surd$	\\
 		RSA algorithm without OAEP	& 	& 	& $\surd$	\\
 		Reversible One-way Hash	& 	& 	& $\surd$	\\
 		Non-random IV for CBC Encryption	& $\surd$	& $\surd$	& $\surd$	\\
@@ -21,6 +20,7 @@
 		Constant Salts for PBE	& 	& $\surd$	& 	\\
 		Fewer than 1000 Iterations for PBE	& 	& $\surd$	& 	\\
 	\end{tabular}
-	\caption{Encryption misuse patterns detected by existing tools.}
+	\vspace{-10pt}
+	\caption{misuse patterns found by existing tools}
 	\label{tb:misuse-patterns}
-\end{table}
+\end{wrapfigure}
