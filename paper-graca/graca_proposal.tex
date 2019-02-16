@@ -71,61 +71,62 @@ My proposed research project named {\system}, a novel approach for automatically
 	\item An automated approach that leverages security patterns to detect security vulnerabilities and generates a repair patch that is dynamically weaved in a program at run-time, and experimental analysis for the evaluation of repair capability. 
 \end{itemize}
 
-The workflow presented in Figure~\ref{fig:workflowOverview} is further described in the below subsections~\ref{subsec:phase0} through ~\ref{subsec:phase3}.
+The workflow presented in Figure~\ref{fig:workflowOverview} is further described in the below subsections~\ref{subsec:setup} -~\ref{subsec:verification}.
 
 % =================================================
-\subsection{\textbf{Phase 0: Setup}} \label{subsec:phase0}
+\subsection{\textbf{Phase I: Setup}} \label{subsec:setup}
 % =================================================
-During the setup phase, a bash crawler will be implemented to collect {\totalRepositories} Android applications from GitHub. The criteria for selection will include projects that (1) use the Java programming language, (2) are built on the Android platform, (3) are active with commits after 2018/01/01, and (4) have at least 100 stars showing a base level of interest.
+During the setup phase, a bash crawler will be implemented to collect {\totalRepositories} Android applications from GitHub. The criteria for selection will include projects that (1) use the Java programming language, (2) are built on the Android platform, (3) are active with commits after January 1\textsuperscript{st} 2018, and (4) have at least 100 stars showing a base level of interest.
 
 Through a series of additional bash scripts and a Java AST Visitor implementation, common security patterns will be identified in two categories of cryptographic misuse shown in Figure~\ref{tb:misuse-patterns}. A minimum target of {\numSubjectApp} out of {\totalRepositories} repositories collected that make use of the \ll{javax.crypto} API will be the focus of static analysis techniques, and then manually partitioned into categories for grouping. Data collection points will also include measurements of the number of lines of codes, and counts of classes, methods and fields.
 
+An initial set of repair patch templates (edit operations that compute AST differences between pre and post repair patch~\cite{fluri2007change}) will be created to address some of the more common misuse patterns for use in subsequent phases. The repair templates are expected to increase in number as the project progresses.
+
 % =================================================
-\subsection{\textbf{Phase I: Security Bug Detection}} \label{subsec:phase1}
+\subsection{\textbf{Phase II: Security Bug Detection}} \label{subsec:detection}
 % =================================================
 To determine vulnerabilities in each of the {\numSubjectApp} repositories that use \ll{javax.crypto}, program slicing and data flow analysis techniques will be used to determine and identify only those statements that are semantically dependent. From the program dependence graphs generated from program slicing, variables will be tracked backwards starting at one of the predetermined security patterns. Semantic differences will be identified between methods using inter-procedural control and data flow analysis.
 
 % =================================================
-\subsection{{\bf Phase II: Repair Patch Generation}} \label{subsec:phase2}
+\subsection{{\bf Phase III: Repair Patch Generation}} \label{subsec:generation}
 % =================================================
-
-
-
-% =================================================
-\subsection{{\bf Phase III: Dynamic Patch Adaptation}} \label{subsec:phase3}
-Our approach creates an edit script that consists of pre- and post-edit versions of a program.
+Here, the goal is to parse a program's source code into Abstract Syntax Trees (AST), to analyse both vulnerable and adjacent locations to determine if these matched locations are candidates for dynamic editing by repair patch templates. If this is successful, a repair patch will be generated for use in the next phase.
 
 % =================================================
+\subsection{{\bf Phase IV: Dynamic Patch Adaptation}} \label{subsec:adaptation}
+The generated repair patch will be used to modify the target program's AST based upon edit operations defined within the templates. To do this, an approach called Aspect-Oriented Programming (AOP)~\cite{filman2004aspect} will be used to provide separation of concerns (SoC) for repairs with aspects woven into join points of matched vulnerable locations, which will be accomplished through dynamic run-time adaptation~\cite{popovici2002dynamic}. 
+
+% =================================================
+\subsection{{\bf Phase V: Verification}} \label{subsec:verification}
+Change impact analysis~\cite{ren2006identifying} techniques will be used to identify a subset of regression tests that may have been altered due to the act of applying a repair patch. Call graphs will be constructed by tracing the execution against the modified version and comparing against the call graphs of the program prior to patching.
 
 % =================================================
 \section{{\bf Project Timeline}} \label{subsec:timeline}
 The estimated timeline for the entire project from May to December 2019 is as follows. 
 
 % =================================================
-\textbf{May -- July:} I will develop algorithms for training a classifier for change patterns and a code inspection plug-in {\system} for change summarization and anomaly detection.
-%
+\textbf{May -- July:} Develop a set of static analysis algorithms (bash/Java) for extraction of data points from the {\totalRepositories} GitHub open source projects, as well as defining repair templates for use in {\systemName}.
 
-\textbf{August -- October:} I will perform rigorous evaluation of the algorithms and {\system} by applying to open source projects to measure the performance and accuracy, and conduct user studies where participants use {\system} during code reviews.
-%
+\textbf{August -- October:} Perform rigorous evaluation of the algorithms by applying these techniques to open source projects to measure the performance and accuracy of {\system}.
 
-\textbf{November -- December:} I will analyze evaluation results, write research article, and submit a technical manuscript in the form of a journal.
+\textbf{November -- December:} Analyze evaluation results, write various research articles, and submit a technical manuscript in the form of a journal. 
+
+Finally, provide answers to my research questions:
+
+\begin{itemize}[noitemsep]
+	\item 
+	\textbf{RQ1}: How correctly does {\system} represent security patterns?
+	\item 
+	\textbf{RQ2}: How accurately does {\system} generate repair patches?
+\end{itemize}
 
 % =================================================
 \section{\textbf{Student and Faculty Mentor Roles}} \label{subsec:roles}
 % =================================================
-My adviser Dr. Myoungkyu Song, Assistant Professor, Computer Science Department, will provide technical guidance in terms of empirical studies, design of program analysis algorithms, software plug-in implementation, and tool evaluation.
+My adviser Dr. Myoungkyu Song, Assistant Professor in the department of Computer Science, will provide technical guidance in terms of empirical studies, design of program analysis algorithms, software implementation, and tool evaluation.
 
 %
-Along with my adviser, I plan to publish the research results in a peer-reviewed journal such as the IEEE Transactions on Software Engineering (TSE). The final report will be presented at the Student Research and Creative Activity Fair.
-
-% =================================================
-\section{\textbf{Contributions}} \label{subsec:contributions}
-% =================================================
-
-
-% =================================================
-\section{\textbf{Overview of Current Work}} \label{subsec:overview}
-% =================================================
+Along with my adviser, and committee members Dr. Harvey Siy and Dr. Rui Zhao, I plan to publish the research results in a peer-reviewed journal such as the IEEE Transactions on Software Engineering (TSE). The final report will be presented at the Student Research and Creative Activity Fair.
 
 % =========================================
 % Budget Justification
@@ -139,20 +140,6 @@ This GRACA grant will support {\GracaStudent} with a graduate summer stipend to 
 % =================================================
 \input{table/budget.tex}
 
-% =========================================
-% Tables and Figures
-% =========================================
-\pagebreak
-
-% =================================================
-% Cryptographic Algorithms Table
-% =================================================
-\input{table/cryptoAlgorithms.tex}
-
-% =================================================
-% Android Projects Table
-% =================================================
-\input{table/androidProjects.tex}
 
 % =========================================
 %			References
