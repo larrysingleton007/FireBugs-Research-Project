@@ -54,7 +54,7 @@ A method of bug detection in application security analysis is to perform penetra
 % =================================================
 \input{table/encryptionMisuse.tex}
 
-There are a significant and varying amount of vulnerabilities typically encountered in application development, however in the domain of security, problems with encryption are the most prevailing pattern that arises. Lazar et al.~\cite{Lazar:2014:WCS} found that 83\% of application bugs found in the Common Vulnerabilities and Exposures (CVE) database are primarily associated with misuse and misunderstanding of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} reported that Java cryptographic libraries are complex, and difficult for developers to use, especially for those who lack domain specific security knowledge. A variety of tools making use of common security patterns have shown promise in the detection of cryptographic vulnerabilities~\cite{li2014:iCryptoTracer, Egele:2013:ESC, Shuai:2014:Modelling}. Another tool of importance is CDRep~\cite{Ma:2016:CDRep}, which is the closest existing work to this project, which builds upon the work of Egele et. al~\cite{Egele:2013:ESC} with the use of a set of rules to fix cryptographic misuse via manually created templates that are predominately focused on the use of constant values. Table~\ref{tb:misuse-patterns} presents a summary of common security misuse encryption algorithms found to be in use by these existing tools.
+There are a significant and varying amount of vulnerabilities typically encountered in application development, however in the domain of security, problems with encryption are the most prevailing pattern that arises. Lazar et al.~\cite{Lazar:2014:WCS} found that 83\% of application bugs found in the Common Vulnerabilities and Exposures (CVE) database are primarily associated with misuse and misunderstanding of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} reported that Java cryptographic libraries are complex, and difficult for developers to use, especially for those who lack domain specific security knowledge. A variety of tools making use of common security patterns have shown promise in the detection of cryptographic vulnerabilities~\cite{li2014:iCryptoTracer, Egele:2013:ESC, Shuai:2014:Modelling}. Another tool of importance is CDRep~\cite{Ma:2016:CDRep}, which is the closest existing work to this project, which builds upon the work of Egele et. al~\cite{Egele:2013:ESC} with the use of a set of rules to fix cryptographic misuse via manually created templates that are predominately focused on the use of constant values. Figure~\ref{tb:misuse-patterns} presents a summary of common security misuse encryption algorithms found to be in use by these existing tools.
 
 % =========================================
 \section{Description of the GRACA Project} \label{sec:description}
@@ -71,12 +71,14 @@ My proposed research project named {\system}, a novel approach for automatically
 	\item An automated approach that leverages security patterns to detect security vulnerabilities and generates a repair patch that is dynamically weaved in a program at run-time, and experimental analysis for the evaluation of repair capability. 
 \end{itemize}
 
+The workflow presented in Figure~\ref{fig:workflowOverview} is further described in the below subsections~\ref{subsec:phase0} through ~\ref{subsec:phase3}.
+
 % =================================================
 \subsection{\textbf{Phase 0: Setup}} \label{subsec:phase0}
 % =================================================
 During the setup phase, a bash crawler will be implemented to collect {\totalRepositories} Android applications from GitHub. The criteria for selection will include projects that (1) use the Java programming language, (2) are built on the Android platform, (3) are active with commits after 2018/01/01, and (4) have at least 100 stars showing a base level of interest.
 
-Through a series of additional bash scripts and a Java AST Visitor implementation, common security patterns will be identified in two categories of cryptographic misuse shown in Table~\ref{tb:misuse-patterns}. A minimum target of {\numSubjectApp} out of {\totalRepositories} repositories collected that make use of the \ll{javax.crypto} API will be the focus of static analysis techniques, and then manually partitioned into categories for grouping. Data collection points will also include measurements of the number of lines of codes, and counts of classes, methods and fields.
+Through a series of additional bash scripts and a Java AST Visitor implementation, common security patterns will be identified in two categories of cryptographic misuse shown in Figure~\ref{tb:misuse-patterns}. A minimum target of {\numSubjectApp} out of {\totalRepositories} repositories collected that make use of the \ll{javax.crypto} API will be the focus of static analysis techniques, and then manually partitioned into categories for grouping. Data collection points will also include measurements of the number of lines of codes, and counts of classes, methods and fields.
 
 % =================================================
 \subsection{\textbf{Phase I: Security Bug Detection}} \label{subsec:phase1}
@@ -96,7 +98,7 @@ Our approach creates an edit script that consists of pre- and post-edit versions
 % =================================================
 
 % =================================================
-\subsection{{\bf Project Timeline}} \label{subsec:timeline}
+\section{{\bf Project Timeline}} \label{subsec:timeline}
 The estimated timeline for the entire project from May to December 2019 is as follows. 
 
 % =================================================
@@ -109,7 +111,7 @@ The estimated timeline for the entire project from May to December 2019 is as fo
 \textbf{November -- December:} I will analyze evaluation results, write research article, and submit a technical manuscript in the form of a journal.
 
 % =================================================
-\subsection{\textbf{Student and Faculty Mentor Roles}} \label{subsec:roles}
+\section{\textbf{Student and Faculty Mentor Roles}} \label{subsec:roles}
 % =================================================
 My adviser Dr. Myoungkyu Song, Assistant Professor, Computer Science Department, will provide technical guidance in terms of empirical studies, design of program analysis algorithms, software plug-in implementation, and tool evaluation.
 
@@ -117,12 +119,12 @@ My adviser Dr. Myoungkyu Song, Assistant Professor, Computer Science Department,
 Along with my adviser, I plan to publish the research results in a peer-reviewed journal such as the IEEE Transactions on Software Engineering (TSE). The final report will be presented at the Student Research and Creative Activity Fair.
 
 % =================================================
-\subsection{\textbf{Contributions}} \label{subsec:contributions}
+\section{\textbf{Contributions}} \label{subsec:contributions}
 % =================================================
 
 
 % =================================================
-\subsection{\textbf{Overview of Current Work}} \label{subsec:overview}
+\section{\textbf{Overview of Current Work}} \label{subsec:overview}
 % =================================================
 
 % =========================================
