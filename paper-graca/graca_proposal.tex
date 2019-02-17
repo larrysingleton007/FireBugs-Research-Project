@@ -18,18 +18,14 @@
 % =========================================
 %			overview
 % =========================================
-\thispagestyle{empty}
 
 \begin{center}
-{\large\bf Automated Tool Support for Repairing \\
-Security Bugs in Android Mobile Applications }\\
-\system: \systemName \\
-{\small {\GracaStudent}, Department of Computer Science, University of Nebraska at Omaha}
+{\large\bf Automated Tool Support for Security Bug Repair in Android Mobile Applications}\\
+{{\GracaStudent}, Department of Computer Science, University of Nebraska at Omaha}
 \end{center}
 
 % =========================================
 \setcounter{page}{1}
-
 \pagenumbering{arabic} 
 % =========================================
 
@@ -37,24 +33,34 @@ Security Bugs in Android Mobile Applications }\\
 %			proposed work
 % =========================================
 % Describe concepts/ideas of "recurring changes".
-\noindent{\bf Overview} 
+\noindent{\bf Overview.} Mobile devices are becoming the vessel of personal information, including banking service and online payment. The development of secure mobile apps is a challenging task. To secure data and communications in mobile apps, developers often rely on cryptographic algorithms and protocols which provide confidentiality, integrity, and authentication based on solid mathematical foundations. These techniques are widely believed to provide strong security guarantees against powerful adversaries. 
 
-The development of secure software can sometimes be a challenging task, even for the most experienced. It takes time and patience, through many iterations to produce a stable, usable and a secure software platform that can service the needs of end users by providing a sufficiently high enough level of assurance and confidence in the final product. Failure to follow a secure life-cycle development process can lead to exploitation of vulnerabilities, causing stakeholders to be susceptible to losses in finance, reputation and credibility.  Since the average mobile developer making use of GitHub repositories typically does not have the background or support of a large organization to ensure software quality, there is a vast potential for vulnerable applications to expose private information with increases in severity and impact on the rise~\cite{ashford2018}, steaks are high. An automated approach is needed to address the security issues of mobile applications, one that provides for both the ability to automatically detect pre-established patterns of security vulnerabilities as well as the ability to dynamically repair those issues.
+However, the implementation of mathematical equations into applications is a difficult task that often causes failures in cryptographic misuses. For example, in mobile banking and payment apps in CitiBank and Starbucks, developers used plaintext to store the customer's privacy information such as payment passcode and bank account number~\cite{citibank2010, starbucks2014}. These vulnerabilities can easily expose the password and payment records. {\bf It is crucial to evaluate the correctness of cryptographic misuses in mobile apps. The right way to use these algorithms and primitives provides strong security guarantees and the wrong way invariably leads to significant issues on software quality.} An automated approach is needed to address the security issues to detect security vulnerabilities and to dynamically repair those problems.
 
-%
-
-The idea of automated program repair is not new, several important works have recently provided impressive results in the area of genetic programming~\cite{genprog:tse2012, kim2013automatic}. There are underlying limitations to this methodology however. Since genetic programming techniques rely upon a randomness element to generate program output and code fragments, not all results are intelligible. Additionally, the types of bugs these works focus on are typically minor in nature, are primarily of academic interest only and are not specific to security. With the large number of open source projects being developed at any given point in time, there is a need for an automated repair approach to aid developers in safely recovering from and avoiding common security misuse patterns. The patches generated from this automated approach must also be in human readable form, with little code obfuscation to help developers understand the patch output provided during the review process of the defect under inspection.
+%that can service the needs of end users by providing a sufficiently high enough level of assurance and confidence in the final product. Failure to follow a secure life-cycle development process can lead to exploitation of vulnerabilities, causing stakeholders to be susceptible to losses in finance, reputation and credibility.  Since the average mobile developer making use of GitHub repositories typically does not have the background or support of a large organization to ensure software quality, there is a vast potential for vulnerable applications to expose private information with increases in severity and impact on the rise~\cite{ashford2018}, steaks are high. An automated approach is needed to address the security issues of mobile applications, one that provides for both the ability to automatically detect pre-established patterns of security vulnerabilities as well as the ability to dynamically repair those issues.
 
 %
 
-A method of bug detection in application security analysis is to perform penetrate-and-patch activities. There are many problems with this approach to security. For example, only known problems can be patched~\cite{mcgraw2001}. Unless a zero day attack is published, the developers may never know a vulnerability has been exploited.
+%The idea of automated program repair is not new, several important works have recently provided impressive results in the area of genetic programming~\cite{genprog:tse2012, kim2013automatic}. There are underlying limitations to this methodology. Since genetic programming techniques rely upon a randomness element to generate program output and code fragments, not all results are intelligible. Additionally, regarding the types of bugs, these works typically focus on minors in nature that are primarily of academic interest only and are not specific to security. With the large number of open source projects being developed at any given point in time, there is a need for an automated repair approach to aid developers in safely recovering from and avoiding common security misuse patterns. The repair patches generated from this automated approach must also be in human readable form, with little code obfuscation to help developers understand the patch output provided during the review process of the defect under inspection.
+
+{\bf To address the problem, I propose an automated approach to {\systemName} ({\system}), which aims to detect vulnerabilities, automate the generation of repair patches and apply fixes at runtime dynamically.} My research project plan is to focus this summer on the implementation of this approach by developing a proof-of-concept prototype, {\system}, and integrating it with Integrated Development Environments (IDE) as a plug-in. Especially, given a buggy program that misuses cryptographic APIs, {\system} automatically detects vulnerabilities and generates a repair patch that passes a test suite encoding the required behavior. {\system} is designed to repair common types of cryptographic API misuses. Most common vulnerabilities have recurring patterns and thus the patch can be generated by utilizing a template-based approach. A dynamic adaptation technique Aspect-Oriented Programming~\cite{filman2004aspect} is used to apply patches at runtime. {\bf Thus, {\system} helps developers protect mobile apps from attackers who may take advantage of the cryptographic misuse vulnerabilities. {\system} focuses on a special family of software bugs (i.e., cryptographic misuses) and leverages specialized domain knowledge to achieve a much higher success rate.}
+
+
+{\bf To demonstrate the benefits of our approach, I will conduct two case studies for the evaluation.} First, I will evaluate the accuracy of {\system}'s bug detection capability. I will construct the ground truth of buggy and repaired programs on a sampled data set from android mobile app repositories. The comparison between the {\system}'s results against this ground truth will demonstrates precision and recall of {\system}'s capability. In the second case study, I will apply {\system} to a data set with buggy programs that contain the cryptographic misuse vulnerabilities. Then, I will show how correctly {\system} will generate repair patches to pass tests with a high success rate, demonstrating an effective technique for fixing cryptographic misuses.
+
+
+Overall, my proposed project makes the following contributions: {\bf (1) I present a new automated approach, {\system} for finding and repairing security bugs by common cryptographic misuse patterns. (3) I will design security pattern templates that represent required behaviors and encoding common repair patterns to fix vulnerable anomalies. (3) I plan to implement the proposed approach by an open-source plugin for the Eclipse IDE.} Our plugin implementation, also called {\system} supports developers with the detection of the cryptographic defects and the automated patch generation of the vulnerable locations. 
+
+%
+
+%A method of bug detection in application security analysis is to perform penetrate-and-patch activities. There are many problems with this approach to security. For example, only known problems can be patched~\cite{mcgraw2001}. Unless a zero day attack is published, the developers may never know a vulnerability has been exploited.
 
 % =================================================
 % Encryption Misuse Table
 % =================================================
-\input{table/encryptionMisuse.tex}
-
-There are a significant and varying amount of vulnerabilities typically encountered in application development, however in the domain of security, problems with encryption are the most prevailing pattern that arises. Lazar et al.~\cite{Lazar:2014:WCS} found that 83\% of application bugs found in the Common Vulnerabilities and Exposures (CVE) database are primarily associated with misuse and misunderstanding of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} reported that Java cryptographic libraries are complex, and difficult for developers to use, especially for those who lack domain specific security knowledge. A variety of tools making use of common security patterns have shown promise in the detection of cryptographic vulnerabilities~\cite{li2014:iCryptoTracer, Egele:2013:ESC, Shuai:2014:Modelling}. Another tool of importance is CDRep~\cite{Ma:2016:CDRep}, which is the closest existing work to this project, which builds upon the work of Egele et. al~\cite{Egele:2013:ESC} with the use of a set of rules to fix cryptographic misuse via manually created templates that are predominately focused on the use of constant values. Figure~\ref{tb:misuse-patterns} presents a summary of common security misuse encryption algorithms found to be in use by these existing tools.
+%\input{table/encryptionMisuse.tex}
+%
+%There are a significant and varying amount of vulnerabilities typically encountered in application development, however in the domain of security, problems with encryption are the most prevailing pattern that arises. Lazar et al.~\cite{Lazar:2014:WCS} found that 83\% of application bugs found in the Common Vulnerabilities and Exposures (CVE) database are primarily associated with misuse and misunderstanding of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} reported that Java cryptographic libraries are complex, and difficult for developers to use, especially for those who lack domain specific security knowledge. A variety of tools making use of common security patterns have shown promise in the detection of cryptographic vulnerabilities~\cite{li2014:iCryptoTracer, Egele:2013:ESC, Shuai:2014:Modelling}. Another tool of importance is CDRep~\cite{Ma:2016:CDRep}, which is the closest existing work to this project, which builds upon the work of Egele et. al~\cite{Egele:2013:ESC} with the use of a set of rules to fix cryptographic misuse via manually created templates that are predominately focused on the use of constant values. Figure~\ref{tb:misuse-patterns} presents a summary of common security misuse encryption algorithms found to be in use by these existing tools.
 
 % =========================================
 \section{Description of the GRACA Project} \label{sec:description}
