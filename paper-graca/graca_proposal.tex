@@ -34,10 +34,10 @@
 %			proposed work
 % =========================================
 % Describe concepts/ideas of "recurring changes".
-\noindent{\bf Overview.} Mobile applications (apps) are becoming the vessels of personal information, including banking information and online payment data. To secure data and communications in mobile apps, developers often rely on cryptographic algorithms which provide confidentiality, integrity, and authentication based on solid mathematical foundations. However, cryptographic misuse is becoming one of the most common issues in development. Attackers usually make use of those flaws in the implementation of mobile apps.
+\noindent{\bf Overview.} Mobile applications (apps) are becoming the vessels of personal information, including banking information and online payment data. To secure data and communications in mobile apps, developers often rely on cryptographic algorithms which provide confidentiality, integrity, and authentication based on solid mathematical foundations. Cryptographic misuse is becoming one of the most common issues in software development, and as a result, attackers usually make use of these vulnerabilities in the implementation of mobile apps.
 
 
-The manual implementation of mathematical equations into applications is a difficult task that often causes failures in the correct usage of cryptographic Application Program Interfaces (APIs) or algorithms (i.e., {cryptographic misuse}). For example, in mobile banking and payment apps for CitiBank and Starbucks, developers used plaintext to store the customer's privacy information such as payment passcodes and bank account numbers~\cite{citibank2010, starbucks2014}, which can easily expose these vulnerabilities to malicious attackers. {\bf It is crucial to evaluate the correctness of cryptographic misuses in mobile apps. The right way to use these algorithms and APIs provides strong security guarantees and the wrong way invariably leads to security vulnerabilities.} An automated approach is needed to address the security issues to detect security vulnerabilities and to dynamically repair those problems.
+The manual implementation of mathematical equations into applications is a difficult task that often causes failures in the correct usage of cryptographic Application Program Interfaces (APIs) or algorithms (i.e., {cryptographic misuse}). For example, in mobile banking and payment apps for CitiBank and Starbucks, developers used plaintext to store the customer's privacy information such as payment passcodes and bank account numbers~\cite{citibank2010, starbucks2014}, which can easily expose these vulnerabilities to malicious attackers. {\bf It is crucial to evaluate the correctness of cryptographic misuses in mobile apps. The right way to use these algorithms and APIs provides strong security guarantees and the wrong way invariably leads to security exploits.} An automated approach is needed to address the security issues to detect security vulnerabilities and to dynamically repair those problems.
 
 %that can service the needs of end users by providing a sufficiently high enough level of assurance and confidence in the final product. Failure to follow a secure life-cycle development process can lead to exploitation of vulnerabilities, causing stakeholders to be susceptible to losses in finance, reputation and credibility.  Since the average mobile developer making use of GitHub repositories typically does not have the background or support of a large organization to ensure software quality, there is a vast potential for vulnerable applications to expose private information with increases in severity and impact on the rise~\cite{ashford2018}, steaks are high. An automated approach is needed to address the security issues of mobile applications, one that provides for both the ability to automatically detect pre-established patterns of security vulnerabilities as well as the ability to dynamically repair those issues.
 
@@ -50,10 +50,10 @@ The manual implementation of mathematical equations into applications is a diffi
 
 {\bf To evaluate the effectiveness of our approach, I will conduct two case studies.} First, I will assess the accuracy of {\system}'s bug detection capability. I will construct the ground truth of buggy and repaired programs on a sampled data set from mobile app repositories (e.g., mobile app APIs~\cite{awssdk} and crypto for Java~\cite{bouncycastle}).
 %{AWS-SDK for Android Apps -- } 
-The comparison between the {\system}'s results against this ground truth will demonstrate precision and recall of {\system}'s capability. Second, I will apply {\system} to a data set with buggy programs that contains cryptographic misuse vulnerabilities. Then, I will assess how correctly {\system} generate repair patches to pass tests with a high success rate, thereby demonstrating an effective technique for fixing cryptographic misuses.
+The comparison between {\system}'s results against this ground truth will demonstrate precision and recall of {\system}'s capability. Second, I will apply {\system} to a data set with buggy programs that contains cryptographic misuse vulnerabilities. Then, I will assess how correctly {\system} generate repair patches to pass tests with a high success rate, thereby demonstrating an effective technique for fixing cryptographic misuses.
 
 
-Overall, my research project makes the following contributions: {\bf (1) I propose a new automated approach, {\system} for finding and repairing security bugs by common cryptographic misuse patterns. (2) I will design security pattern templates that represent required behaviors and encode common repair patterns to fix vulnerable anomalies. (3) I plan to implement the proposed approach with an open-source plug-in for the Eclipse IDE.} Our plug-in implementation, also called {\system}, supports developers by detecting cryptographic software defects and  automatically generating repair patches for these vulnerable locations. 
+Overall, my research project makes the following contributions: {\bf (1) I propose a new automated approach, {\system} for finding and repairing security bugs by common cryptographic misuse patterns. (2) I will design security pattern templates that represent required behaviors and encode common repair patterns to fix vulnerable anomalies. (3) I plan to implement the proposed approach with an open-source plug-in for the Eclipse IDE.} Our plug-in implementation, called {\system}, supports developers by detecting cryptographic software defects and  automatically generating repair patches for these vulnerable locations. 
 
 %
 
@@ -118,7 +118,7 @@ Given fault locations, {\system} takes as input a program with security bugs and
 \noindent{\bf Phase III. Repair Patch Adaptation.} {\system} automatically generates and evaluates repair patches to dynamically fix bugs at runtime. 
 {\system} will perform change impact analysis~\cite{ren2006identifying} to identify a subset of regression test suites whose execution behavior may have been altered by repair changes. It constructs call graphs by tracing the execution and then determines a subset to be executed against the modified version by correlating the changes against the call graphs of the pre-repair program.
 %
-To apply a repair patch to a buggy program, {\system} incorporates an approach of Aspect-Oriented Programming~\cite{filman2004aspect}. It encapsulates adaptation concerns for repairs with aspects to be woven into joint points of matched vulnerable locations through dynamic runtime adaptation~\cite{popovici2002dynamic}. {\system} composes crosscutting repair concerns specified in repair templates by using the dynamic AOP technique.
+To apply a repair patch to a buggy program, {\system} incorporates an approach of Aspect-Oriented Programming~\cite{filman2004aspect}. It encapsulates adaptation concerns for repairs with aspects to be woven into join points of matched vulnerable locations through dynamic runtime adaptation~\cite{popovici2002dynamic}. {\system} composes crosscutting repair concerns specified in repair templates by using the dynamic AOP technique.
 
 
 
@@ -140,7 +140,7 @@ Along with my adviser, I plan to publish the research results in a peer-reviewed
 
 
 
-\noindent{\bf Contributions.} The successful completion of this project will provide a new aspect of repairing security vulnerabilities by leveraging common security patterns. To best of my knowledge, currently there are no other results on applying repair templates to security bugs for automatically finding and repairing vulnerabilities to dynamically adapt a repair patch at runtime. I expect the proposed research to improve software quality by helping developers effectively secure mobile apps in a flexible, scalable, and accurate manner.
+\noindent{\bf Contributions.} The successful completion of this project will provide a new aspect of repairing security vulnerabilities by leveraging common security patterns. To the best of my knowledge, currently there are no other results on applying repair templates to security bugs for automatically finding and repairing vulnerabilities to dynamically adapt a repair patch at runtime. I expect the proposed research to improve software quality by helping developers effectively secure mobile apps in a flexible, scalable, and accurate manner.
 
 
 
@@ -225,7 +225,7 @@ Along with my adviser, and committee members Dr. Harvey Siy and Dr. Rui Zhao, I 
 % =========================================
 \pagebreak
 \section{Budget Justification}
-This GRACA grant will provide {\GracaStudent} with a graduate summer stipend to perform all the research activities described above in order to successfully completing the proposed project. There are no equipment costs since the proposed research is primarily involved in developing the software system. Table~\ref{tab:budget} shows budget justification details.
+This GRACA grant will provide {\GracaStudent} with a graduate summer stipend to perform all the research activities described above in order to successfully complete the proposed project. There are no equipment costs since the proposed research primarily involves the development of a software system. Table~\ref{tab:budget} shows budget justification details.
 
 % =================================================
 % Encryption Misuse Table
