@@ -155,27 +155,27 @@ improper post-processing of the encryption key,
 and use of a small number for the iteration count in PBE algorithms.
 
 % =================================================
-%\begin{table}[!t]
-%	\footnotesize
-%	\centering
-%	\begin{tabular}{l|c|c|c|c|c|c}
-%		Group & Prj & LOC & Class & Method & Field & Commit  \\\midrule 
-%		Browser & 2 & 229,389 & 2,944	  & 22,917  & 13,731 & 61 \\
-%		Client & 8 & 48,233  &   386   & 3,165   &  2,250 & 4,150 \\
-%		Demo & 4 & 10,435  &	267   &	1,020   &    429 & 276 \\
-%		Devtool & 66 & 31,340  &	393   &	2,991   &  1,296 & 960 \\
-%		Entmnt & 22 & 33,626  &	414   &	2,907   &  1,805 & 1,988 \\
-%		Finance & 11 & 41,541  &	441   &	3,866   &  1,890 & 2,139 \\
-%		Health & 3 & 50,550  &	504   &	4,217   &  3,029 & 1,917 \\
-%		Library & 11 & 28,831  &	570   &	2,727	&  2,988 & 217 \\
-%		Security & 39 & 22,426  &	253   &	1,480   &	 794 & 460 \\
-%		Social & 23 & 62,658 &   594   &	4,317   &  3,386 & 1,861\\
-%		Utility & 11 & 29,673 &	303   &	2,346   &  1,424 & 2,379 \\
-%	\end{tabular}%
-%	\caption{\footnotesize{{\numSubjectApp} Android projects partitioned into {\numCategory} groups with the average number of Lines of Source Code (LOC), classes, methods, fields and commits}}
-%	\label{tb:subjectAppSize}
-%	\vspace{-.1in}
-%\end{table}
+\begin{table}[!t]
+	\footnotesize
+	\centering
+	\begin{tabular}{l|c|c|c|c|c|c}
+		Group & Prj & LOC & Class & Method & Field & Commit  \\\midrule 
+		Browser & 2 & 229,389 & 2,944	  & 22,917  & 13,731 & 61 \\
+		Client & 8 & 48,233  &   386   & 3,165   &  2,250 & 4,150 \\
+		Demo & 4 & 10,435  &	267   &	1,020   &    429 & 276 \\
+		Devtool & 66 & 31,340  &	393   &	2,991   &  1,296 & 960 \\
+		Entmnt & 22 & 33,626  &	414   &	2,907   &  1,805 & 1,988 \\
+		Finance & 11 & 41,541  &	441   &	3,866   &  1,890 & 2,139 \\
+		Health & 3 & 50,550  &	504   &	4,217   &  3,029 & 1,917 \\
+		Library & 11 & 28,831  &	570   &	2,727	&  2,988 & 217 \\
+		Security & 39 & 22,426  &	253   &	1,480   &	 794 & 460 \\
+		Social & 23 & 62,658 &   594   &	4,317   &  3,386 & 1,861\\
+		Utility & 11 & 29,673 &	303   &	2,346   &  1,424 & 2,379 \\
+	\end{tabular}%
+	\caption{\footnotesize{{\numSubjectApp} Android projects partitioned into {\numCategory} groups with the average number of Lines of Source Code (LOC), classes, methods, fields and commits}}
+	\label{tb:subjectAppSize}
+	\vspace{-.1in}
+\end{table}
 
 % =================================================
 
@@ -195,7 +195,7 @@ To apply a repair patch to a buggy program, {\system} uses Aspect-Oriented Progr
 % =================================================
 
 To evaluate the effectiveness of {\system}, {\totalRepositories} repositories where cloned from GitHub, {\numSubjectApp} were found to use \ll{javax.crypto} APIs. A batch script was used to crawl GitHub repositories based on four search criteria: Java programming language, Android platform, commits pushed after January 1\textsuperscript{st} 2018, and more than 200 stars. 
-%Table~\ref{tb:subjectAppSize} shows the size of each subject project, measuring the average number of Lines of Source Code (LOC), classes, methods, fields, and commits. The {\numSubjectApp} projects are grouped by {\numCategory} categories based on a manual review of the project descriptions. 
+Table~\ref{tb:subjectAppSize} shows the size of each subject project, measuring the average number of Lines of Source Code (LOC), classes, methods, fields, and commits. The {\numSubjectApp} projects are grouped by {\numCategory} categories based on a manual review of the project descriptions. 
 An initial implementation to find classes containing the use of \ll{javax.crypto.SecretKeySpec} with constant secret keys has begun on a selection of projects sorted by usage occurrences.
 
 %In these subject Android apps, a number of vulnerabilities have been reported and fixed over the years. A bug tracking system can be used to find security bugs in real-world applications where professional software developers have patched such issues.
