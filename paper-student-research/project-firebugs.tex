@@ -198,7 +198,7 @@ To apply a repair patch to a buggy program, {\system} uses Aspect-Oriented Progr
 \label{sec:experiment}
 % =================================================
 
-To evaluate the effectiveness of {\system}, {\totalRepositories} repositories where cloned from GitHub, {\numSubjectApp} were found to use \ll{javax.crypto} APIs. A batch script was used to crawl GitHub repositories based on four search criteria: Java programming language, Android platform, commits pushed after January 1\textsuperscript{st} 2018, and more than 200 stars. 
+To evaluate the effectiveness of {\system}, {\totalRepositories} repositories where cloned from GitHub, {\numSubjectApp} were found to use \ll{javax.crypto} APIs. A batch script was used to crawl GitHub repositories based on four search criteria: Java programming language, Android platform, commits pushed after January 1\textsuperscript{st} 2018, and more than 100 stars. 
 Table~\ref{tb:subjectAppSize} shows the size of each subject project, measuring the average number of Lines of Source Code (LOC), classes, methods, fields, and commits. The {\numSubjectApp} projects are grouped by {\numCategory} categories based on a manual review of the project descriptions. 
 An initial implementation to find classes containing the use of \ll{javax.crypto.SecretKeySpec} with constant secret keys has begun on a selection of projects sorted by usage occurrences.
 
