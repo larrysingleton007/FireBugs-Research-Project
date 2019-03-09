@@ -112,23 +112,23 @@ Fewer than 1000 Iterations for PBE	& 	& $\surd$	& 	\\
 %the effectiveness and capability to repair bugs,
 %the correctness of generated repair patches,
 %and the ability to pass all related tests. 
-%Through this research, the following questions are asked:
-%\begin{itemize}
-%\item 
-%\textbf{RQ1}: How correctly does {\system} represent security patterns?
-%\item 
-%\textbf{RQ2}: How accurately does {\system} generate repair patches?
-%\end{itemize}
+Through this research, our evaluation will be designed to assess {\system} and answer the following questions. This paper focuses on presenting our approach.
+\begin{itemize}
+\item 
+\textbf{RQ1}: How correctly does {\system} represent security patterns?
+\item 
+\textbf{RQ2}: How accurately does {\system} generate repair patches?
+\end{itemize}
 
 
 % =================================================
-%\begin{figure}[!b]
-%\centering
-%\centerline{\includegraphics[width=0.99\columnwidth]{./figure/FireBugs_Workflow_Overview.png}}
-%\vspace{-15pt}
-%\caption{Overview of {\system}'s workflow.}
-%\label{fig:workflow}
-%\end{figure}
+\begin{figure}[!b]
+\vspace{-15pt}
+\centering
+\centerline{\includegraphics[width=0.99\columnwidth]{./figure/FireBugs_Workflow_Overview.png}}
+\caption{Overview of {\system}'s workflow.}
+\label{fig:workflow}
+\end{figure}
 % =================================================
 
 
@@ -148,7 +148,6 @@ A dynamic adaptation technique Aspect-Oriented Programming~\cite{filman2004aspec
 
 % ================================================= 
 \subsection{Security Patterns}
-\label{sec:patterns}
 % ================================================= 
 The following requirements are necessary for the secure use of cryptography for data protection.
 (1) The algorithm must be strong and resistant to attacks.
@@ -195,9 +194,6 @@ Given fault locations, a program with security bugs and a set of repair template
 If editable locations are found, {\system} generates a repair patch that modifies the given program's AST based on the corresponding edit operations in the templates. 
 It then defines a set of repair edit operations that compute AST differences between a pre- and post-repair patch, then performs change impact analysis to identify a subset of regression test suites whose execution behavior may have been altered by repair changes. 
 To apply a repair patch to a buggy program, {\system} uses Aspect-Oriented Programming. It encapsulates adaptation concerns for repairs with aspects to be woven into join points of matched vulnerable locations through dynamic runtime adaptation.
-
-% Force a column page break
-\vfill\eject
 
 % =================================================
 \section{\textbf{Experimentation and Preliminary Results}}
