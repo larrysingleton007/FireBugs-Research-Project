@@ -1,0 +1,63 @@
+
+% !TEX root = ../thesis-proposal-chen.tex
+\begin{table*}[!t]
+%\fontsize{5}{8}\selectfont
+%\tiny
+\centering\scriptsize 
+\begin{tabular}{@{\hskip .0in}rl@{\hskip 0in}cc@{\hskip .03in}r@{\hskip .03in}r@{\hskip .08in}r@{\hskip .11in}r@{\hskip .14in}r@{\hskip .07in}r@{\hskip 0in}r@{\hskip .07in}r@{\hskip .08in}rrrr@{\hskip .08in}rrrr}
+%&&\multicolumn{5}{c}{\bfseries\sffamily Incomplete Refactoring Detection} \\\midrule
+%&&&&\multicolumn{5}{c|}{\bfseries\sffamily Clone Refactoring Summarization} & \multicolumn{10}{c}{\bfseries\sffamily Incomplete Refactoring Detection} \\\midrule
+{\bfseries\sffamily ID    } & 
+{\bfseries\sffamily RFT   } & 
+{\bfseries\sffamily CL$_d$} & 
+{\bfseries\sffamily GT$_d$} & 
+{\bfseries\footnotesize \xmark      } & 
+\multicolumn{1}{r}{\bfseries\footnotesize \xmark t    } & 
+\multicolumn{1}{r}{\bfseries\footnotesize \xmark m    } & 
+\multicolumn{1}{r}{\bfseries\footnotesize \xmark o    } & 
+\multicolumn{1}{r}{\bfseries\footnotesize \xmark s    } & 
+{\bfseries\sffamily P     } & 
+{\bfseries\sffamily R     } & 
+{\bfseries\sffamily A     } \\\midrule
+1     & EM    & 48    / 3     & 48    / 3     & 0     & 0     & 43    & 0     & 5     & 100 & 100 & 100 \\
+2     & PU    & 123   / 52    & 123   / 52    & 49    & 2     & 8    & 0     & 65    & 98.1 & 100 & 99.0 \\
+3     & PU    & 102    / 38    & 105    / 39    & 83    & 0     & 1     & 7     & 14    & 100 & 97.4 & 98.7 \\
+4     & ES    & 449    / 36    & 449   / 36    & 43    & 7    & 0     & 0     & 399   & 100  & 100  & 100 \\
+5     & ES    & 318   / 44    & 322   / 45    & 109   & 0     & 7     & 0     & 206   & 95.7 & 97.8 & 96.7 \\
+6     & ES    & 1,430 / 86    & 1,430 / 86    & 67   & 162   & 49    & 0     & 1153   & 98.9 & 100 & 99.4 \\
+7     & ES    & 1,118   / 99    & 1,118   / 99    & 112   & 15   & 18    & 0     & 973   & 100 & 100 & 100 \\
+8     & EM+PU  & 237   / 50    & 237   / 50    & 84    & 9     & 17    & 0     & 132   & 96.2 & 100 & 98.0 \\
+9     & EM     & 20    / 7     & 20    / 7     & 7     & 0     & 7     & 0     & 6     & 100 & 100 & 100 \\
+10    & EM    & 2,643 / 103   & 2,643 / 103   & 24   & 6     & 14    & 0     & 2,599 & 100 & 100 & 100 \\
+11    & PU     & 2,228 / 218   & 2,306 / 221   & 277   & 20    & 90    & 0     & 1,919 & 99.1  & 98.6 & 98.9 \\
+12    & PU     & 127    / 52    & 133    / 55    & 34    & 8     & 2     & 0     & 89    & 100 & 94.5 & 97.2 \\
+13    & PU    & 8     / 3     & 12    / 5     & 0     & 0     & 12    & 0     & 0     & 100  & 60.0  & 75.0 \\
+14    & PU    & 222   / 66    & 222   / 66    & 58    & 3     & 6    & 0     & 155    & 100 & 100 & 100 \\
+15    & PU    & 171    / 57    & 171    / 57    & 50    & 3     & 6    & 0     & 112    & 100 & 100 & 100 \\
+16    & ES    & 2,597 / 64    & 2,597 / 64    & 78   & 16    & 7    & 0     & 2,496  & 100 & 100 & 100 \\
+17    & PU+EM  & 1,218 / 42    & 1,218 / 42    & 15    & 0     & 15    & 0     & 1,188 & 100 & 100 & 100 \\
+18    & ES    & 1,210 / 41    & 1,212 / 42    & 16    & 7     & 13    & 0     & 1,176 & 95.3 & 97.6 & 96.5 \\
+19    & EM+PU  & 2     / 1     & 2     / 1     & 2     & 0     & 0     & 0     & 0     & 100 & 100 & 100 \\
+20    & EM     & 50    / 15    & 50    / 15    & 4     & 0     & 0     & 0     & 46    & 100 & 100 & 100 \\
+21    & MN    & 2     / 1     & 2     / 1     & 2     & 0     & 0     & 0     & 0     & 100 & 100 & 100 \\
+22    & PU    & 29    / 12    & 29    / 12     & 4     & 2     & 0     & 0     & 23    & 100 & 100 & 100 \\
+23    & PU    & 97    / 32    & 99    / 33    & 14    & 9     & 2     & 0     & 74    & 100 & 97.0 & 98.5 \\
+24    & EM    & 23    / 11    & 23    / 11    & 8     & 3     & 0     & 0     & 12    & 100 & 100 & 100 \\
+25    & EM    & 15    / 7     & 15    / 7     & 6     & 3     & 0     & 0     & 6     & 100  & 100  & 100 \\
+26    & ES    & 0     / 0     & 0     / 0     & -     & -     & -     & -     & -     & -     & -     & - \\
+27    & EM+MM  & 24    / 12    & 24    / 12    & 8    & 0     & 2     & 0     & 14    & 100 & 100 & 100 \\
+\midrule
+\multicolumn{2}{l}{\bfseries\sffamily TOTAL or AVG.}& 
+                 % 103  & 0.9    & 
+                 14,511 / 1,152 & 14,610 / 1,164 & 1,154 & 275  & 319  & 7    & 12,862 & 99.4  & 97.8  & 98.4 \\
+\end{tabular}%
+%\caption{Accuracy of {\systemA}'s summarization and detection..}
+\caption{Accuracy of {\systemA}'s summarization and detection. {\bfseries\sffamily\scriptsize RFT}: the refactoring types that developers perform across revisions,
+{\bfseries\sffamily\scriptsize CL$_d$}: the number of clones correctly detected by {\footnotesize\scshape Pri} (instance/group),
+{\bfseries\sffamily\scriptsize GT$_d$}: the number of the ground truth data set for incomplete clone refactoring detection (instance/group),
+\xmark, {\xmark}{\bf t}, {\xmark}{\bf m}, {\xmark}{\bf o}, and {\xmark}{\bf s}: see Table~\ref{tb:clone_classification},
+{\bfseries\sffamily\scriptsize P}: precision (\%), 
+{\bfseries\sffamily\scriptsize R}: recall (\%), and 
+{\bfseries\sffamily\scriptsize A}: accuracy (\%).}
+\label{tb:evaluation_summarize_detect2}%
+\end{table*}%

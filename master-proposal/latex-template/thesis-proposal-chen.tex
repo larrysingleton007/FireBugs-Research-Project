@@ -1,0 +1,903 @@
+% =======================================================
+%\newif\ifissubmit
+%\issubmittrue
+%\newif\ifisdraft
+%\isdraftfalse
+% =======================================================
+\documentclass[double,PhD]{uclathes}
+\usepackage[english]{babel}
+% =======================================================
+\input{./tex/macro.tex}
+\input{./tex/macroslst.tex}
+% =======================================================
+\begin{document}
+\title{\textbf{Program Inspection and Testing Techniques for Code Clones and Refactorings in Evolving Software}}
+\author{Zhiyuan Chen}
+% =======================================================
+\department{College of Information Science and Technology}
+\degreemonth{September}
+\degreeyear{2017}
+% =======================================================
+\nocopyright
+% =======================================================
+%{\acknowledgments{ update this later }}
+% =======================================================
+\abstract{
+Developers often perform copy-and-paste activities. This practice causes the similar code fragment (aka code clones) to be scattered throughout a code base. Refactoring for clone removal is beneficial, preventing clones from having negative effects on software quality, such as hidden bug propagation and unintentional inconsistent changes. However, recent research has provided evidence that factoring out clones is not always to reduce the risk of introducing defects, and it is often difficult or impossible to remove clones using standard refactoring techniques.  To investigate which or how clones can be refactored, developers typically spend a significant amount of their time managing individual clone instances or clone groups scattered across a large code base.
+
+To address the problem, this research proposes two techniques to inspect and validate refactoring changes. First, we propose a technique for managing clone refactorings, {\systemnameA} ({\systemA}), using refactoring pattern templates. By matching the refactoring pattern templates against a code base, it {summarizes refactoring changes of clones}, and {detects  the clone instances not consistently factored out} as potential anomalies. Second, we propose {\systemnameB}, called {\systemB}. {\systemB} improves the testing efficiency for validating refactoring changes. {\systemB} uses {\systemA} to identify refactorings by analyzing original and edited versions of a program. It then uses the semantic impact of a set of identified refactoring changes to detect tests whose behavior may have been affected and modified by refactoring edits. Given each failed \ll{asserts}, {\systemB} helps developers focus their attention on logically related program statements by applying program slicing for {\em minimizing each test}. For debugging purposes, {\systemB} determines specific failure-inducing refactoring edits, separating from other changes that only affect other \ll{asserts} or tests. 
+
+
+\textbf{Keywords:} regression testing, code clones, refactorings, program differencing, code change analysis.}
+% =======================================================
+\def\rm {\normalfont\rmfamily}
+\makeintropages
+
+\chapter{INTRODUCTION}
+
+Code changes are usually repetitive~\cite{Hindle:2012:Nature,Nguyen:2013:repeat}. 
+Recent research has pointed out that over 30\% of the total amount of code is repetitive regarding various application domains, such as operating systems, web server programs and development environments~\cite{Kim05,Nguyen:2013:repeat,roy2008empirical,sasaki2010finding}.
+Changing the code similarly is an easy way to achieve a design goal in adding new features and fixing numerous bugs, mostly because of the copy-paste(-and-adapt) programming practice, the framework-based development, and the reuse of the same design patterns or libraries, thus creating \emph{code clones}.
+
+% bad effects 
+While several studies~\cite{krinke2008cloned,krinke2011cloned,gode2011clone} find positive aspects of code clones, in other studies~\cite{Jiang2007,barbour2011late,mondal2012comparative}, cloning is considered harmful to software quality, leading to much effort on detection and removal of code clones. For example, anomalous changes could repeat either by a developer's own error or by other developers' fault unknowingly~\cite{barbour2011late}. Code clones also require that changes to one section of code clones are to be propagated to multiple locations consistently, incurring additional maintenance costs to synchronize cloned regions~\cite{Jiang2007,mondal2012comparative}.
+
+% clone management
+Despite high performance in detecting code clones~\cite{roy2009comparison}, understanding clone groups (i.e., sets consisting of two or more clone instances) remains challenging. To improve understandability and maintainability, clone management tools have been developed. These techniques represent differences across multiple clone instances~\cite{lin2014detecting}, track evolving code clones in a repository on a Version Control System (VCS)~\cite{Duala-Ekoko2007}, and assist changes of clones and their contexts~\cite{hou2009cnp}. 
+
+%clone is not always to be removed, referring to Kim's paper.
+In management of code clones, developers often conduct \emph{clone refactoring}, combining regions of code that are very similar and moving them into a function without altering the existing functionality. To help developers conduct refactorings for clone removal, Integrated Development Environments (IDEs), such as Eclipse, provide automated refactoring features. Unfortunately, not all developers make consistent use of these features, since refactorings are not always feasible by standard refactoring engines in IDEs~\cite{Kim05}. Professional developers also tend not to use automated refactoring despite their awareness of the refactoring features of IDEs~\cite{Vakilian2012:usedisuse}. These manual refactorings often lead to error-proneness. Recent studies~\cite{kim2011empirical,Park2012:supplementary} report that the ratio of refactorings affects increasing numbers of bugs, and Park et al.~\cite{Park2012:supplementary} find that regarding an omission error type such as incomplete refactorings, it takes much longer to be resolved than other types of defects. As a result, it is difficult and time-consuming for code reviewers to inspect individual or a group of clone instances and answer questions such as ``How should these clones be refactored completely or correctly?'' and ``Are there any clones that should be removed along with these clones?''.
+
+
+
+This research proposes two techniques for inspecting and validating refactoring changes. First, we propose a technique for inspecting refactorings of evolving clones and detecting incomplete refactorings: {\systemnameA} ({\systemA}). To examine which or how clones are refactored and to determine whether clones are refactorable, we implemented refactoring pattern templates, which are automatic Abstract Syntax Tree (AST) matching programs based on standard refactoring types from Fowler's catalog~\cite{Fowler2000}. We target five refactoring types: {\extractMethod}, {\pullupMethod}, {\moveMethod}, {\extractSuperclass}, and {\movetypeToNewfile}, and two composite refactorings: {\extractAndMoveMethod} and {\extractAndPullupMethod}.
+
+Second, we propose {\systemnameB}, called {\systemB} which improves the efficiency of refactoring change validation.  {\systemB} is used as follows. {\systemB} analyzes source code edits between the original and edited versions of a program's AST to detect refactorings. Given a suite of regression tests, it then applies a change impact analysis technique to determine tests whose behaviors are potentially affected by the changes in refactorings. To reduce the cost of regression testing to run  affected tests, {\systemB} utilizes program slicing and data flow analysis techniques~\cite{weiser1982programmers} to only identify semantically dependent statements for executing a failed \ll{assert} statement in each test. To reduce the time and effort spent in debugging, {\systemB} determines specific failure-inducing refactoring edits that are responsible for a given test's failure.
+
+% =======================================================
+\section{Research Agenda}
+% =======================================================
+In this research, we address the following research questions in light of the challenges of testing and code review in the process of validating and comprehending an extensively refactored program.
+
+\begin{itemize}
+\item \textbf{RQ1}: Can {\systemA} accurately summarize clone refactorings?
+
+We evaluate the accuracy of {\systemA}'s clone refactoring summarization. We manually construct the ground truth of refactoring changes to clones on a sampled data set from open source projects, such as AlgoUML, Apache Tomcat, Apache Log4j, Eclipse AspectJ, JEdit, and JRuby. The comparison between the {\systemA}'s results against this ground truth shows how it demonstrates the summarization capability.
+
+\item \textbf{RQ2}: Can {\systemA} accurately detect incomplete clone refactorings?
+
+We apply {\systemA} to a data set with incomplete refactorings of clones performed by real developers. We assess how accurately {\systemA} can detect such clone refactoring anomalies by automatically tracking clones and the corresponding refactorings across revisions.
+
+\item \textbf{RQ3}: Can {\systemB} accurately determine test-slices affected by atomic changes of refactorings?
+
+We evaluate the accuracy of {\systemB}'s affected test detection. We apply it to a data set composed by over 100 refactoring transformation on a sampled data set from open source projects. The comparison between the {\systemB}'s results against this ground truth demonstrates how effectively it detects tests whose behaviors are potentially affected by refactoring changes. 
+
+\item \textbf{RQ4}: Can {\systemB} accurately detect affecting refactorings that cause the failure of these test-slices?
+
+We apply {\systemB} to a data set with seeded refactoring anomalies, which do not produce compilation errors. We measure how accurately {\systemB} can detect such refactoring anomalies (i.e., failure-inducing refactoring edits), and thus can reduce the amount of time and effort spent in debugging the changes responsible for a given test's failure.
+\end{itemize}
+
+% =======================================================
+\section{Major Research Contribution}
+% =======================================================
+
+\subsection{Summarization for Clone Refactorings (RQ1)}
+
+We propose a new approach for inspecting clones for refactoring. {\systemA} provides a novel integration of program differencing and AST-based code pattern search 
+to track the changes to clones based on well-known clone removal refactorings~\cite{Murphy2006:JSD,Vakilian2012:usedisuse}. 
+
+\subsection{Detection for Incomplete Clone Refactorings (RQ2)}
+
+{\systemA} also detects unrefactored clones, extracts clone differences, and classifies these clones which either co-evolved, diverged, or remain unchanged. It extracts clone differences in the same clone group to provide a related reason of not being refactorable.
+
+\subsection{Identification for Test-Slices Affected by Refactorings (RQ3)} 
+
+We propose a novel approach for inspecting and validating changes in manual refactorings~\cite{Murphy2006:JSD,kim2012field,Negara2013:manual,Vakilian2012:usedisuse,murphy2012tse} based on change impact analysis. {\systemB} detects well-known refactorings~\cite{Murphy2006:JSD,Vakilian2012:usedisuse} by applying program differencing and AST-based code pattern search techniques. Given refactorings, it applies change impact analysis to determine tests that are affected by such changes. 
+
+\subsection{Detection for Failure-Inducing Refactorings (RQ4)}
+
+{\systemB} also identifies a subset of changes responsible for these anomalies, if a test fails due to refactoring anomalies. We develop a heuristic-based approach to improve the atomicity of composite tests. 
+%{\system} leverages program slicing~\cite{weiser1982programmers} to 
+Given program dependence graphs by program slicing, {\systemB} partitions a composite test and identifies semantically related statements dependent on each \ll{assert}, merging these statements isolated from others. By applying data flow tracking, each partitioned test is more cohesive and self-contained with respect to the issue being addressed.
+
+% =======================================================
+\section{Outline}
+% =======================================================
+The rest of this research is organized as follows. Chapter~\ref{ch:relatedwork} surveys related work. This can be divided into six main categories: Clone Detection, Refactoring Identification, Manual Refactoring, and Change Impact Analysis, and Fault Localization. Chapter~\ref{ch:priorwork} shows {\systemnameA} ({\systemA}). Chapter~\ref{ch:proposedwork} describes another proposed technique {\systemnameB}, called {\systemB}. Chapter~\ref{ch:evaluation} outlines how we assess our approach. Chapter~\ref{ch:conclusion} presents future work and conclusions.
+
+
+
+% =======================================================
+\chapter{RELATED WORK}\label{ch:relatedwork}
+% =======================================================
+
+% =======================================================
+\section{Code Search and Inconsistency Detection}
+% =======================================================
+
+Several approaches detect inconsistencies in clones. CP-Miner~\cite{Li2004}, SecureSync~\cite{Pham2010:vulnerability} and Jiang et al.'s technique~\cite{Jiang2007} reveal clone-related bugs by finding recurring vulnerable code. CBCD reveals bug propagation in clones by finding similar ASTs in a program dependence graph~\cite{cbcd12icse}. SPA analyzes discrepancies in changes and detects inconsistent updates in clones~\cite{Ray2013:spa}. 
+
+Our approach differs from these inconsistency detection techniques in two ways. First, {\systemA} automatically accesses to VCS and incrementally identifies inconsistent changes in clone histories, unlike analysis of one or two versions. Due to these differences, in our case studies, we could not directly compare with existing clone-based code search techniques since these tools are not designed for inspecting clone evolution and its refactoring edits. 
+%
+Second, in contrast to {\systemA}'s refactoring classification, the clones found by these tools require manual inspection to determine if these clones can be removed using standard refactoring techniques~\cite{Fowler2000}. 
+
+% =======================================================
+\section{Clone Detection}
+% =======================================================
+
+G{\"o}de and Koshke~\cite{gode2013studying} present an incremental clone detection algorithm to study clone evolution and find that most clones remain unchanged during their lifetime, and clones are mostly changed inconsistently.
+%Nguyen et al.~\cite{nguyen2009scalable}
+Krinke's~\cite{Krinke2007,krinke2008cloned} study investigates the changes to clones in five open source systems and find that some clone groups are changed consistently. Saha et al.~\cite{saha2013understanding} investigate the evolution of clones, and their results show that clone type is more likely to change inconsistently, when clones form gaps among clone fragments. 
+%
+Aversano et al.~\cite{Aversano2007} study how clones are evolved and find that developers almost propagate the change consistently. Bettenburg et al.~\cite{Bettenburg2009} investigate the effect of inconsistent changes to code clones and observe that 1--3\% of inconsistent changes to clones introduce defects, reporting that most of clones are consistently maintained. 
+Although these approaches map clones between revisions of a program, they do not provide summarization of changes to clones for investigating clone refactorings.
+
+These studies show that removing code clones is not always necessary nor beneficial. {\systemA} helps to summarize clone evolution and refactorings, which developers can investigate during peer code reviews.
+
+Toomim et al.~\cite{Toomim2004}, Duala-Ekoko and Robillard~\cite{Duala-Ekoko2007}, Hou et al.~\cite{hou2009cnp} and Nguyen et al.~\cite{Nguyen2009} manage clones in evolving software by tracking the changes in the clones as code evolves. Lin et al.~\cite{lin2014detecting} also design a plug-in built on Eclipse IDE that computes differences among clones and highlights the syntactic differences across multiple clone instances.
+%
+Unlike the above approaches, {\systemA} leverages the clone region information to help code reviewers detect incomplete refactorings of clone groups which are omission-prone, supporting \emph{clone-aware refactoring recommendations}.
+
+% =======================================================
+\section{Refactoring Identification}
+% =======================================================
+
+Tsantalis et al.~\cite{tsantalis2011identification} use a program slicing technique to capture code modifying an object state and design rules to identify refactoring candidates from slices. Bavota et al.'s~\cite{bavota2012supporting} approach  identifies classes to extract by using similarity and dependence between methods in a class. While these tools identify refactoring opportunities for clones, they do not support developers with {\em real} refactoring examples. Our approach provides concrete information of clone differences showing real refactoring examples of other siblings in the group.
+
+{RefFinder}~\cite{Prete2010} could be used to search for refactorings. However, we find that it includes false negative refactoring cases such as clones that were factored out into nested method calls. In contrast to analysis of only VCS data in {RefFinder}, {\systemA} analyzes both clone groups in clone database and source code in VCS to capture more precise data for identifying clone refactorings.
+
+BeneFactor~\cite{ge2012reconciling} and WitchDoctor~\cite{foster2012witchdoctor} use refactoring patterns to help developers complete refactorings that were started manually. {\systemA} uses refactoring patterns, but these patterns are automatically matched with clones across revisions.
+
+Kim et al.~\cite{Kim05} study the evolution of clones and provide a manual classification for evolving code clones. 
+Unlike their approach, we automatically classify clones if they are not easily refactorable using standard refactoring techniques~\cite{Fowler2000}. 
+
+% =======================================================
+\section{Manual Refactorings}
+% =======================================================
+
+Opdyke and Johnson~\cite{Opdyke} create the term refactoring, and later Fowler~\cite{Fowler2000} presents a catalog of 72 different refactoring types that describes mechanical procedures in terms of required edits.
+
+Major IDEs such as Eclipse, IntelliJ IDEA, and Visual Studio provide automated tools for refactorings. Ideally, a developer will always use a refactoring tool if one is available, since those tools check pre- and post-conditions to prevent refactoring anomalies. However, recent studies find that most developers underuse automated refactoring tools. Murphy et al. inspect commits in a repository and usages of the refactoring tool, and then correlate the refactoring in terms of the application of a refactoring tool~\cite{Murphy2006:JSD}. They find that 90\% of the refactoring edits are done manually.  Kim et al. find that 51\% of developers always preform manual refactorings without refactoring tools~\cite{kim2012field}.  Negara et al. find that most expert developers perform refactorings manually instead of applying them by using refactoring tools~\cite{Negara2013:manual}. Other studies also observe refactoring tools underused due to usability problems~\cite{Murphy-Hill2008:barrier}, unawareness~\cite{Vakilian2012:usedisuse}, and insufficient trust (or distrust)~\cite{Brett2007:reftest,Soares:icse10,soares2013automated,Vakilian2012:usedisuse}.
+
+Manual refactoring can be tedious and error-prone as it often requires complex and multiple edits across different locations of a software system. According to Dig et al.'s study, over 80\% of the API breaking changes in existing applications are refactorings~\cite{Dig2005}.
+Wei{\ss}gerber and Diehl find a correlation between refactoring edits and increased bug numbers that are reported~\cite{Weisgerber2006}.
+Kim et al. find that an increasing number of bug fixes is followed by API-level refactorings~\cite{Kim2011:refactorbug}.
+
+Several approaches are proposed to avoid refactoring anomalies. Formal verification can provide constraints to prevent refactoring edits from breaking behavioral changes of refactorings~\cite{mens2005formalizing,cornelio2010sound,overbey2010collection}.   However, these approaches focus on improving the correctness of automated refactoring through formal specification, as opposed to finding anomalies during manual refactorings. Similar to refactoring tools in IDEs adopting condition checking, Ge and Murphy-Hill present refactoring condition checkers to ensure the correctness of refactorings and detection of defects introduced by manual refactorings~\cite{ge2012reconciling}. In contrast to their approach to leveraging Eclipse refactoring APIs, we apply regression testing to re-run existing tests for validating the correctness of the refactored version of a program.
+
+% =======================================================
+\section{Change Impact Analysis}
+% =======================================================
+
+{\em Change impact analysis}~\cite{bohner1996introduction,Ren2004,Ren:tse06,ryder2001change} aims to determine the semantic impact of a set of source code changes on other parts of a program. Ren et al.~\cite{Ren2004,Ren:tse06} propose Chianti, which selects a subset of regression tests whose behavior might have changed and then identifies affecting changes responsible for test failure. For each test failure, Chianti could produce the number of affecting changes, some of which are irrelevant to refactoring changes that a developer need to inspect. Also, it could identify failed tests that interleave multiple \ll{asserts} that can be partitioned into a set of {\em test-slices}, each test-slice is more semantically cohesive to alleviate many challenges for program understanding and debugging. 
+
+% =======================================================
+\section{Fault Localization}
+% =======================================================
+
+Debugging is a labor-intensive task in maintenance activities. To accelerate this task, several approaches, including selective regression testing
+%\footnote{In this paper, we use the term to indicate a technique that is proposed to alleviate much of the work of running a regression test suite after a program change, safely selecting tests that may be affected by the change.}
+~\cite{Abreu:testing07,Baudry:icse06,Hao:com09,Jones:icse02,Yanbing:icse08}, have been proposed to improve fault localization, aiming at reducing tests that must be rerun after a software change. 
+% 
+These approaches rank and reduce the set of potential faulty statements based on {\em program spectra}\textemdash an execution profile indicating which parts of a program are passed and failed during executions of a program.
+% 
+Although they reduce the cost of running regression tests, these approaches are not applicable to large evolving software systems, since they compute the execution profile on all statements in each program version. However, we leverage information about refactoring edits between old and new versions, and assist developers with understanding the impact of refactoring changes.
+
+Zeller introduces the {\em delta debugging} approach~\cite{Zeller1999} that identifies change subsets to generate intermediate program versions and localizes failure-inducing changes among large change sets.
+The key differences with our work are that our structural constraints before and after applying a refactoring to a program are analyzed to identify change subsets, whereas Zeller considers all changes between old and new program versions as a candidate set. Furthermore, Zeller determines a set of edits that may cause a test failure but does not decompose a test into statement subsets that should be inspected together for each failed \ll{assert}, leaving it to a developer to examine a real culprit of a regression test failure among a likely large regression test suite and potential failure-inducing changes.
+
+
+% =======================================================
+\chapter{PATTERN-BASED CLONE REFACTORING INSPECTION}\label{ch:priorwork}
+% =======================================================
+
+This chapter starts with the following section that motivates our research and describes {\systemA} with a real example drawn from the JEdit (\url{http://jedit.org}) project, which is an open source project\textemdash a text editor written in Java\textemdash with 120K lines of source code over 580 Java source files. 
+
+% =======================================================
+\section{Motivating Example}
+% =======================================================
+
+% ================================================= 
+\input{./tex/fig_moti_example_pri.tex}
+% ================================================= 
+
+Suppose Alice changes JEdit's source code after she has encountered duplicated regions. She manually applies {\extractMethod} to two cloned regions in methods \ll{processKeyEvent} and \ll{processKeyEventV2}\footnote{Method {processKeyEventV2} is created to support the different version.}, respectively. She validates manual refactorings~\cite{Vakilian2012:usedisuse} using existing test cases; however, she misses  refactoring one clone instance of the group in a different method \ll{processMouseEvent} in Figure~\ref{fig:motiExamplePRI}(c). For another clone instance in \ll{processActionEvent} in Figure~\ref{fig:motiExamplePRI}(d), she has difficulty conducting the same refactoring due to the type variation of variable \ll{changeEventAction}, which is different from corresponding variables of other clone siblings in the same group. 
+
+To confirm that there is no location Alice missed to refactor during peer code review, Barry needs to investigate line level differences file by file. When Barry finds suspicious locations,
+%, he is afraid of his edits conflicting with others. Before 
+he might want to inspect differences between Alice's and subsequent revisions. Simply comparing with the newest revision can require Barry to decompose countless irrelevant changes~\cite{changecluster:2015:bird,tao2012software}. Since understanding such composite changes require non-trivial efforts~\cite{tao2012software}, sub-changes that are aligned with Alice's refactoring changes must be investigated by manually comparing Alice's changes with other changes committed in subsequent revisions. 
+
+% -------------------------------------------------
+\begin{figure}[!t]
+\centering
+\centerline{\includegraphics[width=1\columnwidth]{./figure/fig_screenshot-treeview.pdf}}
+\vspace{-0.1in}
+\caption{A viewer in {\systemA} that shows clone refactoring summarization and refactoring anomaly detection regarding Figure~\ref{fig:motiExamplePRI}.} 
+\label{fig:screenshotRefactView}
+\end{figure}
+% ------------------------------------------------- 
+
+The following shows how Barry may use {\systemA} to inspect Alice's changes. First, he checks out revision $r_i$ that she commits  changes, and then he runs {\systemA}, a plug-in built atop Eclipse IDE. 
+%{\system} then takes as input: (1) a clone set $CS$ of $R_i$ reported by a clone detector (e.g., Deckard~\cite{Jiang2007:deckard}), (2) a revision scope ($R_{i+j}$)\myfootnote{The default setting returns the latest revision.} to track $CS$ changes from $R_{i+1}$ to $R_{i+j}$, and (3) changed files between consecutive revisions. 
+Based on $r_i$, {\systemA} tracks $r_i$, $r_{i+1}$, .., $r_{i+n}$, and summarizes clone refactorings performed by Alice (Figure~\ref{fig:motiExamplePRI}(a)) and applied by other developers reusing the existing code by altering copy-pasted code (Figure~\ref{fig:motiExamplePRI}(b)). 
+%
+The results include refactored revisions, types (e.g., {\extractMethod}), locations (e.g., package, class, method, and line number) and restructuring descriptions (e.g., ``Method \ll{m1} is refactored and cloned code fragments are replaced with a call to an extracted method \ll{m2}''). {\systemA} also detects unrefactored clones in a clone group (Figure~\ref{fig:motiExamplePRI}(c)), classifying if a clone instance is locally refactorable by standard refactorings~\cite{Fowler2000} (Figure~\ref{fig:motiExamplePRI}(d)).
+
+Figure~\ref{fig:screenshotRefactView} shows a snapshot of a {\systemA}'s viewer, which shows a clone group that comprises six clone instances searched in each row of a tree viewer. The first two rows show the clone instances factored out by {\extractMethod} in revision 7075, and the next two rows show the clone instances refactored in the same way in the next revision 7076. {\systemA} marks the fifth clone instance with symbol \textbf{\xmark}, meaning that it detects an omission error (Figure~\ref{fig:motiExamplePRI}(c)). It marks the last clone instance with symbol \textbf{\xmark t}, meaning that it discovers Alice's difficulty in applying {\extractMethod} in the same way due to the type variation (Figure~\ref{fig:motiExamplePRI}(d)).\footnote{Java generic types could be applicable for a refactoring, which is not included in standard refactorings~\cite{Fowler2000}.}
+%
+The viewer in Figure~\ref{fig:screenshotRefactView} is synchronized with a visualization view designed for inspecting clone refactorings regarding structural and dependence relationships between clone instances and related contexts.
+
+The aforementioned incomplete refactorings do not produce compilation errors, passing all existing test cases. Reviewers are likely to overlook these locations. In fact, it is not always possible to factor out all clones but independent evolution might be required in some clone instances; however, revealing these locations 
+and classifying them whether to easily be removed using standard refactoring techniques
+can be worthwhile during a code review.
+
+
+% =======================================================
+\section{Approach}
+% =======================================================
+
+This section presents {\systemA} consisting of the following three phases. Phase I summarizes clone refactorings using templates, which check the structural constraints before and after applying a refactoring to a program and encode ordering relationship between refactoring types. Phase II detects clone groups incompletely refactored, classifying the reasons.
+Phase III provides code visualization to represent historical refactoring edits that Phases I finds and refactoring opportunities that Phases II detects.
+%Phase III provides tool support for fixing clone groups detected in Phase II via an automated refactoring engine we modified for correct refactorings. 
+Figure~\ref{fig:overview_pri} outlines the workflow of {\systemA} as a pipeline that successively summarizes clone refactorings and helps to remove refactorable clones in the incomplete refactorings.
+
+% -------------------------------------------------
+\begin{figure}[!h]
+\begin{center}
+\includegraphics[width=.99\columnwidth]{./figure/fig_overview_pri.pdf}
+%\vspace{-.1in}
+\caption{Overview of {\systemA}'s workflow.}
+%\vspace{-.1in}
+\label{fig:overview_pri}
+\end{center}
+\end{figure}
+% ------------------------------------------------- 
+
+\subsection{Phase I: Change Summarization for Clone Refactorings}
+
+\textbf{Converting Clone to AST Model}. Our approach parses clone groups reported by {\em Deckard} a clone detector~\cite{Jiang2007:deckard}.\footnote{The default settings with 30 {minT} (minimal number of tokens required for clones), 2 {stride} (size of the sliding window), and 0.95 {\em Similarity} are used.}
+{\systemA} finds the set of AST nodes that contains reported clones:
+% ================================================= 
+\begin{equation} \begin{split}\begin{aligned}
+\{ \it n \quad | & \it \ \ offset(clone) \ \geq \ offset(statements) \ \wedge \\
+                 & \it \ \ length(clone) \ \leq \ length(statements) \ \wedge \\
+                 & \it \ \ {\it  n} \ {\in} \  {ast(statements)\}} 
+\end{aligned}\end{split}\label{eq:eq1}\end{equation}
+
+where \textit{offset(clone)} is the starting position of clone instance \textit{clone} from the beginning of the source file, and \textit{length(clone)} is the length of the clone instance. The function \textit{ast(statements)} finds an AST at the method level, and analyzes the AST to find inner-most syntactic statements (i.e., least common ancestor) that may contain incomplete syntactic regions of cloned code fragments. {\systemA} improves the performance of search by caching ASTs of syntactic clones after computing Equation~\ref{eq:eq1}. The tool for parsing Java source code and generating the corresponding ASTs is provided with the Eclipse JDT framework.\footnote{\url{http://www.eclipse.org/jdt/}}
+
+
+\textbf{Tracking Clone Histories}. 
+{\systemA} accesses each subsequent revision $r_j \in R$ = $\{r_{i+1}, .., r_{n}\}$, and identifies ASTs that are related to clone instances in an original revision $r_i$.
+
+{\systemA} presents a {\em clone refactoring aware approach} to checking clone change synchronization across revisions. It is integrated with software configuration management (SCM) tools using an SCM library\footnote{http://www.svnkit.com/} to analyze refactorings of individual clones and groups, helping developers focus their attention on any revision.
+%and bring up the changes to the developers' attention at any revision. 
+
+Returning to the motivating example, CI$_1$ in \ll{processKeyEvent} is a clone of a fragment CI$_2$ in \ll{processKeyEventV2} in the clone group.
+At revision $r_1$, changes of {\extractMethod} to CI$_1$ are checked in, and changes of the same refactoring to CI$_2$ are committed to the next revision $r_2$. To track the evolved clone group, {\systemA} automatically accesses the consecutive revisions (n $\geq$ 2, where n is configurable) to search for the clone siblings (CI$_1$ and CI$_2$) by comparing two revisions. 
+
+
+\textbf{Extracting Changes between Two Versions of ASTs}. 
+%We use ChangeDistiller~\cite{Fluri2007} extracts code clone changes using tree differencing, identifying change types such as adding or deleting a method, inserting or removing a statement, or changing a method signature. 
+{\systemA} leverages ChangeDistiller~\cite{Fluri2007} to compute AST edits to code clones. We chose ChangeDistiller  
+%it produces change types such as inserting or removing a statement, or changing the modifier of a method declaration. It 
+since it represents concise edit operations between pairs of ASTs by identifying 
+change types such as adding or deleting a method, inserting or removing a statement, or changing a method signature. 
+%insertions and deletions as moves and updates. 
+It also provides fine-grained expression with a single statement edit.
+{\systemA} uses ChangeDistiller to compute differences between the clone ASTs in revision $r_i$ and the evolved clone ASTs in revision $r_j$.
+
+% -------------------------------------------------
+\begin{figure}[!h]
+\begin{center}
+%\vspace{-.1in}
+\includegraphics[width=.9\columnwidth]{./figure/fig_edit_operations2.pdf}
+\caption{Extracting the edit operations from clone changes.}
+%\vspace{-.2in}
+\label{fig:edit_operations}
+\end{center}
+\end{figure}
+% ------------------------------------------------- 
+
+Continuing with our motivating example, {\systemA} parses the clone region before changes as shown in Figure~\ref{fig:edit_operations}(a), and parses the corresponding region after changes as shown in Figure~\ref{fig:edit_operations}(b). It then uses ChangeDistiller to compute the differences between two sets of ASTs. In Figure~\ref{fig:motiExamplePRI}(a), ChangeDistiller reports the deletion operations of the statements including \ll{if}, \ll{then} and \ll{else}, and the insertion operations of an assignment statement including a call to a new method \ll{processEvent}.
+
+%Consider differences between old and new versions of the first clone region at lines 107 to 113 in Figure~\ref{fig:motiExample}(a). 
+%It then extracts set of AST statements on edits (i.e., adding a method call \ll{processEvent()} that replaces each cloned code) to $C_1$ and $C_2$, respectively. 
+
+When checking changes before and after clone refactorings, it is important to determine if references (e.g., method call and field access) are preserved across clone instances. 
+Therefore, we create a new reference binding checker, which is not provided by ChangeDistiller, to assess reference consistency. For example, Figure~\ref{fig:edit_operations}(b) shows a method invocation dependency between a caller in node N$_9$ and a callee in N$_{10}$. We check if this reference association is preserved in other regions after changing clone instances by using bindings to a method. 
+
+
+\textbf{Matching Clone Refactoring Pattern Templates}. Refactoring pattern templates are AST-based implementations that
+%{\system} is an AST-based template implementation that 
+consist of a pair of {\em pre- and post-edit matchers} such as {\preEditMatcher} and {\postEditMatcher}.
+{\preEditMatcher} is an implementation for matching patterns before clone refactoring application.
+%{\preEditMatcher} is an implementation for matching patterns before applying refactorings to clones, and 
+%{\postEditMatcher} is the one for matching patterns after clone refactoring application. 
+%{\preEditMatcher} traverses ASTs of the corresponding code regions of clone detector outputs, while extracting program elements (e.g., packages, classes, methods, and fields) and structural dependencies (e.g., containment, subtyping, overriding, and method calls). 
+{\postEditMatcher} interacts with repositories and traverses ASTs of the source code in which the clones and their dependent contexts are modified. It extracts both a {\em match} between the nodes of the compared AST subtrees before and after a refactoring application and an {\em edit script} of tree edit operations transforming an original into a changed tree. 
+
+After matching such {\em clone refactoring patterns} comprising a set of constraint descriptions where a refactoring can be performed, {\systemA} identifies concrete clone refactoring changes (e.g., refactored revisions, refactoring types, locations, and  restructuring descriptions). The change pattern descriptions are designed by using declarative rule-based constraints~\cite{Prete2010}. 
+%, derived from Kim et. al's research~\cite{Prete2010}. 
+
+Table~\ref{tb:template_patterns} shows clone refactoring templates that our approach can identify based on pre- and post-edit matchers. We leverage the rules of refactoring types in Fowler's catalog~\cite{Fowler2000}. A composite refactoring comprises a set of low-level refactorings. For example, template 6 describes that {\extractMethod} is applied to a clone group, and the new method is moved to another class. 
+%Template 7 captures that {\extractMethod} is applied to a clone group in subclasses whose new methods are moved to their superclasses. Template 8 describes that {\pullupMethod} is applied to a clone group whose supperclasses are refactored by {\extractMethod} in moved methods.
+
+% ================================================= 
+\input{./tex/tb_template_patterns.tex}
+% ================================================= 
+
+
+% ================================================= 
+\input{./tex/algo_main.tex}
+% ================================================= 
+
+Algorithm~\ref{algo:main} illustrates our approach following this clone refactoring pattern identification. Our approach first takes a revision scope (REVs) for tracking clone refactoring histories and the output of a clone detector (OCD) as input. To match pre-edit patterns with OCD, it traverses the ASTs of OCD and extracts program elements (e.g., packages, classes, methods, and fields) and structural dependencies (e.g., containment, subtyping, overriding, and method calls). $M_{pre}$.$match$, a syntactic sugar, uses these predicates to determine clone structural patterns, such as whether they exist in the same structural location, or whether they are implemented in classes with the common superclass (Line 2). 
+It then iterates two tasks: tracking clone groups across revisions (Line 3) and inspecting each clone group (Line 4). This iteration stops when all changed files in input revisions are inspected with all clone groups.
+%\footnote{For the interactive and instant inspection, the process of clone filtering of the output of a clone detector is discussed in Section~\ref{sec:threatsToValidity}.} 
+Algorithm~\ref{algo:main} returns the following results: (1) clone groups where all clone instances are refactored completely, (2) clone groups where no clone instance is refactored, and (3) clone groups where some of the clone instances are refactored. $M_{post}$.$match$ is a syntactic sugar for the invocation of any template to match with changes to clones (Line 5).
+
+
+Continuing with our example, {\systemA} matches patterns with changes to clones (Figures~\ref{fig:motiExamplePRI}(a) and (b)) in each revision using templates. During this inspection, Algorithm~\ref{algo:extractMethod} finds the pattern of {\extractMethod} by performing rules in lines 3-4.
+%{\sf\small deleteClone($ci$, $m_1$, $t_1$, $r_1$)} $\wedge$ {\sf\small addMethod($m_2$, $t_1$, $r_1$)} $\wedge$ {\sf\small addCall($m_1$, $m_2$, $r_1$)} $\wedge$ {\sf\small similarBody($ci$, $m_1$, $m_2$, $Sim$)}:
+
+% ================================================= 
+\input{./tex/algo_extractMethod.tex}
+% ================================================= 
+
+The following structural change matching rules capture {\extractMethod}. 
+\begin{itemize}
+ \item {\bf Pattern 1}: {\sf\small deleteClone($ci_1$, $m_1$, $t_1$, $r_1$)} -- clone instance $ci_1$ is deleted from method $m_1$ in type $t_1$ in revision $r_1$.
+ \item {\bf Pattern 2}: {\sf\small addMethod($m_2$, $t_1$, $r_1$)} -- method $m_2$ is added in type $t_1$ in revision $r_1$.
+ \item {\bf Pattern 3}: {\sf\small addCall($m_1$, $m_2$, $r_1$)} -- a method call to $m_2$ from method $m_1$ is added in revision $r_1$.
+ \item {\bf Pattern 4}: {\sf\small similarBody($ci_1$, $m_1$, $m_2$, $Sim$)} -- the similarity level between a deleted $ci_1$ in $m_1$ and a method body of $m_2$ is greater than threshold $Sim$.
+\end{itemize}
+
+We believe our approach can be easily extended to support other clone refactorings, which may reuse similar constituent change steps. 
+%More rules can be found in Appendix.\footnote{\url{https://goo.gl/FhBGLP}}
+%~\cite{projectwebsite}. 
+
+Our clone tracking technique for pattern {\sf\small similarBody} uses the {\em Levenshtein distance} algorithm~\cite{Levenstein1966}, which measures the similarity between two sequences of characters based on number of deletions, insertions, or substitutions required to transform one sequence to the other. 
+
+Our approach maps a code snippet $\mathcal M_i$ in the clone group and 
+%the corresponding statements 
+the edited statements $\mathcal M_j$ related to changes to $\mathcal M_i$ (e.g., clone instances and the body of method \ll{processEvent} in Figure~\ref{fig:motiExamplePRI}(a)).
+%
+%Our algorithm identifies a clone instance $\mathcal M_i$ (e.g., lines 107 to 112 in Figure~\ref{fig:motiExample}(a)) that corresponds to statements $\mathcal M_j$ (e.g., the body of method \ll{processEvent}). 
+%
+When comparing $\mathcal M_i$ and $\mathcal M_j$, our approach generalizes the names of identifiers with abstract variables (e.g., variables, qualifier values, fields, and method parameters) to create a generalized program comparison that does not depend on concrete identifiers. 
+This generalization technique was used in previous works~\cite{critics,meng15}, and achieved a high performance to distinguish if two code fragments are relevant.
+We define the similarity $\mathcal{S}$ between $\mathcal M_i$ and $\mathcal M_j$ as follows:
+\begin{equation}
+\mathcal{S} = 1 - \frac{LevenshteinDistance({\mathcal M_i}, {\mathcal M_j})}{max(|{\mathcal M_i}|, |{\mathcal M_j}|)}
+\label{eq:ld}
+\end{equation}
+
+The value of $\mathcal{S}$ is in the interval (0, 1]. Our technique in {\sf\small similarBody} searches for a portion of code fragments from method $m_2$ with a similarity $\mathcal{S}$ of at least a threshold $Sim$ when compared to a clone instance $ci_1$ deleted in method $m_1$.
+
+
+
+\subsection{Phase II: Detecting Incomplete Clone Refactorings}
+
+{\systemA} detects incomplete clone refactorings\textemdash there are clone instances which are unrefactored inconsistently with other sibling in the group. It also classifies unrefactored clones if they are locally refactorable or not. Non-locally-refactorable clones means that a developer has difficulty performing refactorings to remove clones using standard refactoring techniques~\cite{Fowler2000} due to limitations of a programming language or incomplete syntactic units of clones.
+
+%details -- similarity 
+%clasification
+To detect unrefactored clone instances, we reuse Equation~\ref{eq:ld}. 
+Our approach extracts differences of changes to clones, generalizes statements before and after changes, and computes a distance between ${\mathcal M_i}$ and ${\mathcal M_j}$. If the value of $\mathcal{S}$ is less than $Sim$, our approach considers ${\mathcal M_i}$ as the unrefactored one and attempts to discover a possible reason why developers have not removed ${\mathcal M_i}$ by a refactoring.
+
+% ================================================= 
+\input{./tex/tb_clone_classification.tex}
+% ================================================= 
+
+Table ~\ref{tb:clone_classification} summarizes six types of unrefactored clones which can be automatically classified by {\systemA}. We categorize these cases by manually investigating clone groups from six subject applications used in our case studies and plan to add more cases in the future.
+
+%example
+Continuing with our example, {\systemA} analyzes an alignment between a pair of two different strings ``focusKeyTyped'' and ``changeEventAction'' in Figures~\ref{fig:motiExamplePRI}(a) and (d). It then maps their locations to AST nodes and searches their declarations by performing static interprocedural slicing~\cite{horwitz1990slicing} to determine if their types share a common type. {\systemA} annotates with symbol {\xmark}{\bf t} a clone instance in Figure~\ref{fig:motiExamplePRI}(d), which is not factored out unlike other clone siblings due to the type variation.\footnote{Generic types could be considered to remove the clone, but Fowler's catalog does not include such techniques and current refactoring engines, such as Eclipse, do not support it,} 
+%
+Figure~\ref{fig:clone_evolve_detect} shows how {\systemA} reports detection results to help developers inspect clones for refactorings. A$_1$, A$_2$, B$_1$ and B$_2$ in Figures~\ref{fig:motiExamplePRI}(a) and (b) are summarized as refactorings; however, C and D in Figures~\ref{fig:motiExamplePRI}(c) and (d) are detected as anomalies.
+%conclude
+%It is important to highlight that {\system} might report refactoring anomalies that are not always real problems. However, we consider these to still be useful refactoring information for clones since they are deviations from other refactored siblings in the same group and deserve more focus.
+
+% -------------------------------------------------
+\begin{figure}[!h]
+\centering
+%\vspace{.1in}
+\includegraphics[width=.95\columnwidth]{./figure/fig_clone_evolve_detect2.pdf}
+\caption{Detecting refactoring anomalies in clone refactoring evolution.}
+%(A1 and A2 are the clone instances in Figure~\ref{fig:motiExample}(a), B1 and B2 are the instances in Figure~\ref{fig:motiExample}(b), C is the instance in Figure~\ref{fig:motiExample}(c), and D is the instance in Figure~\ref{fig:motiExample}(d)).}
+\vspace{-.05in}
+\label{fig:clone_evolve_detect}
+\end{figure}
+% ------------------------------------------------- 
+
+%\textcolor{red}{ These rules cover the most important clone refactoring edits that, when missed to factor out, often lead to potential refactoring anomalies (e.g., hidden bug propagation). However, this template rule set may be extended in the future, when the users of {\system} report additional cases of common incomplete refactoring mistakes.}
+%
+
+% -------------------------------------------------
+\begin{figure}[!h]
+\centering
+%\vspace{.1in}
+\includegraphics[width=.99\columnwidth]{./figure/fig_clone_refactoring_viz2.pdf}
+\caption{Visualizing clone refactorings and anomalies regarding {\extractMethod} (see more screenshots at http://faculty.ist.unomaha.edu/msong/pri/).}
+\vspace{-.05in}
+\label{fig:clone_refactoring_viz}
+\end{figure}
+% ------------------------------------------------- 
+
+
+
+\subsection{Phase III: Visualizing Clone Refactorings and Anomalies}
+
+As {\systemA} is intended for interactive use, we have implemented it in the context of the Java editor of Eclipse, a widely used extensible open-source development environment for Java. 
+{\systemA} shows the {\em clone refactoring visualization view} that graphically represents refactoring edits and anomalies in a clone group in a tree graph view. Continuing with our example, Figure~\ref{fig:clone_refactoring_viz} shows a snapshot of this view. 
+We represent the structural relationship in a clone group with a solid line denoting their locations (i.e., line number); the class {\ll{View}} (blue) contains six clone instances. 
+%
+We also represent the reference dependence with a dotted line indicating refactoring histories (i.e., revision); the four clone instances (green) refactored in \ll{processKeyEvent} and \ll{processKeyEventV2} are linked to method \ll{updateFocus} (yellow). The two unrefactored methods (red) are marked as refactoring anomalies without a link to the extracted method \ll{updateFocus}. 
+
+
+% =======================================================
+\chapter{REFACTORINGS INVESTIGATION AND TESTING TECHNIQUE}\label{ch:proposedwork}
+% =======================================================
+
+This chapter describe the proposed work, starting with the below section as our motivation that illustrates how {\systemB} would help a developer in inspecting and testing changes by standard refactorings~\cite{Fowler2000}. 
+
+% =======================================================
+\section{Motivating Example}
+% =======================================================
+
+Suppose {\devA} works as a developer in a program in Figure~\ref{fig:motiExampleRIT}. {\devA} notices an opportunity to remove code duplication (i.e., code clone removal) in the original version in Figure~\ref{fig:motiExampleRIT}(a). The first and second clone groups\footnote{A clone group is a set of two or more clone instances\textemdash the similar code fragment.} comprise methods \ll{m1()} and \ll{m3(E)} in classes \ll{B} and \ll{C}, respectively. The last clone group consists of clone instances in methods \ll{m5()} and \ll{m6()} in class \ll{B}. She decides to perform refactorings manually\textemdash  {\pullupMethod} to the first and second clone groups respectively and {\extractMethod} to the last clone group. Figure~\ref{fig:motiExampleRIT}(b) shows the changes made by {\devA}, whose code insertion is marked with `+' and deletion with `-'. 
+
+{\devA} performs two {\pullupMethod} and one {\extractMethod} refactorings in Figure~\ref{fig:motiExampleRIT}(b): (1) the first {\pullupMethod} moving methods \ll{m1()}  from class \ll{B} and \ll{C} to class \ll{A}, (2) the second {\pullupMethod} similar to the first one moving from methods \ll{B.m3(E)} and \ll{C.m3(E)} to method \ll{A.m3(E)}, and (3) {\extractMethod} creating method \ll{B.m4()} by extracting common code fragments from methods \ll{B.m5()} and \ll{C.m6()}. 
+
+\input{./tex/fig_moti_example_rit.tex}
+
+While the first {\pullupMethod} does not break behavior preservation, {\devA} does not notice that the second {\pullupMethod} forms method overloading by creating \ll{A.m3(E)}, which has the same method name as \ll{A.m3(F)} with different implementation. {\devA} does not suspect that she mistakenly changed the program semantics. She can find failures by running entire regression test suites; however, running all of the test cases in a test suite can require a large amount of effort to ensure the refactoring correctness.
+
+When using {\systemB} for inspecting and validating her refactoring, {\devA} or other developers would easily detect the refactoring anomaly since {\systemB} applies a static analysis to identify refactoring changes. It then selects a subset of regression tests whose behavior might have been changed and then reports affecting refactoring\textemdash {\pullupMethod} to \ll{B.m3(E)} and \ll{C.m3(E)} for creating \ll{A.m3(E)} responsible for a test failure in \ll{test2()} Figure~\ref{fig:motiExampleRITTest}. 
+
+{\devA} performs {\extractMethod} in Figure~\ref{fig:motiExampleRIT}(b). She removes code clones from methods \ll{B.m5()} and \ll{B.m6()} to create a common method \ll{B.m4()}. However, she unexpectedly introduces refactoring anomaly by overriding method \ll{A.m4()} with the new method \ll{B.m4()}, leading to changes to semantic preservation. After running all regression test suites, she finds test failure. It may not be cost-effective when faults should be quickly detected. Furthermore, she might not be easy to understand a composite test that interleaves multiple \ll{asserts} and to debug the root cause(s).
+
+
+% data and control dependences
+{\systemB} finds composite tests interleaving two or more \ll{asserts} (e.g., test \ll{test2()} in Figure~\ref{fig:motiExampleRITTest}). Given the \ll{assert}, {\systemB} applies program slicing~\cite{weiser1982programmers} to identify the {\em test context}\textemdash preceding code relevant to variables for tested data in the \ll{assert} in terms of data dependences (e.g., a variable definition and its use at lines 23, 24, 27, 34, and 37 and at lines 24, 29, 30, 31, 32, 35, and 38 in \ll{test2()} in Figure~\ref{fig:motiExampleRITTest})\footnote{An assignment at line 25 is excluded since it is killed (redefined) by a statement at line 32.} and control dependences (e.g., the \ll{if} statement from lines 26 to 27), which are likely to be related and should be inspected and tested together.  {\systemB} forms partitions that can be understood and tested independently, and produces each reduced, executable test-slice including relevant statements and control predicates that directly or indirectly affect the variables used in \ll{asserts}.
+
+% reducing read statements
+Given a set of partitioned test-slices, {\systemB} further minimizes a test-slice by forward/backward tracking {\em tested} {\em variables} referenced in \ll{asserts}. For example, it excludes {\readStmt} statements referencing a tested variable without affecting its value, since such {\readStmt} statements are unlikely to affect test behaviors (e.g., statements at lines 8, 34 and 35 in Figure~\ref{fig:motiExampleRITTest}).\footnote{Unrelated {asserts} are also excluded exclusively. For example, a test-slice for {assert} at line 37 excludes \ll{assert} at line 38 as a {\readStmt} statement and vice versa.} However, it determines {\writeStmt} statements altering the value of a tested variable responsible for test behaviors (e.g., variable \ll{rt2} updated by an assignment statement at line 32 in Figure~\ref{fig:motiExampleRITTest}). Regarding a call to \ll{E.foo(A)} at line 31,   it finds aliases of the tested variable whose heap object gets modified by tracking the respective object (e.g., x.k at line 66 in Figure~\ref{fig:motiExampleRIT}(a)).  To track tested variables and  search for aliases for the target variable, {\systemB} applies both dynamic and static techniques for inter-procedural data flow analysis~\cite{reps1995precise}. 
+
+
+Figure~\ref{fig:motiExampleSlice} shows a set of test-slices that helps a developer focus on potential failure-inducing edits (i.e., affecting refactorings). {\systemB} identifies affecting {\pullupMethod} by using the affected, partitioned test-slice \ll{test2_1()} in Figure~\ref{fig:motiExampleSlice}(a) and affecting {\extractMethod} through the test-slice \ll{test2_2()} in Figure~\ref{fig:motiExampleSlice}(b).
+%
+For example, 
+given a test-slice \ll{test2_1()} reporting a regression test failure, {\systemB} identifies the affecting {\pullupMethod} to deletion of methods \ll{B.m3()} and \ll{B.m3()} with creation of method \ll{A.m3()} in Figure~\ref{fig:motiExampleRIT}(b).
+%
+Given a test-slice \ll{test2_2()} reporting a failure, {\systemB} detects the affecting {\extractMethod} to methods \ll{B.m5()} and \ll{B.m6()} with creation of method \ll{B.m4()} in Figure~\ref{fig:motiExampleRIT}(b).
+
+
+\input{./tex/fig_moti_example2_rit.tex}
+
+
+Although such semantic behavior changes may be {\devA}'s intended edits during refactorings, it may be worthwhile for others to note these behavior changes or for {\devA} to reconfirm her intent, since these refactorings altered the external behavior of the program. 
+
+% =======================================================
+\section{Approach}
+% =======================================================
+
+% -------------------------------------------------
+\begin{figure}[!b]
+\centering
+\centerline{\includegraphics[width=.8\columnwidth]{./figure/fig_overview_rit.pdf}}
+\caption{The system overview of {\systemB}.}
+\label{fig:overview}
+\end{figure}
+% ------------------------------------------------- 
+% -------------------------------------------------
+\begin{figure*}[!t]
+\centering
+\centerline{\includegraphics[width=1\columnwidth]{./figure/fig_change_dependence_graph.pdf}}
+\caption{The refactoring change dependence graphs.} 
+\label{fig:change-dependence-graph}
+\end{figure*}
+% ------------------------------------------------- 
+\begin{figure*}[!t]
+\centering
+\centerline{\includegraphics[width=1\columnwidth]{./figure/fig_call_graph.pdf}}
+\caption{The call graphs for tests before and after the refactorings, representing (1) methods by rectangles, (2) fields by rectangles with dashed line, (3) call and field-access edges by directed lines, and (4) associated labels on edges by green rectangle.
+The partitioned test-slices are indicated with dotted-gray boxes.} 
+\label{fig:call-graph}
+\end{figure*}
+% ------------------------------------------------- 
+
+%The following sections illustrate {\systemB} with a running example in Section~\ref{sec:motivatingExample}. 
+Given the original and edited program versions, $P$ and $P$', {\systemB} first extracts differences between $P$ and $P$' (Section~\ref{sec:changeCategory}), analyzes dependences between changes (Section~\ref{sec:changeDependences}), and identifies refactorings.  Second, it selects a subset of regression tests {\em affected tests} whose behaviors could be changed by the refactorings. We analyze a call graph to {\em safely} select affected tests that contain at least every test whose behavior may have been affected (Section~\ref{sec:selectAffectedTests}).
+
+Third, if a composite test containing multiple \ll{asserts}, {\systemB} identifies semantically dependent statements to execute logically related statements regarding each \ll{assert}. Related statements are then merged together and isolated from others. A composite test can be partitioned into a set of statement-slices (Section~\ref{sec:partitionAffectedTests}).
+
+Forth, regarding a set of partitioned test-slices, {\systemB} minimizes each test-slice by removing irrelevant statements (i.e., \ll{read} statements) to perform method \ll{assert}. It determines statements modifying tested variables (i.e., \ll{write} statements) within a test-slice by tracking these tested variables used in \ll{assert}, applying data flow and aliases analysis techniques (Section~\ref{sec:minimizeAffectedTests}).
+
+Lastly, for each test-slice that causes failures, {\systemB} determines {\em affecting changes} (i.e., refactoring anomalies) that change behaviors of tests. Given a failed test, {\systemB} {\em safely} determines a set of affecting changes that contains at least every change that may have caused changes to the test's behavior (Section~\ref{sec:selectAffectingRefactoringChanges}). See the system overview in Figure~\ref{fig:overview}. 
+
+
+
+% =======================================================
+\subsection{Change Category}\label{sec:changeCategory}
+% =======================================================
+
+{\systemB} uses a differencing technique~\cite{Fluri2007} to extract program edits as {\em atomic changes} by comparing ASTs of two program versions. These atomic changes are categorized as added classes (AC), deleted classes (DC), added methods (AM), deleted methods (DM), change method (CM), added fields (AF), deleted fields (DF), lookup (i.e., dynamic dispatch) change (LC), and resolution of overload (i.e., static dispatch) change (RC).  Most of atomic changes are self-explanatory except for LC and RC. 
+%
+The look-up change LC can be caused by adding or deleting methods/fields, modifying inheritance relationships, and it is defined as a change rule,  LC = <$Y, X.m()$>, where 
+ $Y$ denotes the run-time type of the receiver, and 
+ $X.m()$ denotes the method that is statically referred to in the method call on an object with  type X.
+%
+It models changes that the dynamic dispatch behavior for a call to method $X.m$\ll{()} with run-time type $Y$ leads to a different method. These change types were also used in previous works~\cite{Ren2004,Zhang2011}.
+
+{\systemB} introduces the resolution of overload change (RC) that occurs as a result of method hiding changes due to a hierarchy of method argument types.  For example, RC can be caused by adding multiple methods of the same name with different behaviors passing different argument types, while showing inheritance relationships between the argument types passed to the methods. It is defined as a change rule, RC = <$Y', X.m(Y)$>, where $Y'$ denotes the resolved type at compile-time, and $X.m(Y)$ denotes the method that is statically referred to in the method call passing an argument type $Y$, while types $Y$ and $Y'$ show an inheritance relationship.\footnote{Methods are overloaded with different argument numbers; however, we emphasize that   RC can be caused despite no edits in callers or callees.}
+%
+RC models changes that a call to method $X.m(Y)$ with type $Y'$ determined by the compile-time resolution result in the selection of a different method due to the inheritance relationship between types $Y$ and $Y'$. 
+
+%Consider method \ll{A.m3(F)} in Figure~\ref{fig:motiExample}(b). Although there is no change to the method, the hiding method of \ll{A.m3(F)} has been arisen by {\pullupMethod}, making original calls to method \ll{A.m3(F)} with a subclass type argument to access an added method \ll{A.m3(E)} (e.g., class \ll{E} inherited from class \ll{F}). 
+
+
+
+% =======================================================
+\subsection{Change Dependences}\label{sec:changeDependences}
+% =======================================================
+
+{\systemB} identifies dependences between atomic changes, leverages the structural constraints of a program before and after each refactoring type, and summarizes refactoring changes. It helps developers understand and debug refactored programs. Atomic changes in Figures~\ref{fig:change-dependence-graph} shows refactorings applied to the running example.  An arrow from an atomic change $A_1$ to an atomic change $A_2$ indicates that $A_2$ is dependent on $A_1$ (i.e., $A_2$ is a prerequisite for $A_1$). 
+
+Consider, for example, the addition of the call \ll{m4()} in methods \ll{m5()} and \ll{m6()} during {\extractMethod}. These changes occurs in atomic changes C9 and C10 in Figure~\ref{fig:change-dependence-graph}(b). Adding these calls  breaks the semantic preservation without method \ll{B.m4()} during {\extractMethod} according to Fowler's catalogue~\cite{Fowler2000}. Therefore, atomic changes C9 and C10 create dependence relationship with C12, which is an AM change of \ll{B.m4()} for extraction of common code fragments from methods \ll{B.m5()} and \ll{B.m6()}.\footnote{There are two steps: the addition of an empty method B.m4() (AM at C12 in Figure~\ref{fig:change-dependence-graph}) and the insertion of the method B.m4() (CM at C13).} 
+%See more dependence relationships in Appendix~\textcolor{red}{[X]}.
+
+For every LC change,  there is method addition (AM) or deletion (DM) which caused it, and LC is dependent on these changes. Similarly, every LC change depends on field additions (AF) or deletion (DF).
+%
+Consider, for example, {\extractMethod} adding method \ll{B.m4()}, changing methods \ll{B.m5()} and \ll{B.m6()} in Figure~\ref{fig:motiExampleRIT}(b). As a result of this refactoring, a call to \ll{A.m4()} on an object of type B dispatches to \ll{B.m4()} in the refactored program, whereas it used to dispatch \ll{A.m4()} in the original program in Figure~\ref{fig:motiExampleRIT}(a). 
+
+
+Every RC change depends on corresponding AM or DM changes. 
+%
+Consider, for example, {\pullupMethod} adding method \ll{A.m3(E)}, deleting methods \ll{B.m3(E)} and \ll{C.m3(E)} in Figure~\ref{fig:motiExampleRIT}(b). This refactoring changes the behavior of the program because 
+a call to \ll{A.m3(F)} passing an argument with type \ll{E} (a subtype of \ll{F}) resolves to \ll{A.m3(E)} in the refactored program, whereas it used to invoke \ll{A.m3(F)} in the original program.\footnote{The LC changes to A.m3(), B.m3() and C.m3() are skipped in Figure~\ref{fig:change-dependence-graph}(c) due to limited space.}
+
+While previous techniques~\cite{Ren2004,Zhang2011} consider dependences among atomic changes, they do not model dependences between changes precisely when refactorings (along with behavior changes) are performed, which results in false positive dependences.
+Based on such rules, {\systemB} models dependence relationships among atomic changes of refactorings more accurately.
+
+
+
+% =======================================================
+\subsection{Selecting Affected Tests}\label{sec:selectAffectedTests}
+% =======================================================
+
+{\systemB} constructs a dynamic call graph for each test by tracking the execution of the tests. Given a set of regression tests, {it} determines a subset of tests that is potentially affected by the changes in a set of atomic changes. It then correlates these changes against the call graphs for the tests in the original version of the program.
+
+The call graph is defined as a representation, $G$ = <$V, E$>, where  $V = M \cup F$ and $ E = \bigcup_{m \in M}(\{m \rightarrow m_i | m_i \in callee(m)\} \cup \{m \rightarrow f | f \in access(m)\})$.  $M$ and $F$ denote a subset of methods and fields reachable from each test in the program under test, and $callee(m)$ and $access(m)$ denote a subset of called methods and accessed fields by $m$ respectively.
+
+Figure~\ref{fig:call-graph}(a) shows the call graphs for two tests \ll{test1()} and \ll{test2()} before refactorings have been applied to the running example. A test is determined to be affected if its call graph in the original version of a program contains a node that correspond to CM or DM changes. Also, a test is selected if its call graph contains a node that correspond to LC or RC changes. Given the call graph in Figure~\ref{fig:call-graph}(a), {\systemB} determines that \ll{test1()} and \ll{test2()} are affected by refactorings, because 
+\ll{test1()} contains two edges corresponding to a dispatch to methods \ll{B.m1()} on an object of type \ll{B} and \ll{C.m1()} on an object of type \ll{C}, which correspond to LC changes C3 and C4.
+The test \ll{test2()} contains edges for LC and RC: (i) an edge corresponding to a dispatch to method \ll{A.m4()} on an object of type \ll{B}, which corresponds to LC change C8, and (ii) an edge corresponding to a resolution to method \ll{A.m3(F)} with the subclass argument type \ll{E}, which corresponds to RC change C17.
+
+
+
+% =======================================================
+\subsection{Partitioning Affected Tests}\label{sec:partitionAffectedTests}
+% =======================================================
+
+{\systemB} finds a composite test including multiple \ll{asserts} and parses it into Abstract Syntax Tree (AST) edits, and it extracts the test context\textemdash preceding statements on which the tested variables in the \ll{assert} are data  and  control dependent by performing static intraprocedural slicing~\cite{horwitz1990slicing}.  It identifies all upstream dependent AST nodes based on a transitive relation within a test. 
+\begin{itemize}%[leftmargin=*]
+\item Data dependence  -- Statement $S_2$ is data dependent on $S_1$, if $S_1$ defines a variable $v$ and $S_2$ uses $v$, such that there exists a path from $S_1$ to $S_2$ which $v$ is not killed (redefined).
+\item Control dependence -- Statement $S_2$ is control dependent on $S_1$, if execution of $S_2$ is control dependent on the decision made at $S_1$.
+\end{itemize}
+
+{\systemB} constructs a program dependence graph, which is defined as a representation, $PDG = $ <$DN, DE$>, where $DN$ denotes a subset of statements, and $DE \subseteq DN \times DN$ representing the control and data dependences between statements. It then decompose a composite test into separate sub-tests (i.e., a set of test-slices) based on PDG as the primary organizing principle. Figure~\ref{fig:call-graph} shows the partitioned test-slices by applying program slicing to tests \ll{test1()} and \ll{test2()}.
+%\footnote{The plug-in implementation of {\systemB} demonstrates the corresponding PDG visualization in Appendix~\textcolor{red}{[X]}.}
+
+
+
+% =======================================================
+\subsection{Minimizing Affected Tests}\label{sec:minimizeAffectedTests}
+% =======================================================
+
+{\systemB} generates a set of partitioned test-slices $S$ from each composite test for validating a set of tested variables ${\mathcal V_t}$.  It then separates {\readStmt} statements (i.e., statements with a reference to each tested variable $v_t$ of ${\mathcal V_t}$ without an update to $v_t$ in the left hand side of an assignment) from each test-slice of $S$, which only includes {\writeStmt} statements (i.e., statements modifying the value of $v_t$). 
+%
+This separation of irrelevant statements (i.e., {\readStmt} statements) that do not affect test-slices' behaviors reduces the maintenance efforts for developers and  helps them understand specific call dependencies where the changes to the source code are unlikely to be apparent in the program behavior~\cite{tao2012software,holmes2011identifying}. 
+
+
+To distinguish such {\readStmt} statements from {\writeStmt} statements, {\systemB} analyzes the dependent test context by  (1) tracking each tested variable $v_t$ of ${\mathcal V_t}$ propagating across method calls\footnote{{\systemB} analyzes AST nodes except the ones on control predicates in statements to search for read statements.} and   (2) using ``shortcut rules'' predefined in XML file format.
+
+
+% =============================
+\begin{figure}[!t]
+\centering
+\centerline{\includegraphics[width=\columnwidth]{./figure/fig_cfg_dataflow.pdf}}
+\caption{Applying data flow and aliases analyses to a test-slice \ll{test2_2()} to analyze semantic dependencies between procedures using inter-procedural data flow information such as alias. \ll{S}$_n$ denotes a sequence of statements on control flow graph nodes; a dotted-line a backward analysis direction; a solid line a forward analysis direction; a underlined statement a location identified by an aliases analysis, and; a dotted-circle a correspondence of propagated $v_t$. Despite an unperformed analysis within method \ll{A.m3(F)} skipped by a preceding analysis result, the access of field variables \ll{this.i} and \ll{this.k} can be determined by our approach.}
+\label{fig:dataflow}
+\end{figure}
+% =============================
+
+Firstly, {\systemB}  resolves aliasing by combining a forward-alias analysis and an PDG-based backward analysis~\cite{tip1995survey}. Continuing with our running example, {\systemB} deduces that each $v_t$ is modified at statements \ll{S}$_3$ and \ll{S}$_8$ in Figure~\ref{fig:dataflow} respectively.  In step \circled{1}, based on a constructed PDG for a test-slice \ll{test2_2()}, {\systemB} tracks variables \ll{a} and \ll{rt2} in ${\mathcal V_t}$ on dependent statements backward, starting from \ll{assert} at a statement S$_{11}$. 
+%
+Regarding a statement at \ll{S}$_8$, it considers it as a {\writeStmt} statement, because variable \ll{rt2} as $v_t$ is updated in the left hand side of an assignment due to a call to \ll{A.m3(E)}. Due to an update of the call to $v_t$ (i.e., \ll{rt2}) at \ll{S}$_8$, {\systemB} preserves this statement to run the test-slice \ll{test2_2()},  stopping steps \circled{2} and \circled{3} for  a forward analysis to track the variable \ll{a} as $v_t$.
+%In step \circled{2}, {\systemB} tracks variable \ll{a} as $v_t$, and it determines the object \ll{a}'s field variables are referenced but not updated in method \ll{A.m3(F)}. Also, it determines a parameter of the method \ll{f} dependent on the object is updated at a statement \ll{S}$_10$.
+
+As step \circled{4} continues the tracking backward for \ll{a} as $v_t$, the address of variable \ll{a} as $v_t$ at  S$_3$ is propagated across methods through CFG yielding the address value for a parameter \ll{z} at method \ll{E.foo(A)} in step \circled{5}.  The forward analysis searches for aliases of the respective object (\ll{z} in this case). At \ll{S}$_4$, the alias \ll{x} of the respective object \ll{z} is found and then propagated forward. Step \circled{6} continues the tracking for the alias. {\systemB} then identifies an update of variable \ll{w} to the alias \ll{x.k} at \ll{S}$_7$, and thus it preserves the statement at \ll{S}$_3$ within the test-slice \ll{test2_2()} after step \circled{7}.
+
+{\systemB} tracks backward and preserves statements \ll{S}$_1$ and \ll{S}$_2$ in PDG of the test-slice \ll{test2_2()}, because \ll{S}$_1$ is a definition of \ll{a} in ${\mathcal V_t}$, and \ll{S}$_2$ is a definition of \ll{e} that is used in {\writeStmt} statements such as \ll{S}$_3$ and \ll{S}$_8$.
+
+% 2. remove read statements within a test.
+Secondly, {\systemB} excludes {\readStmt} statements from a test-slice by matching system API calls, whose  arguments corresponding to $v_t$ of method calls are not updated (e.g., argument(s) of a call to \ll{System.out.println}). In Figure~\ref{fig:dataflow}, {\systemB} excludes a statement at \ll{S}$_{11}$ marked with X.
+%\footnote{The {\tt\scriptsize System} class includes a static field variable {\tt\scriptsize out} which is referred to by a call to \tt{\scriptsize System.out.println}.} 
+External libraries including the JRE platform runtime\footnote{In this paper, {\systemB}'s goal is to analyze subject applications written in Java.} in the analysis potentially requires a large amount of analysis time due to approximations performed during the library's analysis, resulting in undesired imprecision.  Based on a set of predefined rules,  {\systemB} utilizes an interface for external library models. These rules handles a collection of classes and data structures that are commonly used. Heuristics to consider a data reachability algorithm in the call graph for libraries are planned as future work~\cite{zhang2007automatic}.
+%\textcolor{red}{\underline{We show details of rules in Section~[X]}}.  
+
+Continuing with our running example, {\systemB} takes as input tests \ll{test1()} and \ll{test2()} with each PDG, partitions the composite test {test2()} into test-slices \ll{test2_1()} and \ll{test2_2} including other tests like \ll{test1()}, and minimizes these test-slices by excluding  (i.e., {\readStmt} statements) in Figure~\ref{fig:motiExampleSlice}.
+
+
+% JDT and AspectJ	
+{\systemB} constructs PDG and analyzes a program data flow by using Eclipse JDT,\footnote{http://eclipse.org/jdt} a static analysis framework to track tested variables forward/backward. To build the call graphs, we utilize an aspect-oriented programming (AOP) technique~\cite{Kiczales2001,Kiczales} for instrumenting the class files of the original version of the program and their tests. For the reuse of analysis results, call graphs are stored as XML files. Executing each test case that has been instrumented by the AOP tool produces an XML file containing the program's dynamic call graph. 
+
+
+% =======================================================
+\subsection{Selecting Affecting Refactoring Changes}\label{sec:selectAffectingRefactoringChanges}
+% =======================================================
+
+{\systemB} takes as input each test-slice $s$ of a set of partitioned test-slices $S$. To identify the refactoring changes that affect a subset of affected $s$, it constructs a call graph for those affected $s$ in the refactored version $P'$ of the program in Figure~\ref{fig:call-graph}(b).  For affected $s$, {\systemB} selects the set of  atomic changes: added methods (AM) and changed methods (CM) that correspond to a node in the call graph  when running on $P'$. It also selects atomic changes in the lookup changes (LC) and the resolution changes (RC) that correspond to an edge in the call graph in $P'$. It determines transitively prerequisite atomic changes; otherwise, applying change results in a syntactically invalid program or breaks rules for behavior preservation of transformation in the context of refactoring.
+
+Continuing with our running example, given a failed test-slice \ll{test2_1()}, {\systemB} selects AM<\ll{B.m4()}> because the call graph includes an edge LC<\ll{B}, \ll{A.m4()}>. It also reports C8 -- C13 as a set of related atomic changes for {\extractMethod}.  Given a failed test-slice \ll{test2_2()}, {\systemB} selects AM<\ll{A.m3(E)}> since the call graph includes an edge RC<\ll{E}, \ll{A.m3(E)}>, revealing a set of dependent atomic changes, C14 -- C19 for {\pullupMethod}.\
+
+Given each test-slice $s$ of a set of partitioned test-slices $\mathcal S$, selecting affecting atomic changes $A$ in refactorings is defined as follows:
+
+{\em AffectingChanges}($s$, $A$)  =  \\ 
+\indent\indent $\{a' \mid s \in S, a \in Nodes(P', s) \cap ($CM $\cup$ AM$), \ {a'} {\preceq^*} {a}\} \ \cup $ \\
+ % ===  
+\indent\indent $\{a'  \mid  s \in S, \ a \equiv \langle B, X.m\rangle \in LC, \ {B} \ {<^*} {A} \ {\leq^*} {X}, $
+ 
+\indent\indent\indent $n \rightarrow \langle B, A.m\rangle \in Edges(P', t),$ 
+
+\indent\indent\indent for some $n, \  A.m \in Nodes(P',s), \ a' \preceq^* a \} \ \cup $ \\
+ % === 
+\indent\indent $\{a' \mid s \in S, \ a \equiv \langle G, Y.m(H) \rangle \in RC, \ {G} \ {<^*} {H},  \ A \leq^* Y,$
+ 
+\indent\indent\indent $n \rightarrow \langle G , A.m(H)\rangle \in Edges(P', t), $
+ 
+\indent\indent\indent for some $n, \ A.m(H) \in Nodes(P',s), \ a' \preceq^* a \} $
+
+In the above definition, we express a transitive ordering using $\preceq^*$ to denote dependence relationships between atomic changes of refactorings.\footnote{$\forall a' \in A$ such that $a' \preceq^* a$, $a \in A' \Rightarrow a' \in A'$. Given a set of $A$ of atomic changes that transforms $P$ into $P'$, applying $A'$ to $P$ results in a syntactically valid program with a guarantee of program behavior preservation for refactorings.} We represent a transitive hierarchy using $<^*$ and $\leq^*$ to denote inheritance relationships between classes.\footnote{$A <^* B$ means $A$ is a subtype of $B$, but $A$ $\neq$ $B$, and; $A \leq^* B$ means $A$ is a subtype of $B$, or $A$ $=$ $B$.}  We use $\rightarrow$ to denote call edges between methods.
+
+
+% =======================================================
+\chapter{EVALUATION}\label{ch:evaluation}
+% =======================================================
+
+To guide our investigation, we define the following research questions:
+\begin{itemize}
+\item \textbf{RQ1. Can  {\systemA} accurately summarize clone refactorings?}
+\item \textbf{RQ2. Can {\systemA} accurately detect incomplete clone refactorings?}
+\item \textbf{RQ3: Can {\systemB} accurately determine test-slices affected by atomic changes of refactorings?}
+\item \textbf{RQ4: Can {\systemB} accurately detect affecting refactorings that cause the failure of these test-slices?}
+\end{itemize}
+
+% =======================================================
+\section{Case Studies for Clone Refactoring Inspection}
+% =======================================================
+
+% =======================================================
+\subsection{Experimental Design for RQ1 and RQ2}
+% =======================================================
+
+To evaluate {\systemA}, we collect the data set by manually examining clone groups and their changes where real developers applied clone refactorings in repositories. 
+Table~\ref{tb:subjects} shows details of six subject applications used in our evaluation. We select these projects for two main reasons. First, all subject applications are written in Java, which is one of the most popular programming languages.\footnote{http://www.tiobe.com/tiobe-index/} Second, these applications are under active development and are based on a collaborative work with at least 48 months of active change history. 
+
+% -------------------------------------------------
+\input{./tex/tb_subject.tex}
+% -------------------------------------------------
+
+To measure {\systemA}'s capability, we establish a ground truth set from six subject applications in Table~\ref{tb:subjects} in the following steps. 
+First, we parse commit logs to a bag-of-words and stemmed the bag-of-words using a standard NLP tool~\cite{manning2014stanford}.
+We then use keyword matching (e.g., ``duplicated code'' and ``refactoring'') in the stemmed bag-of-words to find corresponding revisions.
+Based on these revisions, we manually investigate changed files to find clone refactorings that real developers performed or missed one or more clone instance in the same clone group. 
+%Table~\ref{tb:evaluation_summarize_detect} shows data sets we randomly selected to create as a ground truth set.
+
+To measure {\systemA}'s capability to track the clone evolution, we manually decompose refactorings into individual changes and committed these changes across revisions to our evaluation repository. 
+%For example, we commit $n_1$ revisions, when {\extractMethod} was applied to clone instances in $n_1$ methods, and we committed $n_2$ revisions, when {\pullupMethod} was applied to clone instances in $n_2$ subclasses, where $n_i$ $\geq$ 3 and the inspection revision scope in the third column in Table~\ref{tb:evaluation_summarize_detect} is $n_i$ + 1 including an original version.
+
+Each clone refactoring is a pair of ($P$, $P'$) of a program, 
+where $P$ is an original version with clone groups, and $P'$ is a new version that factors out clone groups. If refactorings in $P'$ are performed across revisions by completely removing clone groups in $P$, we add these changes in our data set $G_1$ to evaluate RQ1.
+If any clone instance of a clone group in $P$ remains unrefactored in $P'$ within 10 subsequent revisions,\footnote{As 37\% of clone genealogies last an average of 9.6 revisions in Kim et al.'s study~\cite{Kim05}, we chose 10 subsequent revisions.}
+we add these incomplete clone refactorings as anomalies in our data set $G_2$ to evaluate RQ2. 
+
+Using the ground truth data set $G_1$, precision $P_1$ and recall $R_1$ are calculated as
+$P_1 = \frac{|G_1 \cap S|}{|S|}, R_1 = \frac{|G_1 \cap S|}{|G_1|}$, where
+$P_1$ is the percentage of our summarization results that are correct,
+$R_1$ is the percentage of correct summarization that {\systemA} reports, and
+$S$ denotes the clone groups identified by {\systemA}, all clone instances of which are refactored.
+Using the ground truth data set $G_2$, precision $P_2$ and recall $R_2$ are calculated as
+$P_2 = \frac{|G_2 \cap D|}{|D|}, R_2 = \frac{|G_2 \cap D|}{|G_2|}$, where
+$P_2$ is the percentage of our detection results that are correct, 
+$R_2$ is the percentage of correct detection results that {\systemA} reports, and 
+$D$ indicates the clone groups detected by {\systemA}, some clone instances of which are not refactored.  We measure accuracy using F$_1$ score by calculating a harmonic mean of precision and recall.
+
+\input{./tex/tb_evaluation_summarize_detect1.tex}
+\input{./tex/tb_evaluation_summarize_detect2.tex}
+
+% =======================================================
+\subsection{Study Results and Discussion}\label{sec:StudyResults}
+% =======================================================
+Table~\ref{tb:evaluation_summarize_detect1} and Table~\ref{tb:evaluation_summarize_detect2} summarizes our evaluation result, to answer the questions raised above. We collect results for {\systemA} and manually assess the outcomes to collect precision, recall, and accuracy. Regarding validation process, the first author analyzed {\systemA}'s results. The results then were validated in the meetings with the remaining authors. When there was any disagreement, each issue was put to a second analysis round, and a joint decision was made.
+
+
+\textbf{RQ1. Can {\systemA} accurately {\em summarize} clone refactorings?} We assess {\systemA}'s precision by examining how many of refactorings of clone groups are indeed true clone refactoring. {\systemA} summarizes 94 refactorings of clone groups, 92 of which are correct, resulting in \precisionSummarize\% precision.
+Regarding recall, {\systemA} identifies \recallSummarize\% of all ground truth data sets. It identifies {92} out of {98} refactored groups. It summarizes refactorings of clone groups, tracking the clone histories with \accuracySummarize\% accuracy.
+
+{\systemA} summarizes refactorings of clone groups that are not easy to identify because they require investigating refactorings of individual versions of a program while tracking changes of a clone group, e.g., a clone instance refactored in revision $r_i$ and its sibling of the clone refactored in revision $r_{i+j}$. Instead of tracking each version incrementally, simply comparing with the latest version can produce every change to be inspected. However, {\em composite} code changes, which intermingle multiple development issues together, are commonly difficult to conduct a code review~\cite{tao2012software}.
+
+\textbf{False Positives}. One group is a false positive due to the partitioning issue in clone groups. 
+%For example, two groups are reported by a clone detector; however, a developer selects one clone instance from each group and performs {\extractSuperclass} by reorganizing them as one group. Selective merging analysis of clone instances of clone groups can prevent this false positive, which will be included in our heuristics in the future.
+For example, {\extractSuperclass} is applied to a clone group in Apache Tomcat (r1742245). Although {\systemA} identifies a refactored clone group,
+% which contains some of original clone instances, 
+the group is not mapped to the ground truth as a clone detector detects the group as two separate groups.
+Selective merging analysis of clone instances of clone groups can prevent this false positive, which will be included in our heuristics in the future.
+
+\textbf{False Negatives}. One group is not identified by {\systemA}; the refactoring can only be identified by decreasing a similarity level in a clone detector. As {\systemA} relies on the output of a clone detector, it is impossible to identify the refactoring of a group until a clone detector can find all sibling clones. In ArgoUML (r11784), we observed that changing the default setting from 0.95\% to 0.85\% can let {\systemA} summarize refactorings of the group not reported when using the default setting.
+
+Our threshold $Sim$ also prevents {\systemA} from identifying one group, 
+%since the clones reported by a clone detector differ from the ones that a developer refactors. 
+since the reported cloned regions deviate from the regions that a refactoring is applied in real scenarios.
+For example, {\extractMethod} is applied to smaller portions than the reported clones in ArgoUML (r16118). 
+%
+This false negative also negatively affects detection of incomplete clone refactorings with respect to precision since refactored clones, which {\systemA} is unable to identify, is considered as unrefactored clones.
+%
+Controlling $Sim$ can allow to capture such issues. 
+
+Other groups not identified by {\systemA} are modified after refactoring application in ArgoUML. We manually investigate the changes to the clone groups and find that refactoring edits includes extra edits without preserving the behavior after applying refactorings to clone groups. 
+%(e.g., body of a moved method in a super class after {\pullupMethod} application). 
+Checking the correctness of refactorings to determine whether extra edits are added to the pure refactoring version is our future work.
+
+\setlength{\textfloatsep}{0pt}
+\setlength{\intextsep}{0pt}
+\setlength{\dbltextfloatsep}{0pt}
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+
+\textbf{RQ2. Can {\systemA} accurately {\em detect} incomplete clone refactorings?} 
+We estimate the precision of {\systemA} by evaluating how many of the unrefactored clones are indeed a true omission of refactoring. As {\systemA} detects clone groups in which some clone instances are omitted from refactorings either intentionally or unintentionally, we consider any instance resulting in refactoring deviations of other refactored siblings in the group as a true clone refactoring anomaly.
+{\systemA} detects 1,162 unrefactored groups, 1,152 of which are correct, resulting in \precisionDetect\% precision. Regarding recall, {\systemA} detects \recallDetect\% of all ground truth data sets. It detects 1,152 out of 1,164 unrefactored groups
+%It detects incomplete clone refactorings 
+with clone refactoring classification with \accuracyDetect\% accuracy. 
+
+%{\system} detects unrefactored clone instances. 
+{\systemA} helps developers investigate unrefactored clone instances and understand how these instances are diverged from other clone siblings.
+%
+It automatically classifies whether unrefactored clone instances cannot be easily removed by standard refactoring techniques~\cite{Fowler2000}, which is not easy to determine since understanding clone differences between clone instances in the group usually requires both mapping aligned statements line by line and checking if these statements are implemented with the same program elements (e.g., types or method calls).
+
+
+\textbf{False Positives}. Most groups are incorrectly classified due to the lack of capability to find functionally identical code clones in the clone detector we used. 
+
+We investigate the implementations of such clone groups and find that these groups can be reorganized by common functionality. For example, CI1, CI2, CI3, and CI4 are reported in the same group. A pair of CI1 and CI3 and a pair of CI2 and CI4 share the same features, respectively, but the former pair has the type variation and the latter one has the method call variation. Each reorganized group may be classified depending on the variations between counterparts.
+%
+This limitation can be overcome by plugging in clone detectors that are more resilient to differences in syntax~\cite{Krinke2001,Gabel2008}. 
+
+% -------------------------------------------------
+\input{./tex/fig_detect_false_negative_example.tex}
+% -------------------------------------------------
+
+\textbf{False Negatives}. We inspected the groups not detected by {\systemA}. We found that some clone instances in a group can be reorganized as a sub-group, and other clone siblings can be moved to another sub-group, which causes false negatives. Figure~\ref{fig:detect_false_negative_example} exemplifies the false negatives. 
+As a clone detector reports six clone instances as a group, {\systemA} tracks the change history and detects the group as unrefactored.
+However, partitioning based on program semantics can allow {\systemA} to detect three unrefactored sub-groups: a set of \ll{AbstractAjpProtocol.pause} and \ll{AbstractHttp11Protocol.pause}, a set of \ll{AbstractAjpProtocol.resume} and \ll{AbstractHttp11Protocol.} \ll{resume}, and a set of \ll{AbstractAjpProtocol.stop} and \ll{AbstractHtt-} \ll{p11Protocol.stop}. 
+%
+These missing groups are hard to detect using {\systemA} since our current templates are not capable of partitioning or merging clone groups to detect refactorable subgroups or most common groups. Heuristics to consider the scenario are planned as future work.
+
+
+% =======================================================
+\section{Case Studies for Fault Localization of Failure-Inducing Refactorings}
+% =======================================================
+
+
+% =======================================================
+\subsection{Experimental Design for RQ3 and RQ4}
+% =======================================================
+
+We apply {\systemB} to three subject applications: Log4J\textemdash a Java-based logging library, Apache Tomcat\textemdash a Java Web application server, and JRuby\textemdash an implementation of Ruby on the JVM.
+
+We use a data set of {over 100} refactoring transformations with seeded anomalies. Each transformation is a pair ($p_1$, $p_2$) of Java programs, where both $p_1$ and $p_2$ produce no compilation error and $p_2$ contains at least one seeded refactoring anomaly that breaks the behavior preservation of $p_1$. We include four categories of seeded anomalies;  
+(1) $ME$ denotes missing edits that required edits are skipped during refactorings; 
+(2) $EE$ means extra edits that additional changes are added after refactorings;
+(3) $LC_a$ denotes anomalies by introducing overriding methods during refactorings, and;
+(4) $RC_a$ denotes anomalies by introducing  overloading methods during refactorings.
+These anomalies are defined as variations from the guidelines of Fowler's refactoring mechanics~\cite{Fowler2000} by deliberately performing random changes between refactoring steps. 
+%Table~\ref{tb:refactoring_bug_type} shows the seeded anomaly categories and the anomaly distribution per anomaly type.
+%
+%These faults are collected by the authors experienced when performing and inspecting refactorings, and they are examined based on previous studies that identified issues in automated refactorings~\cite{soares2013automated,cornelio2010sound,Fowler2000}.  The data set is assembled by the first author and later revised by the remaining authors.
+
+These faults are collected by the authors experienced when performing and inspecting refactorings, and they are examined based on previous studies that identified issues in automated refactorings~\cite{soares2013automated,cornelio2010sound,Fowler2000}.  The data set is assembled by the first author and later revised by the remaining authors.
+
+Prior empirical studies on refactoring have used similar methodologies to inject anomalies~\cite{bavota2012does,Brett2007:reftest,ge2014manual,gligoric2013systematic,Soares:icse10}. For example, Gligoric et al. systematically apply refactorings at a large number of locations in open source projects and investigate failures caused by refactorings or refactoring-related compilation errors~\cite{gligoric2013systematic}. Table~\ref{tb:refactoring_bug_type} shows specific change categories of seeded anomalies.
+
+{We apply five refactorings and three composite refactorings with the distribution of seeded anomalies per refactoring type such as
+ 161 for {\extractMethod}, 10 for {\pullupMethod}, 28 for {\extractSuperclass}, 
+ 4 for {\renameMethod}, 22 for {\addParameter}, 
+ 68 for {\extractAndMoveMethod}, 135 for {\extractAndPullupMethod}, and 1 for {\moveAndRenameMethod}.\footnote{The summation of applied refactorings can be greater than the total number of refactoring transformations since one refactoring transformation can consist of multiple refactoring types such as {Extract Method} and {Pullup Method}.} }
+% 42 + 17 + 4 + 2 + 11 + 21 + 24 + 1 = 122
+
+% ================================================= 
+\input{./tex/tb_refactoring_bug_type.tex}
+% ================================================= 
+
+For the studies, we develop a mining strategy to obtain the ground truth data set from the {three} subject applications. We classify individual regression tests and check whether they address multiple development issues (i.e., composite tests). To mine composite tests, we write a program which takes as input call graphs of each test and the refactored locations, and then identify tests that includes a call to the refactored method and more than one of \ll{asserts}. We manually partition these composite tests into test-slices. The manual inspection results are examined to filter out false positive composite tests that are mined. The data set was inspected by the first author and later reviewed by other authors.
+
+In our data set, each refactoring transformation is a pair of ($p$, $p'$) of a program, where if a call graph of a test-slice is involved in refactorings in $p'$, we add this test-slice as an affected test in our data set $G_1$ to evaluate $RQ1$. If any atomic change of a refactoring in $p'$ is associated with affected test-slices, we add this refactoring as an affecting change in our data set $G_2$ to evaluate $RQ2$.
+
+Based on the ground truth data set $G_1$, precision $P_1$ and recall $R_1$ are measured as
+$P_1 = \frac{|G_1 \ \cap \ S|}{|S|}$, $R_1 = \frac{|G_1 \ \cap \ S|}{|G_1|}$, where 
+$P_1$ is the percentage of our identification result that are correct,
+$R_1$ is the percentage of correct identification that {\systemB} report, and
+$S$ denotes the affected tests identified by {\systemB}, all tests of which are automatically partitioned into a set of test-slices.
+Based on the ground truth data set $G_2$, precision $P_2$ and recall $R_2$ are measured as
+$P_2 = \frac{|G_2 \ \cap \ C|}{|C|}$, $R_2 = \frac{|G_2 \ \cap \ C|}{|C_1|}$, where 
+$P_2$ is the percentage of our detection result that are correct,
+$R_2$ is the percentage of correct detection that {\systemB} report, and
+$C$ denotes the affecting refactoring changes detected by {\systemB}, some atomic changes of which are automatically analyzed by change dependences.
+
+
+This experiment was conducted on a machine with a quad-core 2.2GHz CPU and 16GB RAM.
+
+% ================================================= 
+\input{./tex/tb_evaluation_result1.tex}
+\input{./tex/tb_evaluation_result2.tex}
+% ================================================= 
+
+% ================================================= 
+\subsection{Study Results and Discussion}\label{sec:StudyResults}
+% ================================================= 
+Table~\ref{tb:evaluation_result1} and Table~\ref{tb:evaluation_result2} summarizes our evaluation result, to answer the questions raised above. We run {\systemB} on each pair of the original and refactored program in our data set. We collect results of affected test-cases and affecting refactoring changes that {\systemB} has identified, and manually validate their outcomes to collect precision, recall, and accuracy. 
+During this validation process, the first author analyzed results, and then the results were validated in the meetings with the remaining authors. When there were disagreements, each case was discussed in a second analysis phase and a joint decision was made.
+
+%Can {\system} accurately determine test-slices affected by atomic changes of refactorings
+{\bf RQ3. Can {\systemB} accurately determine test-slices affected by refactorings?}
+We assess {\systemB}'s precision by investigating how many of test-slices affected by atomic changes of refactorings are indeed true affected test-slices. 
+{\systemB} determines {\resultAffectedTest} affected test-slices, {\correctResultAffectedTest} of which are correct, resulting in {\precisionAffectedTest}\% precision. Regarding recall, {\systemB} identifies {\recallAffectedTest}\% of all ground truth data sets. It identifies {\correctResultAffectedTest} out of {\groundTruthAffectedTest} test-slices. It determines affected test-slices, partitioning composite tests with {\accuracyAffectedTest}\% accuracy.
+
+{\systemB} determines test-slices affected by refactoring changes which are not easy to identify because these test-slices require regression fault analysis, investigating the impacts of individual atomic changes of refactorings, e.g., a refactoring application consisting of structural changes such as CM, DM, LC, RC, etc. Instead of decomposing composite tests, simply investigating independent development issues with multiple \ll{asserts} often leads to difficulty validating refactoring anomalies by analyzing change dependencies~\cite{kim2012field}.
+
+
+{\bf False Positive.} Most test-slices are false positives due to API minimization issues during the composite test decomposition. For example, a composite test \ll{JRubyEngineTest.testCall()} contains three \ll{assert} statements in JRuby (r1.7.3). {\systemB} correctly identifies the test \ll{JRubyEngineTest.testCall()} affected by refactoring changes and decomposes this composite test into three test-slices based on the constructed program dependence graph. However, some domain-specific APIs (e.g., \ll{BSFManager.regist}- \ll{erScriptingEngine()}), which are required for JRuby's resource management engine, are missed from each test-slice. The manual investigation for adding such API names in the {\systemB}'s configuration can remove these issues but automated heuristics to consider a data reachability algorithm for third-party APIs are planned as future work~\cite{zhang2007automatic}. 
+
+%SomeClass1.someMethod1(): BSFManager.registerScriptingEngine(String arg0, String arg1, String[] arg2)
+
+{\bf False Negative.} Our partial PDG construction prevents {\systemB} from identifying some failed test slices. As {\systemB} relies on the output of a static analysis tool Eclipse JDT (eclipse.org/jdt), it is hard to find the relevant data flow relationships beyond the method level. For example, {\systemB} cannot find a failed test-slice of the test method $T$\footnote{For the abbreviation for a real method name, $T$ denotes the method IfAccumulatedFileCountTest.testAcceptCallsNestedConditionsOnlyIfPathAccepted().} in Apache Log4j (r2.8) since it is not affected by the refactoring anomaly due to the incompletely constructed test-slice. Although {\systemB} computes the complete PDG within the method $T$ to group relevant statements and predicates, it misses a method invocation statement, which affects the behavior of a preceding statement outside the method $T$. Although we design {\systemB} to avoid unwieldy test-slices primarily caused from {\em overly broad definition of relevance}~\cite{sridharan2007thin}, checking the correctness of the test-slice construction to determine whether expanded dependences are uncovered for test-slices is our future work.
+
+%Can {\system} accurately detect affecting refactorings that cause the failure of these test-slices?
+{\bf RQ4. Can {\systemB} accurately detect failure-inducing refactoring edits?} We estimate the precision of {\systemB} by examining how many of the affecting refactoring edits are indeed a true refactoring anomaly. As {\systemB} detects refactorings in which some atomic changes do not apply behavior-preserving code transformations, we consider any atomic change affecting the semantics of the program as a true refactoring anomaly. 
+{\systemB} detects {\resultAnomaly} failure-inducing refactorings, {\correctResultAnomaly} of which are correct, resulting in {\precisionAnomaly}\% precision. Regarding recall, {\systemB} detects {\recallAnomaly}\% of all ground truth data sets. It detects {\correctResultAnomaly} out of {\groundTruthAnomaly} failure-inducing refactorings based on partitioned test-slices with {\accuracyAnomaly}\% accuracy.
+
+{\systemB} helps developers inspect real regression faults by reducing the number of affecting changes related to each test failure that may still too large for manual inspection. Given failed test-slices separated from others in composite tests, it automatically identifies a subset of changes responsible for potential refactoring anomalies. Localizing failure-inducing refactoring edits is not easy since fault localization usually requires executing large regression test suites, which is time-consuming to run.
+
+{\bf False Positive.} Most refactorings are incorrectly detected due to the lack of capability to analyze the behavior impact of test-slices. For example, {\systemB} correctly computes test-slices by collecting related statements and control predicates for each test-slices (e.g., \ll{ConcurrentLocalContextProviderTest.testGetRuntime()} in JRuby (r1.7.0)
+). For the detection of failure-inducing refactorings, {\systemB} runs a set of entire test-slices, which reveals all failures. However, running some test-slices individually did not report associated failures. We found that the a method call from preceding test-slice have an impact on the current test-slice behavior, which causes false positives on the detection of affecting refactorings, finding irrelevant changes. Heuristics to consider the scenario are planned as future work.
+
+{\bf False Negative.} We inspected refactoring changes not detected by {\systemB}. We found that some static method calls defined in the library in tests cannot be analyzed by PDG due to constant values on the method parameters, which causes false negatives. Missing such method calls that do not contain any variables dependent on \ll{assert} prevents the detection of affecting refactorings. For example, {\systemB} identifies four test-slices by correctly partitioning the failed test \ll{JRubyEngineTest.testGetBindings()} in JRuby (r1.7.0). Before conducting the detection of refactorings responsible for these failures, it minimizes each test-slice based on the data and control dependent analysis, where a static method call \ll{System.setProperty("org.jruby.embed.local}- \ll{context.scope", "singlethread")} is excluded, leading to the incorrect dynamic call graph generation due to the modified behavior. Other refactorings not detected by {\systemB} are caused from RQ1's false negatives. These missing refactoring changes are hard to detect using {\systemB} since our current implementation of PDG are not capable of identifying the library call edges accurately. Our future work will consider calculation of a library call abstraction that can be applied in program slicing and dataflow analysis.
+ 
+
+
+
+% =======================================================
+\chapter{CONCLUSION}\label{ch:conclusion}
+% =======================================================
+
+In this research, we propose two techniques for inspecting and testing for refactoring changes. First, {\systemA} analyzes how clone instances are refactored consistently (or inconsistently) with other siblings in the same group. To summarize clone refactorings and detect incomplete refactoring anomalies, {\systemA} employs refactoring pattern templates and traces cloned code fragments across revisions. 
+%
+It further analyzes refactoring anomalies to classify if developers are not easy to remove them using standard refactoring techniques. It also provides a novel visualization tool to highlight refactoring edit histories and anomalies.
+%
+%The evaluation shows that our static analysis approach can effectively identify clone refactorings with \accuracySummarize\% accuracy and detect refactoring anomalies with \accuracyDetect\% accuracy from six open source projects. Its capability helps developers focus their attention on refactorings to clone groups across versions of a program.
+%
+Second, we propose {\systemB} to validate refactoring changes. Given refactorings, it applies change impact analysis to determine tests that are affected by such changes. If a test fails due to refactoring anomalies, it identifies a subset of changes responsible for these anomalies. {\systemB} partitions a composite test and groups semantically related statements dependent on each \ll{assert}. It applies data flow tracking to determine test-slices that are more cohesive and self-contained with respect to the issue being addressed.
+
+
+As future work for improving our approach and tool, we intend to (i) create pattern templates for more refactoring types; (ii) provide tool support for fixing incomplete clone refactorings; and (iii) implement checking operations to determine the correctness of extra edits to pure refactoring versions. We also plan to conduct user studies with both student and professional developers to improve the usability.
+ %by extending a prior work~\cite{alves2014refdistiller}.
+
+
+
+{\small
+\bibliographystyle{abbrv}
+\bibliography{./bib/mainbib}
+}
+\end{document}% 

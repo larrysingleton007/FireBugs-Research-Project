@@ -1,0 +1,26 @@
+%!TEX root = ../project.tex
+\begin{table}[!t]
+\centering\scriptsize
+\begin{tabular}{p{.1in}|p{5in}}
+{\bfseries\sffamily S} & {\bfseries\sffamily Clone Refactoring Classification} \\
+\midrule
+{\xmark} & One or more clone instances ({CI}s) are omitted to apply refactorings in the clone group; however, other clone siblings are refactored.
+%Developers are likely to omit to apply refactorings to .
+\\\midrule
+{\xmark}{\bf t} & {CI}s use different variable types compared to types of aligned AST nodes in other clone siblings. To handle variations in types, a {\em parameterize type} refactoring can be considered~\cite{meng15}. The applicability of this refactoring is affected by language support for generic types.
+\\\midrule
+{\xmark}{\bf m} & {CI}s use different method calls compared to method calls of aligned AST nodes in other clone siblings. To handle variation in method calls, {{\scriptsize\fontfamily{lmss}\selectfont Form Template Method}}~(pg. 345 in \cite{Fowler2000}) could be applicable by creating common APIs in the base class and encapsulating the variation in the derived classes. 
+\\\midrule
+{\xmark}{\bf r} & {CI}s use different references (e.g., method overriding) compared to references of aligned AST nodes in other clone siblings. Similar to {\em dynamic-dispatch rule} \cite{Chesley2005}, altering inheritance relations is checked if addition or deletion of an overriding method may result in reference changes.
+\\\midrule
+{\xmark}{\bf o} & {CI}s are implemented in different orders compared to execution orders in other clone siblings (e.g., {\tiny\texttt{m1();m2();}} vs. {\tiny\texttt{m2();m1();}}). {{\scriptsize\fontfamily{lmss}\selectfont Form Template Method}} could be used to allow polymorphism to ensure the different sequences of statements proceed differently.
+\\\midrule
+{\xmark}{\bf s} & Non-syntactic {CI}s are detected, and syntactic clones expanding clone regions 
+are not similar between clone siblings according to a threshold ($Sim$). A possible refactoring type is {{\scriptsize\fontfamily{lmss}\selectfont Form Template Method}} by implementing the details of the different process in the derived classes depending on semantic constraints or the length of common subsequent code.
+%
+\end{tabular}%
+%\vspace{-.1in}
+\caption{The {six} types of classification that {\systemA} annotates classified clone instances with symbols in the first column {\bfseries\sffamily\scriptsize S}.}
+\label{tb:clone_classification}
+\end{table}
+

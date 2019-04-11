@@ -1,0 +1,94 @@
+% !TEX root = ../cloneRefactor.tex
+% ================================================= 
+% motivating example.
+% ================================================= 
+
+\begin{figure}[!h]
+\begin{lstlisting}[style=MyJavaSmallStyleForMoti] 
+public void processKeyEvent(KeyEvent evt, int from) {
+    Event focusKeyTyped, focusKeyPressed;
+    switch(evt.getID()) {
+    case Event.KEY_TYPED: 
+-   @if(inputHandler.isActive() && from != VK_CANCEL) { .. @
+-     @focusKeyTyped = evt.getEvent();@
+-     @..}@
++   focusKeyTyped = processEvent(from, focusKeyTyped);
+..
+    case Event.KEY_PRESSED: 
+-   @if(inputHandler.isActive() && from != VK_CANCEL) { .. @
+-     @focusKeyPressed = evt.getEvent();@
+-     @..}@
++   focusPressed = processEvent(from, focusKeyPressed);
+..} ..}
+
++ Event processEvent(int from, Event event) {
++   if(inputHandler.isActive() && from != VK_CANCEL) { .. 
++     focusKeyTyped = evt.getEvent();
++     ..}
++   return event;
++ }
+\end{lstlisting}
+\vspace{-.1in}
+\begin{scriptsize}(a) A clone refactoring in revisions v20060919-7074 and v20060919-7075 in JEdit.\end{scriptsize}
+%\vspace{-.1in}
+% ================================================= 
+% 2nd code example.
+\begin{lstlisting}[style=MyJavaSmallStyleForMoti] 
+public void processKeyEventV2(KeyEvent evt, int from, int enhancedVer) {
+    Event focusKeyTypedEvt, focusKeyPressedEvt;
+    switch(evt.getID()) {
+    case Event.KEY_TYPED: 
+-   @if(inputHandler.isActive() && from != VK_CANCEL) { .. @
+-     @focusKeyTypedEvt = evt.getEvent();@
+-     @..}@
++   focusKeyTypedEvt = processEvent(from, focusKeyTypedEvt);
+..
+    case Event.KEY_PRESSED: 
+-   @if(inputHandler.isActive() && from != VK_CANCEL) { .. @
+-     @focusKeyPressedEvt = evt.getEvent();@
+-     @..}@
++   focusKeyPressedEvt = processEvent(from, focusKeyPressedEvt);
+..} ..}
+\end{lstlisting}
+\vspace{-.1in}
+\begin{scriptsize}(b) A refactoring to clones of the same group in a later revision by other developer.\end{scriptsize}
+%\vspace{.1in}
+% =================================================  
+% 3rd code example.
+\begin{lstlisting}[style=MyJavaSmallStyleForMoti]
+void processMouseEvent(MouseEvent evt, int src) {
+    Event focusMousePressed;
+    switch(evt.getID()) {
+    case Event.MOUSE_PRESSED: 
+    @if(inputHandler.isActive() && src != VK_CANCEL) { .. @
+        @focusMousePressed = evt.getEvent();@
+    @..}@
+..} ..}
+\end{lstlisting}
+\vspace{-.1in}
+\begin{scriptsize}(c) A clone instance that Alice misses to apply a same refactoring as (a) and (b).\end{scriptsize}
+%\vspace{.1in}
+% ================================================= 
+% 4th code example.
+\begin{lstlisting}[style=MyJavaSmallStyleForMoti,columns=fullflexible]
+void processActionEvent(ActionEvent evt, int where) {
+    Action changeEventAction;
+    switch(evt.getID()) {
+    case Event.CTRL_MASK: 
+    @if(inputHandler.isActive() && where != VK_CANCEL) { .. @
+      !!changeEventAction = evt.getEvent();!!           // The type of changeEventAction differs from aligned variables in other siblings in the clone group.
+      !!!..}!!!
+..} ..}
+\end{lstlisting}
+% =================================================  
+\vspace{-.1in}
+\begin{scriptsize}
+(d) A clone instance in the clone group, which is not refactorable unlike (a) $\sim$ (c). 
+\end{scriptsize}
+%\end{flushleft}
+%\vspace{-.05in}
+% ================================================= 
+\caption{A simplified example: A clone group is refactored inconsistently. Cloned regions are highlighted, deleted code is marked with `-' and added code marked with `+'.}
+\label{fig:motiExamplePRI}\vspace{-.05in}
+% ================================================= 
+\end{figure}

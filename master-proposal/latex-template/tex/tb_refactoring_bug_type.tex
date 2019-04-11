@@ -1,0 +1,20 @@
+%!TEX root = ../project.tex
+\begin{table}[!t]
+\centering\footnotesize
+\begin{tabular}{lp{2.5in}r}
+\multicolumn{3}{c}{\bfseries\sffamily Anomaly Categories} \\\toprule
+\multirow{2}{*}{$ME$} & The return value is ignored at a call to the refactored method. & \multirow{2}{*}{20\%}\\
+& A call to the refactored method is missed. &\\\midrule
+\multirow{6}{*}{$EE$} & The return value is changed at the refactored method.  & \multirow{6}{*}{40\%}\\
+& The argument order of a call to the refactored method is changed. & \\
+& The argument value of a call to the refactored method is changed. & \\
+& The method name of a call to the refactored method is changed. & \\
+& The operator in the if conditional expression is changed in the refactored method. & \\ %{\tt\scriptsize If}
+& A refactoring is applied to wrong code location(s). & \\\midrule
+$LC_a$ & The program semantics are changed by introducing overriding method during a refactoring. & 20\% \\\midrule
+$RC_a$ & The program semantics are changed by introducing overloading method during a refactoring. & 20\% \\
+\end{tabular}%
+\vspace{.05in}
+\caption{The categories of seeded refactoring anomalies, consisting of four major categories such as {$ME$ (20\%), $EE$ (40\%), $LC_a$ (20\%), and $RC_a$ (20\%)}}
+\label{tb:refactoring_bug_type}
+\end{table}%

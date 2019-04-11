@@ -1,0 +1,56 @@
+% !TEX root = ../thesis-proposal-chen.tex
+% ================================================= 
+\begin{figure}[!t]
+\centering
+\begin{minipage}{.48\textwidth}
+\begin{lstlisting}[style=MyJavaSmallStyleForMoti,firstnumber=1]
+class AbstractAjpProtocol {
+  void pause() {
+    @try { ...@
+    @endpoint.pause();@
+    @... } catch { ... }@
+  }
+  void resume(byte[] data) {
+    @try { ...@
+    @endpoint.resume();@
+    @... } catch { ... }@
+  }
+  void stop(byte[] data) {
+    @try { ...@
+    @endpoint.stop();@
+    @... } catch { ... }@
+  }
+}
+\end{lstlisting}
+\end{minipage}
+\hfill
+\begin{minipage}{.49\textwidth}
+\begin{lstlisting}[style=MyJavaSmallStyleForMoti,firstnumber=1]
+class AbstractHttp11Protocol {
+  void pause() {
+    @try { ...@
+    @endpoint.pause();@
+    @... } catch { ... }@
+  }
+  void resume(byte[] data) {
+    @try { ...@
+    @endpoint.resume();@
+    @... } catch { ... }@
+  }
+  void stop(byte[] data) {
+    @try { ...@
+    @endpoint.stop();@
+    @... } catch { ... }@
+  }
+}
+\end{lstlisting}
+\end{minipage}
+% =================================================  
+\caption{A false negative example from the Apache Tomcat (r1042872) project (the regions with highlighted background are cloned).}
+\label{fig:detect_false_negative_example}\vspace{-.1in}
+% ================================================= 
+\end{figure}
+
+
+%The regions with green background color are cloned, deleted code is marked with `-' and added code marked with `+'.
+%: a clone group consisting of (a), (b), (c) and (d) is refactored inconsistently due to missing updates in (c) and infeasible refactoring changes in (d)

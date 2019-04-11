@@ -1,0 +1,58 @@
+
+% !TEX root = ../cloneRefactor.tex
+\begin{table*}[!t]
+%\fontsize{5}{8}\selectfont
+\centering\scriptsize 
+\begin{tabular}{@{\hskip .0in}rl@{\hskip 0in}cc@{\hskip .03in}|@{\hskip .03in}r@{\hskip .08in}r@{\hskip .11in}r@{\hskip .14in}r@{\hskip .07in}r@{\hskip 0in}r@{\hskip .07in}r@{\hskip .08in}rrrr@{\hskip .08in}rrrr}
+%&&&&\multicolumn{5}{c|}{\bfseries\sffamily Clone Refactoring Summarization} \\\midrule
+&&\multicolumn{5}{c}{\bfseries\sffamily Clone Refactoring Summarization} \\\midrule
+{\bfseries\sffamily ID    } & 
+{\bfseries\sffamily RFT   } & 
+{\bfseries\sffamily VER   } & 
+{\bfseries\sffamily TIM   } & 
+{\bfseries\sffamily CL$_s$} & 
+{\bfseries\sffamily GT$_s$} & 
+{\bfseries\sffamily P     } & 
+{\bfseries\sffamily R     } & 
+{\bfseries\sffamily A     } \\\midrule
+1     & EM    & 3     & 1.1    & 2   / 1     & 2   / 1     & 100   & 100   & 100  \\
+2     & PU    & 3     & 0.1     & 5   / 2     & 6   / 3     & 100   & 66.7    & 80.0  \\
+3     & PU    & 4     & 0.4     & 6   / 1     & 7   / 2     & 100   & 50.0    & 66.7   \\
+4     & ES    & 9     & 0.9     & 20  / 4     & 20  / 4     & 100   & 100   & 100  \\
+5     & ES    & 4     & 0.4     & 2   / 1     & 9   / 3     & 100   & 33.3    & 50.0  \\
+6     & ES    & 3     & 0.8     & 17  / 7    & 17  / 7    & 100   & 100   & 100  \\
+7     & ES    & 3     & 0.6     & 48  / 24    & 48  / 24    & 100   & 100   & 100  \\
+8     & EM+PU & 7     & 1.0     & 3   / 1     & 8   / 2     & 100   & 50.0    & 66.7  \\
+9     & EM    & 3     & 0.8     & 4   / 2     & 4   / 2     & 100   & 100   & 100  \\
+10    & EM    & 9     & 0.9     & 8   / 1     & 8   / 1     & 100   & 100   & 100 \\
+11    & PU    & 4     & 0.7     & 9   / 3     & 9   / 3     & 100   & 100   & 100  \\
+12    & PU    & 3    & 0.5     & 2   / 1     & 2   / 1     & 100   & 100   & 100   \\
+13    & PU    & 3     & 1.1     & 2   / 1     & 2   / 1     & 100   & 100   & 100  \\
+14    & PU    & 3     & 0.3     & 2   / 1     & 2   / 1     & 100   & 100   & 100  \\
+15    & PU    & 3     & 0.4     & 2   / 1     & 2   / 1     & 100   & 100   & 100  \\
+16    & ES    & 3     & 2.3     & 40  / 20    & 40  / 20    & 100   & 100   & 100  \\
+17    & PU+EM & 3     & 2.2     & 6   / 3     & 6   / 3     & 100   & 100   & 100  \\
+18    & ES    & 3     & 1.4     & 11  / 5     & 12  / 6     & 71.4    & 83.3    & 76.9 \\
+19    & EM+PU & 3     & 1.5     & 2   / 1     & 2   / 1     & 100   & 100   & 100   \\
+20    & EM    & 3     & 0.6     & 2   / 1     & 2   / 1     & 100   & 100   & 100   \\
+21    & MN    & 3     & 2.4    & 2   / 1     & 2   / 1     & 100   & 100   & 100   \\
+22    & PU    & 3     & 0.1     & 2   / 1     & 2   / 1     & 100   & 100   & 100   \\
+23    & PU    & 3     & 0.5     & 2   / 1     & 2   / 1     & 100   & 100   & 100   \\
+24    & EM    & 3     & 0.6     & 2   / 1     & 2   / 1     & 100   & 100   & 100   \\
+25    & EM    & 3     & 0.6     & 2   / 1     & 2   / 1     & 100   & 100   & 100   \\
+26    & ES    & 4     & 0.7     & 6   / 3     & 6   / 3     & 100   & 100   & 100   \\
+27    & EM+MM & 5     & 1.3     & 8   / 3     & 8   / 3     & 100   & 100   & 100  \\
+\midrule
+\multicolumn{2}{l}{\bfseries\sffamily TOTAL or AVG.}& 
+                 103  & 0.9    & 217 / 92 & 232 / 98 & 98.9 & 92.0 & 94.1 \\
+\end{tabular}%
+\caption{Accuracy of {\systemA}'s summarization and detection. {\bfseries\sffamily\scriptsize RFT}: the refactoring types that developers perform across {\bfseries\sffamily\scriptsize VER} revisions (see Table~\ref{tb:template_patterns} for acronyms),
+{\bfseries\sffamily\scriptsize VER}: the number of revisions where developers apply refactorings, 
+{\bfseries\sffamily\scriptsize TIM}: the time that {\footnotesize\scshape Pri} completes each task (an average of time (sec.) per group),
+{\bfseries\sffamily\scriptsize CL$_s$}: the number of clones correctly summarized by {\footnotesize\scshape Pri} (instance/group),  
+{\bfseries\sffamily\scriptsize GT$_s$}: the number of the ground truth data set for clone refactoring summarization (instance/group),  
+{\bfseries\sffamily\scriptsize P}: precision (\%), 
+{\bfseries\sffamily\scriptsize R}: recall (\%), and 
+{\bfseries\sffamily\scriptsize A}: accuracy (\%).}
+\label{tb:evaluation_summarize_detect1}%
+\end{table*}%

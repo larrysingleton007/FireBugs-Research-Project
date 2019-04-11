@@ -1,0 +1,284 @@
+% !TEX root = ../project.tex
+% ================================================= 
+% Macro
+% ================================================= 
+\usepackage{verbatim}
+\usepackage{times}
+\usepackage{url} 
+\usepackage{graphicx}
+%\usepackage{listings}
+\usepackage{floatrow}
+\usepackage{colortbl}
+\usepackage{balance}
+\usepackage{caption}
+%\usepackage[belowskip=-15pt,aboveskip=0pt]{caption}
+\usepackage{subcaption}
+\usepackage{color}
+\DeclareCaptionType{copyrightbox}
+\usepackage{booktabs}% http://ctan.org/pkg/booktabs
+\usepackage[linesnumbered, algoruled]{algorithm2e}
+\usepackage{fancybox}
+\usepackage{minibox}
+\usepackage{multirow}
+\usepackage{pbox}
+%\usepackage[hidelinks]{hyperref}
+\usepackage{color}
+\usepackage{adjustbox}
+\usepackage{tcolorbox}
+\usepackage[font=small,skip=0pt]{caption}
+%
+\usepackage[T1]{fontenc}
+\usepackage{listings,xcolor,beramono}
+\usepackage{tikz}
+\usetikzlibrary{shadows}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{pifont}
+%\usepackage[margin=1in,footskip=0.01in]{geometry}
+%footnote
+\usepackage[hang, flushmargin]{footmisc}
+%\begin{comment} % removed for a camera-ready copy.
+\usepackage[colorlinks=false]{hyperref}
+%\usepackage{footnotebackref}
+\hypersetup{
+    colorlinks = false,
+    linkbordercolor = {white}, hidelinks
+}
+%\end{comment}
+%\usepackage{geometry}
+\input{./tex/rgb}
+
+% ================================================= 
+% space between text and caption of figure.
+% http://www.cs.dartmouth.edu/~dfk/latex-squeeze.html
+% Here are some tips on how to squeeze a little more onto LaTeX pages. Note that these methods may adversely affect the appearance of the document, so use them with caution. Rephrasing and editing your text often leads to better results.
+
+%\setlength{\textfloatsep}{1pt}
+%\setlength{\intextsep}{1pt}
+%\setlength{\dbltextfloatsep}{1pt}
+%\setlength{\abovedisplayskip}{1pt}
+%\setlength{\belowdisplayskip}{1.5pt}
+
+
+%\setlength{\abovecaptionskip}{-10pt}
+%\setlength{\belowcaptionskip}{-10pt}
+
+%\setlength{\textfloatsep}{1\baselineskip plus 0.2\baselineskip minus 0.5\baselineskip}
+% ================================================= 
+
+\addtolength{\skip\footins}{-5pt}
+
+% ================================================= 
+% highlighting listings
+% ================================================= 
+\makeatletter
+% 1st box
+\newenvironment{btHighlight}[1][]
+{\begingroup\tikzset{bt@Highlight@par/.style={#1}}\begin{lrbox}{\@tempboxa}}
+{\end{lrbox}\bt@HL@box[bt@Highlight@par]{\@tempboxa}\endgroup}
+% 1st HL
+\newcommand\btHL[1][]{%
+  \begin{btHighlight}[#1]\bgroup\aftergroup\bt@HL@endenv%
+}
+\def\bt@HL@endenv{%
+  \end{btHighlight}%   
+  \egroup
+}
+\newcommand{\bt@HL@box}[2][]{%
+  \tikz[#1]{%
+    \pgfpathrectangle{\pgfpoint{1pt}{0pt}}{\pgfpoint{\wd #2}{\ht #2}}%
+    \pgfusepath{use as bounding box}%
+    \node[anchor=base west, fill=orange!30,outer sep=0pt,inner xsep=1pt, inner ysep=0pt, rounded corners=0pt, minimum height=\ht\strutbox+1pt,#1]{\raisebox{1pt}{\strut}\strut\usebox{#2}};
+  }%
+}
+% 2nd box
+\newenvironment{bttHighlight}[1][]
+{\begingroup\tikzset{btt@Highlight@par/.style={#1}}\begin{lrbox}{\@tempboxa}}
+{\end{lrbox}\btt@HL@box[btt@Highlight@par]{\@tempboxa}\endgroup}
+% 2nd HL
+\newcommand\bttHL[1][]{%
+  \begin{bttHighlight}[#1]\bgroup\aftergroup\btt@HL@endenv%
+}
+% 2nd end
+\def\btt@HL@endenv{%
+  \end{bttHighlight}%   
+  \egroup
+}
+\newcommand{\btt@HL@box}[2][]{%
+  \tikz[#1]{%
+    \pgfpathrectangle{\pgfpoint{1pt}{0pt}}{\pgfpoint{\wd #2}{\ht #2}}%
+    \pgfusepath{use as bounding box}%
+    \node[anchor=base west, fill=orange!30,outer sep=0pt,inner xsep=1pt, inner ysep=-.8pt, rounded corners=0pt, minimum height=\ht\strutbox+0pt,#1]{\raisebox{1pt}{\strut}\strut\usebox{#2}};
+  }%
+}
+\makeatother
+
+% ================================================= 
+
+% ================================================= 
+% New Command
+% ================================================= 
+\newcommand{\turn}[3][10em]{% \turn[<width>]{<angle>}{<stuff>} 
+  \rlap{\rotatebox{#2}{\begin{varwidth}[t]{#1}\bfseries#3\end{varwidth}}}%
+}
+\newcolumntype{P}[1]{>{\RaggedLeft\hspace{0pt}}p{#1}}
+\newcommand{\newTilde}{\char`\~}
+\newcommand{\gap}{ \hbox{ } }          
+\newcommand{\newComma}{ ,\gap }        
+\newcommand{\newIn}{ \gap \in \gap }  
+\renewcommand{\ll}{\lstinline}   
+\renewcommand{\paragraph}[1]{{\bf #1:}}
+\newcommand{\za}{\textcolor{BlueViolet}} 
+\newcommand{\zb}{\textcolor{Maroon}} 
+\newcommand{\zc}{\textbf}
+\newcommand{\cc}{\cellcolor[gray]{0.8}}
+\newcommand{\mm}[2]{\fs{$#12$}}
+\newcommand{\mysmall}[1]{\begin{footnotesize}\begin{ttfamily}#1\end{ttfamily}\end{footnotesize}}
+\newcommand{\lststr}{\textit}
+\newcommand{\invisiblecode}{\bfseries\textcolor{MyDarkBlue}}
+\newcommand{\annotationcode}{\textcolor{MyRed}}
+\newcommand{\commentcode}{\textcolor{MyBlue}}
+\newcommand{\enhancedcode}{\textcolor{MyBlue}}
+\newcommand{\lstnline}{\lstinline}
+\newcommand{\BLUEFT}[1]{\textcolor{blue}{{\bf\ttfamily#1}}}
+\newcommand{\BLUESTR}[1]{\textcolor{blue}{{\ttfamily#1}}}
+\newcommand{\GREENFT}[1]{\textcolor{MyDarkGreen}{{\bf\ttfamily#1}}}
+\newcommand{\superscript}[1]{\ensuremath{^{\textrm{#1}}}}
+\newcommand{\BT}{$\cdot$}
+\newcommand{\BF}[1]{{\textbf{#1}}}
+\newcommand{\DC}[1]{\adjustbox{bgcolor=gray}{#1}}
+\newcommand{\AC}[1]{\adjustbox{bgcolor=LightSkyBlue1}{#1}}
+\newcommand{\xmark}{\ding{55}}%
+\newcommand{\it}[1]{\begin{textit}{#1}\end{textit}}
+\newcommand{\bf}[1]{{\textbf{#1}}}%{\begin{textbf}{#1}\end{textbf}}
+\newcommand{\sf}[1]{\begin{sffamily}{#1}\end{sffamily}}
+
+
+% Size of Font
+\newcommand{\SZ}[1]{{\scriptsize{#1}}}
+\newcommand{\FS}[1]{{\footnotesize{#1}}}
+\newcommand{\FSB}[1]{{\textbf{\scriptsize{#1}}}}
+\newcommand{\SM}[1]{{\scriptsize{#1}}}
+\newcommand{\NodeBe}[1]{{\rmfamily{N}$^{#1}_{b}$}}
+\newcommand{\NodeAf}[1]{\rmfamily{N}$^{#1}_{a}$}
+
+% Circled number
+\newcommand{\circled}[1]{\ding{\number\numexpr#1+171\relax%
+}}
+
+%% Define a new
+\newfloatcommand{capbtabbox}{table}[][\FBwidth]
+
+
+%% Define a new 'leo' style for the package that will use a smaller font.
+\makeatletter
+\def\url@leostyle{%
+  \@ifundefined{selectfont}{\def\UrlFont{\sf}}{\def\UrlFont{\small\rmfamily}}}
+\makeatother
+%% Now actually use the newly defined style.
+\urlstyle{leo}
+
+%% footnote font size.
+\newcommand{\myfootnote}[1]{\footnote{\scalebox{0.85}{#1}}}
+
+% ================================================= 
+% New Def.
+% ================================================= 
+\definecolor{lightgray}{rgb}{.9,.9,.9}
+\definecolor{darkgray}{rgb}{.5,.5,.5}
+\definecolor{purple}{rgb}{0.65, 0.12, 0.82}
+\definecolor{javapurple}{rgb}{0.5,0,0.35} % keywords
+\definecolor{javared}{rgb}{0.6,0,0} % for strings
+\definecolor{javagreen}{rgb}{0.25,0.5,0.35} % comments
+\definecolor{javapurple}{rgb}{0.5,0,0.35} % keywords
+\definecolor{javadocblue}{rgb}{0.25,0.35,0.75} % javadoc
+\definecolor{MyDarkBlue}{rgb}{0.1,0,0.55} 
+\definecolor{MyDarkGreen}{rgb}{0,0.5,0.13}
+\definecolor{MyDarkRed}{rgb}{0.55,0,0.1}
+\definecolor{MyRed}{rgb}{1,0,0}
+\definecolor{MyGreen}{rgb}{0,1,0}
+\definecolor{MyDarkGreen}{rgb}{0,0.5,0.13}
+\definecolor{MyRed}{rgb}{1,0,0} 
+\definecolor{MyBlue}{rgb}{0,0,1} 
+\definecolor{MyBlack}{rgb}{0,0,0} 
+\def\denseitems 
+{
+  \itemsep1pt plus1pt minus1pt
+  \parsep0pt plus0pt
+  \parskip0pt\topsep0pt
+}
+% ================================================= 
+\DeclareCaptionFont{white}{\centering\bf\color{white}}
+\DeclareCaptionFormat{listing}{\colorbox{darkgray}{\parbox{\textwidth}{#1#2#3}}}
+\captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white}
+% ================================================= 
+
+%\newcommand{\systemname}{{\textbf{\underline P}}attern-based clone {\textbf{\underline R}}efactoring {\textbf{\underline I}}nspection}
+%\newcommand{\systemnamenormal}{{{P}}attern-based clone {{R}}efactoring {{I}}nspection}
+
+\newcommand{\systemnameA}{{\textbf{P}}attern-based clone {\textbf{R}}efactoring {\textbf{I}}nspection}
+\newcommand{\systemA}{\textbf{\scshape Pri}}
+\newcommand{\systemB}{\textbf{\scshape Rit}}
+\newcommand{\systemnameB}{\textbf Refactoring \textbf Investigation and \textbf Testing technique}
+
+\newcommand{\devA}{Sara}
+\newcommand{\devB}{DevB}
+\newcommand{\devC}{DevC}
+
+\newcommand{\readStmt}{\fontfamily{lmss}\selectfont read}
+\newcommand{\writeStmt}{\fontfamily{lmss}\selectfont write}
+
+\newcommand{\pribold}{\bfseries{\scshape Pri}}
+\newcommand{\preEditMatcher}{{$\mathcal M_{pre}$}}
+\newcommand{\postEditMatcher}{{$\mathcal M_{post}$}}
+
+%\newcommand{\extractMethod}{{\sf\scriptsize Extract Method}}
+% supported refactoring types.
+\newcommand{\extractMethod}         {\footnotesize\fontfamily{lmss}\selectfont  Extract Method}
+\newcommand{\pullupMethod}          {{\footnotesize\fontfamily{lmss}\selectfont Pull Up Method}}
+\newcommand{\moveMethod}            {\footnotesize\fontfamily{lmss}\selectfont  Move Method}
+\newcommand{\extractSuperclass}     {\footnotesize\fontfamily{lmss}\selectfont  Extract Super Class}
+\newcommand{\movetypeToNewfile}     {{\footnotesize\fontfamily{lmss}\selectfont Move Type To New File}}
+\newcommand{\extractAndMoveMethod}  {{\footnotesize\fontfamily{lmss}\selectfont Extract \& Move Method}}
+\newcommand{\extractAndPullupMethod}{{\footnotesize\fontfamily{lmss}\selectfont Extract \& Pull Up Method}}
+\newcommand{\formTemplateMethod}    {{\footnotesize\fontfamily{lmss}\selectfont Form Template Method}}
+\newcommand{\addParameter}    {{\small\fontfamily{lmss}\selectfont Add Parameter}}
+\newcommand{\renameMethod}    {{\small\fontfamily{lmss}\selectfont Rename Method}}
+\newcommand{\moveAndRenameMethod}    {{\small\fontfamily{lmss}\selectfont Move \& Rename Method}}
+
+
+% evaluation result
+\newcommand{\precisionSummarize}{{98.9}}
+\newcommand{\recallSummarize}{{92}}
+\newcommand{\accuracySummarize}{{94.1}}
+
+\newcommand{\precisionDetect}{{99.4}}
+\newcommand{\recallDetect}{{97.8}}
+\newcommand{\accuracyDetect}{{98.4}}
+
+% evaluation result
+\newcommand{\resultAffectedTest}{{394}}
+\newcommand{\correctResultAffectedTest}{{343}}
+\newcommand{\precisionAffectedTest}{{80.0}}
+\newcommand{\groundTruthAffectedTest}{{388}}
+\newcommand{\recallAffectedTest}{{82.1}}
+\newcommand{\accuracyAffectedTest}{{80.9}}
+
+\newcommand{\resultAnomaly}{{377}}
+\newcommand{\correctResultAnomaly}{{370}}
+\newcommand{\precisionAnomaly}{{97.0}}
+\newcommand{\groundTruthAnomaly}{{384}}
+\newcommand{\recallAnomaly}{{98.1}}
+\newcommand{\accuracyAnomaly}{{97.2}}
+
+%X clone refactorings, of which Y are correct resulting in Z% precision :
+%X = 218
+%Y = 216
+%Z% = Y / X =  99.08% (216/218)
+%
+%Z = 216 + (1 + 1 + 7 + 4 + 1 + 1) = 216 + 15 = 231
+%Y = 216
+%X% = Y / Z = 93.51% (216/231)
+%
+%accuracy = 2x(93.5x99.1)/(93.5+99.1) = 96.2%
