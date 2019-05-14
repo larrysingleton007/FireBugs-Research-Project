@@ -1,0 +1,401 @@
+% !TEX root = ../project.tex
+% -----------------------------------------------------------------
+% package
+% -----------------------------------------------------------------
+\usepackage{graphics}
+\usepackage{palatino}
+\usepackage{epsfig}
+\usepackage{color}
+\usepackage[override]{cmtt}
+\usepackage{url}
+%\usepackage{fullpage} % removed it due to the reduce space between the header and the text.
+\usepackage{bibentry}
+\usepackage[sort&compress]{natbib}
+\usepackage{xspace}
+\usepackage{alltt}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{verbatim}
+\usepackage{fancyvrb}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath,amssymb,graphicx,subfigure}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{multirow}
+\usepackage{wrapfig,lipsum,booktabs} 
+\usepackage{mdwlist}
+\usepackage{smallheadings}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage[noend]{algorithmic}
+\usepackage{pifont}
+\usepackage{alltt}
+\usepackage{framed,color}
+\usepackage{soul}
+\usepackage{textcomp}
+\usepackage[pdftex,hidelinks,colorlinks=false,plainpages=false]{hyperref}
+\usepackage[algo2e]{algorithm2e} 
+\usepackage{algorithm}
+\usepackage[font=small,skip=0pt]{caption}
+\usepackage{tikz}
+\usepackage{lipsum}
+\usepackage[export]{adjustbox}
+\usepackage{enumitem} % not only can we reduce item separation, but also we can reduce list separation
+\usepackage{setspace}
+%\usepackage{lmodern} % make the font style bold in listing.
+\usepackage[T1]{fontenc} % angle brackets or guillemet quotes
+%\usepackage{amsmath} 
+
+
+% ==============================================
+% title
+% ================================================= 
+\newcommand{\PROPOSALTITLE}{\begin{center} {\sc {{EDU: Tutor: Enhancing Cybersecurity Education through Automated Feedback Generation}}}\end{center}}
+
+%\newcommand{\SEPP}{\begin{center} {\sc {{SHF:SMALL: Finding Failure-Inducing Refactoring Changes by \\Effective Regression Testing in Evolving Software}}}\end{center}}
+
+% ================================================= 
+% color
+% ================================================= 
+\definecolor{darkBlue}{rgb}{0.000000,0.000000,0.545098}
+\definecolor{darkGreen}{rgb}{0.000000,0.392157,0.000000}
+\definecolor{DarkGray}{gray}{0.4}
+\definecolor{javared}{rgb}{0.6,0,0} % for strings
+\definecolor{javagreen}{rgb}{0.25,0.5,0.35} % comments
+\definecolor{javapurple}{rgb}{0.5,0,0.35} % keywords
+\definecolor{javadocblue}{rgb}{0.25,0.35,0.75} % javadoc
+\definecolor{lightgray}{gray}{0.95}
+
+% ================================================= 
+% highlighting listings
+% ================================================= 
+\makeatletter
+% 1st box
+\newenvironment{btHighlight}[1][]
+{\begingroup\tikzset{bt@Highlight@par/.style={#1}}\begin{lrbox}{\@tempboxa}}
+{\end{lrbox}\bt@HL@box[bt@Highlight@par]{\@tempboxa}\endgroup}
+% 1st HL
+\newcommand\btHL[1][]{%
+  \begin{btHighlight}[#1]\bgroup\aftergroup\bt@HL@endenv%
+}
+\def\bt@HL@endenv{%
+  \end{btHighlight}%   
+  \egroup
+}
+\newcommand{\bt@HL@box}[2][]{%
+  \tikz[#1]{%
+    \pgfpathrectangle{\pgfpoint{1pt}{0pt}}{\pgfpoint{\wd #2}{\ht #2}}%
+    \pgfusepath{use as bounding box}%
+    \node[anchor=base west, fill=orange!30,outer sep=0pt,inner xsep=1pt, inner ysep=0pt, rounded corners=0pt, minimum height=\ht\strutbox+1pt,#1]{\raisebox{1pt}{\strut}\strut\usebox{#2}};
+  }%
+}
+% 2nd box
+\newenvironment{bttHighlight}[1][]
+{\begingroup\tikzset{btt@Highlight@par/.style={#1}}\begin{lrbox}{\@tempboxa}}
+{\end{lrbox}\btt@HL@box[btt@Highlight@par]{\@tempboxa}\endgroup}
+% 2nd HL
+\newcommand\bttHL[1][]{%
+  \begin{bttHighlight}[#1]\bgroup\aftergroup\btt@HL@endenv%
+}
+% 2nd end
+\def\btt@HL@endenv{%
+  \end{bttHighlight}%   
+  \egroup
+}
+\newcommand{\btt@HL@box}[2][]{%
+  \tikz[#1]{%
+    \pgfpathrectangle{\pgfpoint{1pt}{0pt}}{\pgfpoint{\wd #2}{\ht #2}}%
+    \pgfusepath{use as bounding box}%
+    \node[anchor=base west, fill=orange!30,outer sep=0pt,inner xsep=1pt, inner ysep=-.8pt, rounded corners=0pt, minimum height=\ht\strutbox+0pt,#1]{\raisebox{1pt}{\strut}\strut\usebox{#2}};
+  }%
+}
+\makeatother
+
+% -----------------------------------------------------------------
+% abbreviations
+% -----------------------------------------------------------------
+\newcommand{\jinn}{Jinn\xspace}
+\newcommand{\hidden}[1]{}
+\newcommand{\xtc}{{\small\textsf{xtc}}}
+\newcommand{\rats}{\textit{Rats!}}
+\newcommand{\typical}{{\small\textsf{Typical}}}
+\newcommand{\gctk}{GCTk\xspace}
+\newcommand{\mmtk}{MMTk\xspace}
+\newcommand{\jikes}{Jikes RVM\xspace}
+\newcommand{\jikesrvm}{\jikes\xspace}
+\newcommand{\jala}{Jalape\~{n}o\xspace}
+\newcommand{\jalapeno}{Jalape\~{n}o\xspace}
+\newcommand{\specjvm}{SPEC JVM\xspace}
+\newcommand{\jess}{\textsf{\_202\_jess}\xspace}
+\newcommand{\raytrace}{\textsf{\_205\_raytrace}\xspace}
+\newcommand{\db}{\textsf{\_209\_db}\xspace}
+\newcommand{\javac}{\textsf{\_213\_javac}\xspace}
+\newcommand{\jack}{\textsf{\_228\_jack}\xspace}
+\newcommand{\compress}{\textsf{\_201\_compress}\xspace}
+\newcommand{\mpegaudio}{\textsf{\_222\_mpegaudio}\xspace}
+\newcommand{\mtrt}{\textsf{\_227\_mtrt}\xspace}
+\newcommand{\jbb}{\textsf{pseudojbb}\xspace}
+\newcommand{\dacapo}{\textsf{DaCapo}\xspace}
+\newcommand{\dacapover}{\textsf{DaCapo b.050224}\xspace}
+\newcommand{\antlr}{\textsf{antlr}\xspace}
+\newcommand{\bloat}{\textsf{bloat}\xspace}
+\newcommand{\chart}{\textsf{chart}\xspace}
+\newcommand{\eclipse}{\textsf{eclipse}\xspace}
+\newcommand{\fop}{\textsf{fop}\xspace}
+\newcommand{\hsqldb}{\textsf{hsqldb}\xspace}
+\newcommand{\jython}{\textsf{jython}\xspace}
+\newcommand{\luindex}{\textsf{luindex}\xspace}
+\newcommand{\lusearch}{\textsf{lusearch}\xspace}
+\newcommand{\pmd}{\textsf{pmd}\xspace}
+\newcommand{\ps}{\textsf{ps}\xspace}
+\newcommand{\xalan}{\textsf{xalan}\xspace}
+\newcommand{\psfun}{\textsf{ps-fun}\xspace}
+\newcommand{\ipsixql}{\textsf{ipsixql}\xspace}
+\newcommand{\Ginseng}{{\sc Ginseng}\xspace}
+\newcommand{\fixme} [1] {\textcolor{red}{{\it FIXME}: #1}}
+\newcommand{\factfont}[1]{\scriptsize{{{#1}}}\normalsize}
+\newcommand{\codefont}[1]{\footnotesize{\texttt{#1}}\normalsize}
+\newcommand{\sydit}{\small \sc Sydit}
+\newcommand{\reffinder}{\small \sc RefFinder}
+\newcommand{\faulttracer}{\small \sc FaultTracer}
+\newcommand{\iberry}{\small \sc Iberry}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\lase}{\small \sc LASE}
+\newcommand{\genprog}{\small \sc GenProg}
+\newcommand{\lsdiff}{\small \sc LSDiff}
+\newcommand{\tool}{\small \sc Critics}
+\newcommand{\readStmt}{\fontfamily{lmss}\selectfont read}
+\newcommand{\writeStmt}{\fontfamily{lmss}\selectfont write}
+\newcommand{\dummy}{\textcolor{gray}{\lipsum[1]}}
+
+% -----------------------------------------------------------------
+% misc
+% -----------------------------------------------------------------
+\newcommand{\addCode}{\textcolor{blue}}
+\newcommand{\add}{\textcolor{blue}{+}}
+\newcommand{\delCode}{\textcolor{red}}
+\newcommand{\del}{\textcolor{red}{-}}
+\newcommand{\susCode}{\textcolor{javagreen}}
+\newcommand{\undoCode}{\textcolor{javagreen}{*}}
+\newcommand{\myhref}[2]{\texttt{\scriptsize{\href{#1}{#2}}}}
+% -----------------------------------------------------------------
+% misc
+% -----------------------------------------------------------------
+\newcommand{\fix}[2]{\textbf{#1 asks:~\emph{ #2}}}
+\newcommand{\pagemark}[1]{\textcolor{blue}{PAGE: {#1}}}
+\newcommand{\todo}[1]{\textcolor{blue}{TODO: {#1}}}
+\newcommand{\ignore}[1]{}
+\newcommand{\mccenter}[1]{\multicolumn{1}{c|}{#1}}
+\newcommand{\m}[1]{\textcolor{blue}{#1}}
+\renewcommand{\ll}{\lstinline}   
+
+% -----------------------------------------------------------------
+% spacing
+% -----------------------------------------------------------------
+% \clubpenalty 10000
+% \widowpenalty 10000
+% \def\topfraction{0.9}
+% \def\bottomfraction{0.9}
+% \def\textfraction{0.1}
+% \newcommand{\singlespace}{\renewcommand{\baselinestretch}{1.00}\small\normalsize}
+% \newcommand{\doublespace}{\renewcommand{\baselinestretch}{1.5}\small\normalsize}
+% \newcommand{\tight}{\renewcommand{\baselinestretch}{1.10}\small\normalsize}
+% \renewcommand{\subfigbottomskip}{0.25ex}
+% \renewcommand{\subfigcapskip}{0ex}
+% -----------------------------------------------------------------
+% margins
+% -----------------------------------------------------------------
+% \topmargin -0.1truein
+% \textheight 9truein
+% \oddsidemargin .25truein
+% \evensidemargin .25truein
+% \textwidth 6truein
+% =========================================
+% margin
+% =========================================
+%\usepackage[top=.9in, bottom=.9in, left=1in, right=1in]{geometry}
+% -----------------------------------------------------------------
+% sectioning commands See Latex Companion, pp24-30 for details
+% -----------------------------------------------------------------
+%\makeatletter
+%\parskip=0pt
+%\renewcommand\section{\@startsection{section}
+        %{1}%    level
+        %{\z@}%  indent
+        %{-2.5ex}% beforeskip
+        %{.5ex}% afterskip
+        %{\normalfont\normalsize\bfseries\parskip=0pt}}% style
+%\renewcommand\subsection{\@startsection{subsection}
+        %{2}%    level
+        %{\z@}%  indent
+        %{-1ex}% beforeskip
+        %{.2ex}% afterskip
+        %{\normalfont\normalsize\bfseries\parskip=0pt}}
+%\renewcommand\subsubsection{\@startsection{subsubsection}%
+        %{3}%    level
+        %{0em}%  indent
+        %{1ex}%  beforeskip
+        %{-.5em}% afterskip
+        %{\normalfont\normalsize\bfseries\parskip=0pt}}% style
+				
+% The following will generate compact para headings
+%\renewcommand\paragraph{\@startsection{paragraph}%
+%        {4}%    level
+%        {0em}%  indent
+%        {.5ex}%  beforeskip
+%        {-.5em}% afterskip
+%        {\normalfont\normalsize\bfseries\parskip=0pt}}% style
+%\setlength\partopsep{0pt}
+%\setlength\parskip{1ex}
+%\setlength\parindent{20pt}
+%\makeatother
+% -----------------------------------------------------------------
+% indent dense
+% -----------------------------------------------------------------
+\def\denseitems 
+{
+  \itemsep1pt plus1pt minus1pt
+  \parsep0pt plus0pt
+  \parskip0pt\topsep0pt
+}
+% -----------------------------------------------------------------
+% 
+% -----------------------------------------------------------------
+%\chardef\oc=`\{
+%\chardef\cc=`\}
+%\chardef\us=`\_
+%\def\Note#1{\emph{\textbf{\small $<$#1$>$}}}
+% -----------------------------------------------------------------
+% 
+% -----------------------------------------------------------------
+%\newenvironment{narrow}[1][\parindent]{%
+%  \list{}{%
+%    \setlength{\leftmargin}{#1}%
+%    \setlength{\rightmargin}{#1}%
+%  }%
+%  \item\relax%
+%}{%
+%  \endlist%
+%}
+% -----------------------------------------------------------------
+% 
+% -----------------------------------------------------------------
+\newcommand{\cmark}{\ding{51}}%
+\newcommand*{\smalltt}[1]{\texttt{\small{}#1}}
+% -----------------------------------------------------------------
+% jinnconstraint
+% -----------------------------------------------------------------
+\newcommand{\jinnconstraint}[4]{%
+\centerline{  
+\vspace*{1ex}\noindent{%
+    %\framebox{\begin{minipage}{0.973\columnwidth}%
+    {\begin{minipage}{0.9\columnwidth}%
+        \vspace*{4pt}\centerline{\hspace*{-1em}\rule{40em}{0.4pt}}
+        \begin{list}{}{
+            \setlength{\topsep}{0pt}
+            \setlength{\parsep}{0pt}
+          }
+        \item[{\bf{#1}}:]    {#2}
+        %\hspace*{-1em}\rule{20em}{0.4pt}
+        \item[\emph{State}:] \hspace*{3pt}{#3}
+        \item[\emph{Check}:] {#4}
+        \end{list}%
+        \vspace*{-6pt}\centerline{\hspace*{-1em}\rule{40em}{0.4pt}}
+              \end{minipage}}}}}
+% -----------------------------------------------------------------
+% listings config
+% -----------------------------------------------------------------
+%\lstloadlanguages{java} % set Java as the default language
+%\lstset{
+% labelstyle=\tiny,
+% labelstep=1,
+% labelsep=5pt,
+% language=java,                         % the language
+%%  basicstyle=\footnotesize\ttfamily,     % the basic font family to use
+% basicstyle=\scriptsize\ttfamily,     % the basic font family to use
+% commentstyle=\scriptsize\it\ttfamily,% the font for comments
+% morekeywords={ADDRESS,Object}
+%}
+% \newcommand{\textjava}[1]{{\lstset{basicstyle=\tiny\ttfamily}\lstinline@#1@}}
+
+% =========================================
+%     bib spacing
+% =========================================
+\let\oldthebibliography=\thebibliography
+\let\endoldthebibliography=\endthebibliography
+\renewenvironment{thebibliography}[1]{%
+  \begin{oldthebibliography}{#1}%
+    \setlength{\parskip}{0ex}%
+    \setlength{\itemsep}{.5ex}%
+}%
+{%
+  \end{oldthebibliography}%
+}\usepackage{xspace}
+%\usepackage{floatflt}
+\usepackage[noend]{algorithmic}
+\usepackage{algorithm}
+
+\chardef\oc=`\{
+\chardef\cc=`\}
+\chardef\us=`\_
+
+\def\Note#1{\emph{\textbf{\small $<$#1$>$}}}
+
+%\newcommand*{\smalltt}[1]{\texttt{\small{}#1}}
+
+	%\newenvironment{narrow}[1][\parindent]{%
+		%\list{}{%
+			%\setlength{\leftmargin}{#1}%
+			%\setlength{\rightmargin}{#1}%
+		%}%
+		%\item\relax%
+	%}{%
+		%\endlist%
+%	}
+
+%\newcommand{\jinnconstraint}[4]{%
+%\centerline{  
+%\vspace*{1ex}\noindent{%
+    %%\framebox{\begin{minipage}{0.973\columnwidth}%
+    %{\begin{minipage}{0.9\columnwidth}%
+        %\vspace*{4pt}\centerline{\hspace*{-1em}\rule{40em}{0.4pt}}
+        %\begin{list}{}{
+            %\setlength{\topsep}{0pt}
+            %\setlength{\parsep}{0pt}
+          %}
+        %\item[{\bf{#1}}:]    {#2}
+        %%\hspace*{-1em}\rule{20em}{0.4pt}
+        %\item[\emph{State}:] \hspace*{3pt}{#3}
+        %\item[\emph{Check}:] {#4}
+        %\end{list}%
+        %\vspace*{-6pt}\centerline{\hspace*{-1em}\rule{40em}{0.4pt}}
+              %\end{minipage}}}}}
+
+% ===============================================
+\newcommand{\f}[1]{{\scriptsize{#1}}}
+\newcommand{\g}[1]{\tiny{#1}}
+\newcommand{\x}[1]{{\sf\small{#1}}}
+%\newcommand{\x}[1]{{\small{\texttt{#1}}}}
+%\newcommand{\s}[1]{{\sf{{#1}}}}
+\newcommand{\s}[1]{{\sf\small{#1}}} 
+%\newcommand{\st}[1]{{\sf\tiny{#1}}} 
+\newcommand{\si}[1]{{\sf{$#1$}}} 
+\newcommand{\sbf}[1]{{\textbf{#1}}} 
+%
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=.777pt] (char) {{\tiny{#1}}};}}
+\newcommand{\bw}{\tiny$\bigwedge$} 
+% ===============================================
+
+% ===============================================
+%    pifont Commands
+% ===============================================
+%\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+% ===============================================
+
+\newcommand{\system}{{T}\scriptsize{UTOR}}
+\newcommand{\systemName}{{{\underline{\bf R}efactoring \underline{\bf A}nomaly \underline{\bf F}inder}}}
+
+

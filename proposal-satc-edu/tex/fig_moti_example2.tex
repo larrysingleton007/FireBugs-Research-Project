@@ -1,0 +1,42 @@
+% !TEX root = ../project.tex
+% ================================================= 
+% motivating example II.
+% ================================================= 
+\begin{comment}
+\begin{figure}[!t]
+\noindent\begin{minipage}{.23\textwidth}
+\begin{lstlisting}[style=MyJavaSmallStyle] 
+$@$Test 
+public void test2_1() {
+    A b2 = new B();
+    int rt1 = 0; 
+    if (field1 != -1)
+      rt1 = b2.m4();
+    assertTrue(b2.g == rt1);
+}
+\end{lstlisting}
+\begin{spacing}{.1}\begin{scriptsize}(a) A partitioned test-slice {\tt test2\_1()} which is separated from a composite test {\tt test2()} in Figure~\ref{fig:motiExampleTest}. This test is affected by the Extract Method refactoring. \end{scriptsize}\end{spacing}
+\vspace{.2in}
+\end{minipage}\hfill
+%
+\noindent\begin{minipage}{.23\textwidth}
+\begin{lstlisting}[style=MyJavaSmallStyle] 
+$@$Test 
+public void test2_2() {    
+    A a = new A(); 
+    E e = new E();
+    e.foo(a);
+    int rt2 = a.m3(e);
+    assertTrue(a.mk() < rt2);
+}
+\end{lstlisting}
+\begin{spacing}{.1}\begin{scriptsize}(b) A partitioned test-slice {\tt test2\_2()} from {\tt test2()} separated from a composite test {\tt test2()} in Figure~\ref{fig:motiExampleTest}. It is affected by the Pull Up Method refactoring.  \end{scriptsize}\end{spacing}
+\vspace{.2in}
+%
+\end{minipage}
+% ================================================= 
+\caption{Generating subtests each of which address an independent development and maintenance concern.}
+\label{fig:motiExampleSlice}\vspace{-.05in}
+% ================================================= 
+\end{figure}
+\end{comment}

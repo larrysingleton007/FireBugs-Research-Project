@@ -1,0 +1,223 @@
+% !TEX root = ../project.tex
+% ================================================= 
+% motivating example I.
+% ================================================= 
+\begin{figure}[!t]
+\noindent\begin{minipage}{.25\textwidth}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=t] 
+class A {
+	int g = 4, h = 2, i = 0, k = 0;
+	
+	
+
+	
+	int m3(F f) { 
+		f.f1 = f.f1 + i;
+		return ++f.f1 + k; }
+
+
+
+
+
+  	int m4() { return g; }
+	int m7() { return k; }	
+}
+\end{lstlisting}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=none,firstnumber=21] 
+class B extends A {
+	@1void m1() {@1
+	@1	g = g + 2; }@1
+	
+	@2int m3(E e1) {@2
+		@2e1.f1 = e1.f1 + i;@2 
+		@2return e1.f1++ + k;}@2
+
+	int m5() { 
+		@if (h == 0) return g;@
+		@return g / h;@
+		
+	}
+
+	int m6() { 
+		@if (h == 0) return g;@ 
+		@return g / h;@
+		
+	}
+	
+	
+	
+	
+	
+}
+\end{lstlisting}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=none,firstnumber=51] 
+class C extends A {
+	@1void m1() {@1
+	@1	 g = g + 2; }@1
+
+	@2int m3(E e2) {@2
+		 @2e2.f1 = e2.f1 + i;@2
+		 @2return e2.f1++ + k;; }@2
+}
+\end{lstlisting}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=none,firstnumber=61] 
+class E extends F {
+	A x;	
+	void foo(A z) {
+		x = z;
+		int w = bar();
+		x.k = w;  }
+}
+\end{lstlisting}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=b,firstnumber=71] 
+class F { 
+	int f1;  	
+	int bar() { return 1; }
+}
+\end{lstlisting}
+\begin{spacing}{.1} \begin{scriptsize}(a) An original version of an example program. \end{scriptsize}\end{spacing}
+\end{minipage}\hfill
+\begin{minipage}{.25\textwidth}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=t] 
+class A {
+	int g = 4, h = 2, i = 0, k = 0;
+	
++	void m1() { 
++		g = g + 2; }
+
+	int m3(F f) { 
+		f.f1 = f.f1 + i; 
+		return ++f.f1 + k; }
+
++	int m3(E e) { 
++		e.f1 = e.f1 + i; 
++		return e.f1++ + k; }
+
+  	int m4() { return g; }
+	int m7() { return k; }
+}
+\end{lstlisting}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=none,firstnumber=21] 
+class B extends A {
+-	@1void m1() {@1
+-	@1 	g = g + 2; }@1
+
+-	@2int m3(E e1) {@2
+-		@2e1.f1 = e1.f1 + i;@2 
+-		@2return e1.f1++ + k; }@2
+
+	int m5() { 
+-		@if (h == 0) return g;@
+-		@return g / h;@
++		return m4(); 
+	}
+
+	int m6() { 
+-		@if (h == 0) return g;@ 
+-		@return g / h;@
++		return m4(); 
+	}
+
++	int m4() { 
++		if (h == 0) return g;
++		return g / h;	
++	}
+}
+\end{lstlisting}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=none,firstnumber=51] 
+class C extends A {
+-	@1void m1() {@1
+-	@1 	 g = g + 2; }@1
+
+-	@2int m3(E e2) {@2
+-		 @2e2.f1 = e2.f1 + i;@2
+-		 @2return e2.f1++ + k; }@2
+}
+\end{lstlisting}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=none,firstnumber=61] 
+class E extends F {
+	A x;
+	void foo(A z) {
+		x = z;
+		int w = bar();
+		x.k = w;  }
+}
+\end{lstlisting}\vspace{-.05in}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=b,firstnumber=71] 
+class F { 
+	int f1;  	
+	int bar() { return 1; }
+}
+\end{lstlisting}
+\begin{spacing}{.1}\begin{scriptsize} (b) Original and edited versions of an example program.\end{scriptsize}\end{spacing}
+\end{minipage}\hfill
+\noindent\begin{minipage}{.27\textwidth}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=t] 
+$@$Test 
+public void test1() {
+  A b1 = new B(); 
+  A c1 = new C();
+  b1.m1();
+  c1.m1();
+    
+  Lib.println(b1.g + " eq " + c1.g);
+  assertTrue(b1.g == c1.g);
+}
+\end{lstlisting}
+\begin{lstlisting}[style=MyJavaSmallStyle,frame=b,firstnumber=21] 
+$@$Test 
+public void test2() {
+  A b2 = new B(); 
+  int rt1 = 0, rt2 = 0;    
+
+  rt2 = field1;
+  if (field1 != -1)
+     rt1 = b2.m4();
+    
+  A a = new A(); 
+  E e = new E();
+  e.foo(a);
+  rt2 = a.m3(e);
+    
+  Lib.println(b2.g + " eq " + rt1);
+  Lib.println(a.k + " < " + rt2);
+
+  assertTrue(b2.g == rt1);
+  assertTrue(a.mk() < rt2);
+}
+\end{lstlisting}
+\begin{spacing}{.1}\begin{scriptsize} (c) Regression tests for old and new program versions in (a) and (b).\end{scriptsize}\end{spacing}
+\vspace{.2in}
+\begin{lstlisting}[style=MyJavaSmallStyle] 
+$@$Test 
+public void test2_1() {
+    A b2 = new B();
+    int rt1 = 0; 
+    if (field1 != -1)
+      rt1 = b2.m4();
+    assertTrue(b2.g == rt1);
+}
+\end{lstlisting}
+\begin{spacing}{.1}\begin{scriptsize}(d) A partitioned test-slice {\tt test2\_1()} which is separated from a composite test {\tt test2()} in (c). This test is affected by the Extract Method refactoring. \end{scriptsize}\end{spacing}
+\vspace{.2in}
+%
+\begin{lstlisting}[style=MyJavaSmallStyle] 
+$@$Test 
+public void test2_2() {    
+    A a = new A(); 
+    E e = new E();
+    e.foo(a);
+    int rt2 = a.m3(e);
+    assertTrue(a.mk() < rt2);
+}
+\end{lstlisting}
+\begin{spacing}{.1}\begin{scriptsize}(e) Another test-slice {\tt test2\_2()} from {\tt test2()} separated from a composite test {\tt test2()} in (c). It is affected by the Pull Up Method refactoring.  \end{scriptsize}\end{spacing}
+\vspace{.2in}
+%
+\end{minipage}
+
+% ================================================= 
+\caption{An example: three clone groups are refactored, some of which cause test failures. Cloned regions are highlighted: the first clone group is highlighted in red, the second one in blue, and the last one in green.}
+\label{fig:motiExample}%\vspace{-.05in}
+% ================================================= 
+\end{figure}

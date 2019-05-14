@@ -1,0 +1,22 @@
+% ==============================================
+% Biographical information
+% ==============================================
+\documentclass[10pt]{article}
+\input{./macro}
+% ==============================================
+\fancypagestyle{style1}{
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead{}
+\fancyfoot[C]{\thepage}
+\pagenumbering{gobble}
+}
+% ==============================================
+\begin{document}
+\clearpage
+\pagestyle{style1}
+% ==============================================
+\include{./bio_siy}
+\include{./bio_zhao}
+\include{./bio_song}
+% ==============================================
+\end{document}
