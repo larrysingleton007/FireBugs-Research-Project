@@ -10,7 +10,8 @@
 \usepackage{url}
 %\usepackage{fullpage} % removed it due to the reduce space between the header and the text.
 \usepackage{bibentry}
-\usepackage[sort&compress]{natbib}
+%\usepackage[sort&compress]{natbib}
+\usepackage[sort&compress, numbers]{natbib}
 \usepackage{xspace}
 \usepackage{alltt}
 \usepackage{listings}
@@ -51,7 +52,7 @@
 % ==============================================
 % title
 % ================================================= 
-\newcommand{\PROPOSALTITLE}{\begin{center} {\sc {{EDU: Tutor: Enhancing Cybersecurity Education through Automated Feedback Generation}}}\end{center}}
+\newcommand{\PROPOSALTITLE}{\begin{center} {\sc {{EDU: Tutor: Enhancing Cybersecurity Education by Automatically Generating Personalized Feedback }}}\end{center}}
 
 %\newcommand{\SEPP}{\begin{center} {\sc {{SHF:SMALL: Finding Failure-Inducing Refactoring Changes by \\Effective Regression Testing in Evolving Software}}}\end{center}}
 
@@ -189,6 +190,7 @@
 \newcommand{\mccenter}[1]{\multicolumn{1}{c|}{#1}}
 \newcommand{\m}[1]{\textcolor{blue}{#1}}
 \renewcommand{\ll}{\lstinline}   
+\newcommand{\numx[1]}{\small{#1}}
 
 % -----------------------------------------------------------------
 % spacing
@@ -394,8 +396,9 @@
 %\newcommand{\cmark}{\ding{51}}%
 \newcommand{\xmark}{\ding{55}}%
 % ===============================================
+%\newcommand{\extractMethod}         {\small\fontfamily{lmss}\selectfont  Extract Method}
 
-\newcommand{\system}{{T}\scriptsize{UTOR}}
+\newcommand{\system}{\small\fontfamily{qcs}\selectfont  {T}\scriptsize{UTOR}}
 \newcommand{\systemName}{{{\underline{\bf R}efactoring \underline{\bf A}nomaly \underline{\bf F}inder}}}
 
 
