@@ -1,0 +1,36 @@
+%!TEX root = ../cloneRefactor.tex
+% ================================================= 
+\begin{algorithm}[!h]
+\SetKwProg{algo}{Algorithm}{}{}
+\SetKwProg{template}{Template}{}{}
+\SetKwProg{Fn}{Function}{}{}
+\SetKwFunction{functionA}{\bf{\rmfamily main }}
+%\SetKwFunction{functionB}{\bf{\rmfamily extractMethodRefPattern }}
+\SetAlgoLined \DontPrintSemicolon \footnotesize
+\SetKw{Continue}{continue}
+\SetKwInOut{Input}{Input}
+\SetKwInOut{Output}{Output}
+%
+\Input{{\it G} -- a clone group, {\it R} -- a revision, and {\it Sim} -- a similarity threshold.}
+%\Input{{\Program} -- a program to be inspected.}
+%
+%\Output{{\Summarize} -- a set of summarized clone refactorings.}
+%\Output{{\Detect} -- a set of incomplete clone refactoring as anomalies.}
+\Output{{\Result} -- clone instances identified as refactored or not.}
+\template{{\extractMethodRefPattern}} {
+  \ForEach{CloneInstance ci $\in$ {\it G}} {
+    \If{{\deleteClone} (ci, $m_i$, $t_i$, R) $\wedge$ 
+      {\addMethod} ($m_j$, $t_i$, R) $\wedge$ \\
+      {\addCall} ($m_i$, $m_j$, R) $\wedge$ 
+      {\similarBody} ($m_i$, $m_j$, $Sim$) } {
+        {\Result} $\leftarrow$ $summarize$ ($ci$); // clone refactoring
+      }\Else{
+      {\Result} $\leftarrow$ $detect$ ($ci$); // refactoring anomaly
+      }
+  }  
+}
+
+\caption{\small Matching the {\extractMethod} Refactoring Pattern.}
+\label{algo:extractMethod}
+\end{algorithm}
+

@@ -1,0 +1,37 @@
+\babel@toc {english}{}
+\contentsline {chapter}{\numberline {1}INTRODUCTION}{1}{chapter.1}% 
+\contentsline {section}{\numberline {1.1}Research Agenda}{1}{section.1.1}% 
+\contentsline {section}{\numberline {1.2}Major Research Contribution}{1}{section.1.2}% 
+\contentsline {subsection}{\numberline {1.2.1}RQ1: ...}{1}{subsection.1.2.1}% 
+\contentsline {subsection}{\numberline {1.2.2}RQ2: ...}{1}{subsection.1.2.2}% 
+\contentsline {section}{\numberline {1.3}Outline}{1}{section.1.3}% 
+\contentsline {chapter}{\numberline {2}RELATED WORK}{2}{chapter.2}% 
+\contentsline {section}{\numberline {2.1}Code Search and Inconsistency Detection}{2}{section.2.1}% 
+\contentsline {section}{\numberline {2.2}Clone Detection}{2}{section.2.2}% 
+\contentsline {section}{\numberline {2.3}Refactoring Identification}{2}{section.2.3}% 
+\contentsline {section}{\numberline {2.4}Manual Refactorings}{2}{section.2.4}% 
+\contentsline {section}{\numberline {2.5}Change Impact Analysis}{2}{section.2.5}% 
+\contentsline {section}{\numberline {2.6}Fault Localization}{2}{section.2.6}% 
+\contentsline {chapter}{\numberline {3}PATTERN-BASED CLONE REFACTORING INSPECTION}{3}{chapter.3}% 
+\contentsline {section}{\numberline {3.1}Motivating Example}{3}{section.3.1}% 
+\contentsline {section}{\numberline {3.2}Approach}{3}{section.3.2}% 
+\contentsline {subsection}{\numberline {3.2.1}Phase I: Change Summarization for Clone Refactorings}{3}{subsection.3.2.1}% 
+\contentsline {subsection}{\numberline {3.2.2}Phase II: Detecting Incomplete Clone Refactorings}{3}{subsection.3.2.2}% 
+\contentsline {subsection}{\numberline {3.2.3}Phase III: Visualizing Clone Refactorings and Anomalies}{3}{subsection.3.2.3}% 
+\contentsline {chapter}{\numberline {4}REFACTORINGS INVESTIGATION AND TESTING TECHNIQUE}{4}{chapter.4}% 
+\contentsline {section}{\numberline {4.1}Motivating Example}{4}{section.4.1}% 
+\contentsline {section}{\numberline {4.2}Approach}{4}{section.4.2}% 
+\contentsline {subsection}{\numberline {4.2.1}Change Category}{4}{subsection.4.2.1}% 
+\contentsline {subsection}{\numberline {4.2.2}Change Dependences}{4}{subsection.4.2.2}% 
+\contentsline {subsection}{\numberline {4.2.3}Selecting Affected Tests}{4}{subsection.4.2.3}% 
+\contentsline {subsection}{\numberline {4.2.4}Partitioning Affected Tests}{4}{subsection.4.2.4}% 
+\contentsline {subsection}{\numberline {4.2.5}Minimizing Affected Tests}{4}{subsection.4.2.5}% 
+\contentsline {subsection}{\numberline {4.2.6}Selecting Affecting Refactoring Changes}{4}{subsection.4.2.6}% 
+\contentsline {chapter}{\numberline {5}EVALUATION}{5}{chapter.5}% 
+\contentsline {section}{\numberline {5.1}Case Studies for Clone Refactoring Inspection}{5}{section.5.1}% 
+\contentsline {subsection}{\numberline {5.1.1}Experimental Design for RQ1 and RQ2}{5}{subsection.5.1.1}% 
+\contentsline {subsection}{\numberline {5.1.2}Study Results and Discussion}{5}{subsection.5.1.2}% 
+\contentsline {section}{\numberline {5.2}Case Studies for Fault Localization of Failure-Inducing Refactorings}{5}{section.5.2}% 
+\contentsline {subsection}{\numberline {5.2.1}Experimental Design for RQ3 and RQ4}{5}{subsection.5.2.1}% 
+\contentsline {subsection}{\numberline {5.2.2}Study Results and Discussion}{5}{subsection.5.2.2}% 
+\contentsline {chapter}{\numberline {6}CONCLUSION}{6}{chapter.6}% 

@@ -1,0 +1,207 @@
+% =======================================================
+%\newif\ifissubmit
+%\issubmittrue
+%\newif\ifisdraft
+%\isdraftfalse
+% =======================================================
+\documentclass[double,PhD]{ucla/uclathes}
+\usepackage[english]{babel}
+% =======================================================
+\input{./tex/macro.tex}
+\input{./tex/macroslst.tex}
+% =======================================================
+\begin{document}
+\title{\textbf{Automated tool support for repairing Java Cryptographic Application Programming Interface bugs using {\systemName} - {\systemNameFull}}}
+\author{Larry Singleton}
+% =======================================================
+\department{College of Information Science and Technology}
+\degreemonth{November}
+\degreeyear{2019}
+% =======================================================
+\nocopyright
+% =======================================================
+\abstract{
+	
+Security is often a critical component in software systems. The consequences of failure lead to substantial economic loss or extensive environmental damage. Developing secure software is challenging, and retrofitting existing systems to introduce security is even harder. While many advanced cryptographic algorithms are available to developers, the correct usage of these APIs is challenging. Many APIs default to basic encryption known to be unsafe. The misuse of cryptographic APIs often causes several vulnerability issues. Mobile applications are constantly increasing in popularity, and their use of personally identifiable information is prevalent in banking and payment industries. To secure data and communications in applications, developers often rely on these cryptographic algorithms which provide confidentiality, integrity and authentication based on solid mathematical foundations.
+
+An automated approach for {\systemNameFull} ({\systemName}), is presented to repair defects causing security vulnerabilities. The system is capable of locating security violations at the code level. A set of security patterns are applied to the code base, which are reusable solutions comprising large amounts of software design experience in a variety of different situations.
+
+It is crucial to evaluate the correctness of cryptographic misuses in applications. The right way to use these algorithms and APIs provides strong security guarantees, while the wrong way invariable leads to security exploits. In this evaluation, a large set of source repositories were mined for usage of the standard Java Cryptographic API (JCA). This dataset is used to evaluate the effectiveness of the system.
+
+
+\vfill
+
+\textbf{Keywords:} Java, program slicing, abstract syntax trees, API, cryptography
+
+}
+
+% =======================================================
+\def\rm {\normalfont\rmfamily}
+\makeintropages
+
+\chapter{INTRODUCTION}
+
+
+% =======================================================
+\section{Research Agenda}
+% =======================================================
+
+% =======================================================
+\section{Major Research Contribution}
+% =======================================================
+
+\subsection{RQ1: ...}
+
+
+\subsection{RQ2: ...}
+
+
+% =======================================================
+\section{Outline}
+% =======================================================
+
+
+
+% =======================================================
+\chapter{RELATED WORK}\label{ch:relatedwork}
+% =======================================================
+
+% =======================================================
+\section{Code Search and Inconsistency Detection}
+% =======================================================
+
+
+% =======================================================
+\section{Clone Detection}
+% =======================================================
+
+
+% =======================================================
+\section{Refactoring Identification}
+% =======================================================
+
+
+% =======================================================
+\section{Manual Refactorings}
+% =======================================================
+
+
+
+% =======================================================
+\section{Change Impact Analysis}
+% =======================================================
+
+
+% =======================================================
+\section{Fault Localization}
+% =======================================================
+
+
+% =======================================================
+\chapter{PATTERN-BASED CLONE REFACTORING INSPECTION}\label{ch:priorwork}
+% =======================================================
+
+% =======================================================
+\section{Motivating Example}
+% =======================================================
+
+
+% =======================================================
+\section{Approach}
+% =======================================================
+
+
+\subsection{Phase I: Change Summarization for Clone Refactorings}
+
+
+\subsection{Phase II: Detecting Incomplete Clone Refactorings}
+
+
+\subsection{Phase III: Visualizing Clone Refactorings and Anomalies}
+
+
+% =======================================================
+\chapter{REFACTORINGS INVESTIGATION AND TESTING TECHNIQUE}\label{ch:proposedwork}
+% =======================================================
+
+
+% =======================================================
+\section{Motivating Example}
+% =======================================================
+
+
+% =======================================================
+\section{Approach}
+% =======================================================
+
+
+% =======================================================
+\subsection{Change Category}\label{sec:changeCategory}
+% =======================================================
+
+
+% =======================================================
+\subsection{Change Dependences}\label{sec:changeDependences}
+% =======================================================
+
+
+% =======================================================
+\subsection{Selecting Affected Tests}\label{sec:selectAffectedTests}
+% =======================================================
+
+
+% =======================================================
+\subsection{Partitioning Affected Tests}\label{sec:partitionAffectedTests}
+% =======================================================
+
+
+% =======================================================
+\subsection{Minimizing Affected Tests}\label{sec:minimizeAffectedTests}
+% =======================================================
+
+
+
+% =======================================================
+\subsection{Selecting Affecting Refactoring Changes}\label{sec:selectAffectingRefactoringChanges}
+% =======================================================
+
+
+% =======================================================
+\chapter{EVALUATION}\label{ch:evaluation}
+% =======================================================
+
+
+% =======================================================
+\section{Case Studies for Clone Refactoring Inspection}
+% =======================================================
+
+% =======================================================
+\subsection{Experimental Design for RQ1 and RQ2}
+% =======================================================
+
+% =======================================================
+\subsection{Study Results and Discussion}\label{sec:StudyResults}
+% =======================================================
+
+% =======================================================
+\section{Case Studies for Fault Localization of Failure-Inducing Refactorings}
+% =======================================================
+
+
+% =======================================================
+\subsection{Experimental Design for RQ3 and RQ4}
+% =======================================================
+
+
+% ================================================= 
+\subsection{Study Results and Discussion}\label{sec:StudyResults}
+% ================================================= 
+
+
+
+% =======================================================
+\chapter{CONCLUSION}\label{ch:conclusion}
+% =======================================================
+
+
+\end{document}% 

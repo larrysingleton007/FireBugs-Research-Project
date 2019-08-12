@@ -1,0 +1,68 @@
+%!TEX root = ../cloneRefactor.tex
+% ================================================= 
+\newcommand{\Revisions}{{\it\footnotesize REVs}}
+\newcommand{\Program}{{\it\footnotesize PRG}}
+\newcommand{\CloneOutputs}{{\it\footnotesize OCD}}
+\newcommand{\CGs}{{\it\footnotesize CGs}}
+\newcommand{\Summarize}{{\it\footnotesize Summarize}}
+\newcommand{\Detect}{{\it\footnotesize Detect}}
+\newcommand{\deleteClone}{{\it\footnotesize deleteClone}}
+\newcommand{\addMethod}{{\it\footnotesize addMethod}}
+\newcommand{\addCall}{{\it\footnotesize addCall}}
+\newcommand{\similarBody}{{\it\footnotesize similarBody}}
+\newcommand{\extractMethodRefPattern}{\bf{\rmfamily extractMethodRefPattern }}
+
+\newcommand{\Result}{{\it\footnotesize RES}}
+
+\begin{algorithm}[!h]
+\SetKwProg{algo}{Algorithm}{}{}
+\SetKwProg{template}{Template}{}{}
+\SetKwProg{Fn}{Function}{}{}
+\SetKwFunction{functionA}{\bf{\rmfamily main }}
+%\SetKwFunction{functionB}{\bf{\rmfamily extractMethodRefPattern }}
+\SetAlgoLined \DontPrintSemicolon \footnotesize
+\SetKw{Continue}{continue}
+\SetKwInOut{Input}{Input}
+\SetKwInOut{Output}{Output}
+%
+\Input{{\Revisions} -- a scope of revisions for inspection, {\CloneOutputs} -- the output of a clone detector, and {\Program} -- a program to be inspected.}
+%
+%\Output{{\Summarize} -- a set of summarized clone refactorings.}
+%\Output{{\Detect} -- a set of incomplete clone refactoring as anomalies.}
+\Output{{\Result} -- a set of clone groups whose clone instances are classified as refactored, refactorable, or unfactorable.}
+%
+\algo{\functionA } {
+  {\CGs} $\leftarrow$ $\mathcal M_{pre}$.$match$ ({\CloneOutputs}, {\Program}); \\
+  %$M_{pre}$ traverses ASTs of the corresponding code regions of clone detector outputs, {\CGs}, while
+  %extracting program elements and structural dependencies from {\CGs}. \\
+  %
+  \ForEach{$Revision$ $r_i$ $\in$ {\Revisions}} {
+    \ForEach{$CloneGroup$ $G_{clone}$ $\in$ {\CGs}} {
+      {\Result} $\leftarrow$ $\mathcal M_{post}$.$match$ ($G_{clone}$, $r_i$);
+      %{\Summarize} $:=$ tmp $\cup$ \{($l_1$, $l_2$) $|$ $l_1$ $\in$ $m_1$, $l_2$ $\in$ $m_2$, where $l_1$ and $l_2$ are AST locations before and after a refactoring\};\\
+      %{\Detect} $:=$ tmp $\cup$ \{($l_1$, $l_2$) $|$ $l_1$ $\in$ $G_{lone}$, $l_2$ $\in$ $Revision$, where $l_1$ is an original program's AST location and $l_2$ is the latest program's AST location\};\\     
+      %$M_{post}$ traverses ASTs of {\Program} of $r_i$, while matching the following change patterns.\\
+      %\If{templates ($G_{clone}$, $r_i$) } {
+        %{\Summarize} $:=$ {\Summarize} $\cup$ \{($l_1$, $l_2$) $|$ $l_1$ $\in$ $m_1$, $l_2$ $\in$ $m_2$, where $l_1$ and $l_2$ are AST locations before and after a refactoring\}
+      %}\Else{
+        %{\Detect} $:=$ {\Detect} $\cup$ \{($l_1$, $l_2$) $|$ $l_1$ $\in$ $G_{lone}$, $l_2$ $\in$ $Revision$, where $l_1$ is an original program's AST location and $l_2$ is the latest program's AST location\}
+      %}
+    }
+  }
+}
+\caption{\small Identifying Clone Refactoring Evolution.}
+\label{algo:main}
+\end{algorithm}
+% ================================================= 
+%\SetKwData{Revisions}{\texttt{REVs}} 
+%\SetKwData{Program}{{\footnotesize PRG}} 
+%\SetKwData{CloneOutputs}{\texttt{CloneOutputs}} 
+%\SetKwData{Summarize}{\texttt{Summarize}} 
+%\SetKwData{Detect}{\texttt{Detect}} 
+%\SetKwData{deleteClones}{\texttt{deleteClones}} \SetKwData{addMethod}{\texttt{addMethod}}
+%\SetKwData{addCall}{\texttt{addCall}} \SetKwData{similarBody}{\texttt{similarBody}} 
+%\renewcommand\topfraction{0.85}
+%\renewcommand\bottomfraction{0.85}
+%\renewcommand\textfraction{0.1}
+%\renewcommand\floatpagefraction{0.85}
+

@@ -1,0 +1,176 @@
+% !TEX root = ../project.tex
+% ===============================================
+% MyJavaStyle
+% ===============================================
+\lstdefinestyle{MyJavaStyle} {
+  language=Java,
+  frame=lines,
+  xleftmargin=15pt, 
+  stepnumber=1, 
+  numbers=left, 
+  numbersep=5pt,
+  numberstyle=\tiny\color[gray]{0.777}, 
+  belowcaptionskip=\bigskipamount,
+  captionpos=b, 
+  escapeinside={*'}{'*},
+  tabsize=5,
+  emphstyle={\bf},
+  basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\color{black}\bfseries,
+  stringstyle=\color{black},
+  commentstyle=\color{black},
+  morecomment=[s][\color{black}]{/**}{*/},
+  showspaces=false,
+  columns=flexible,
+  showstringspaces=false,
+  morecomment=[l]{//},
+  morekeywords={, Package,Invariant,Class,Method,Field,Where,in,Assert,ToLc,Split,Msg,Immutable,<<<,eq,neq,not,has,Assert,AssertExists,Attribute,Uc,Lc,},
+  breaklines=true
+}
+% ===============================================
+% MyJavaSmallStyle
+% ===============================================
+\lstdefinestyle{MyJavaSmallStyle} {
+  language=Java,
+  frame=lines,
+  xleftmargin=7pt, 
+  stepnumber=1, 
+  numbers=left, 
+  numbersep=5pt, 
+  numberstyle=\tiny\color[gray]{0.1}, 
+  belowcaptionskip=\bigskipamount,
+  captionpos=b, 
+  escapeinside={*'}{'*},
+  tabsize=5,
+  emphstyle={\bf},
+  basicstyle=\bf\tiny\ttfamily,
+  keywordstyle=\color{javapurple}\bfseries,
+  stringstyle=\color{javared},
+  commentstyle=\sf\ttfamily\color{blue},
+  morecomment=[s][\color{javadocblue}]{/**}{*/},
+  showspaces=false,
+  columns=flexible,
+  showstringspaces=false,
+  morecomment=[l]{//},
+  morekeywords={, Package,Invariant,Class,Method,Field,Where,in,Assert,ToLc,Split,Msg,Immutable,<<<,eq,neq,not,has,Assert,AssertExists,Attribute,Uc,Lc,},
+  moredelim=**[is][{\btHL}]{`}{`},
+  moredelim=**[is][{\btHL[fill=yellow!30,draw=red,dashed,thin]}]{*^}{^*},  
+  moredelim=**[is][{\btHL[fill=green!30]}]{@}{@},  
+  moredelim=**[is][{\bttHL[fill=green!30,draw=red,thin]}]{!!}{!!},  
+  moredelim=**[is][{\bttHL[fill=green!30]}]{!!!}{!!!},  
+  breaklines=true
+}
+% ===============================================
+% MyJavaSmallStyleForMotiEg for Code Display of Moti Example
+% ===============================================
+\lstdefinestyle{MyJavaSmallStyleForMoti} {
+  language=Java,
+  frame=lines,
+  xleftmargin=1pt, %7pt, 
+  stepnumber=1, 
+  numbers=left, 
+  numbersep=5pt,
+  numberstyle=\tiny\color[gray]{0.1}, 
+  belowcaptionskip=\bigskipamount,
+  captionpos=b, 
+  escapeinside={*'}{'*},
+  tabsize=5,
+  emphstyle={\bf},
+  basicstyle=\tiny\ttfamily, %\bf\tiny\ttfamily,
+  keywordstyle=\color{javapurple}\bfseries,
+  stringstyle=\color{javared},
+  commentstyle=\sf\ttfamily\color{blue},
+  morecomment=[s][\color{javadocblue}]{/**}{*/},
+  showspaces=false,
+  columns=flexible,
+  showstringspaces=false,
+  morecomment=[l]{//},
+  morekeywords={, Package,Invariant,Class,Method,Field,Where,in,Assert,ToLc,Split,Msg,Immutable,<<<,eq,neq,not,has,Assert,AssertExists,Attribute,Uc,Lc,},
+ % moredelim=**[is][{\btHL}]{`}{`},
+ % moredelim=**[is][{\btHL[fill=yellow!30,draw=red,dashed,thin]}]{*^}{^*},  
+ % moredelim=**[is][{\btHL[fill=green!30]}]{@}{@},  
+ % moredelim=**[is][{\bttHL[fill=green!30,draw=red,thin]}]{!!}{!!},  
+ % moredelim=**[is][{\bttHL[fill=green!30]}]{!!!}{!!!},  
+  moredelim=**[is][{\btHL}]{`}{`},
+  moredelim=**[is][{\btHL[fill=yellow!30,draw=red,dashed,thin]}]{*^}{^*},  
+  moredelim=**[is][{\btHL[fill=green!30]}]{@}{@},  
+  moredelim=**[is][{\btHL[fill=red!30]}]{@1}{@1},  
+  moredelim=**[is][{\btHL[fill=blue!30]}]{@2}{@2},  
+  moredelim=**[is][{\bttHL[fill=green!30,draw=red,thin]}]{!!}{!!},  
+  moredelim=**[is][{\bttHL[fill=green!30]}]{!!!}{!!!},  
+  breaklines=true
+}
+% ===============================================
+% MyJavaNonColorStyle
+% ===============================================
+\lstdefinestyle{MyJavaNonColorStyle} {
+  language=Java,
+  frame=lines,
+  xleftmargin=15pt, 
+  stepnumber=1, 
+  numbers=left, 
+  numbersep=5pt,
+  numberstyle=\tiny\color[gray]{0.3}, 
+  belowcaptionskip=\bigskipamount,
+  captionpos=b, 
+  escapeinside={*'}{'*},
+  tabsize=5,
+  emphstyle={\bf},
+  basicstyle=\scriptsize\ttfamily,
+  keywordstyle=\color{black}\bfseries,
+  stringstyle=\color{black},
+  commentstyle=\color{black},
+  morecomment=[s][\color{black}]{/**}{*/},
+  showspaces=false,
+  columns=flexible,
+  showstringspaces=false,
+  morecomment=[l]{//},
+  morekeywords={, Package,Invariant,Class,Method,Field,Where,in,Assert,ToLc,Split,Msg,Immutable,<<<,eq,neq,not,has,Assert,AssertExists,Attribute,Uc,Lc,},
+  breaklines=true
+}
+% ===============================================
+% Global Setting: MyJavaStyle
+% ===============================================
+%\lstset{style=MyJavaStyle}
+% ===============================================
+\lstset{basicstyle=\ttfamily\footnotesize,
+  morekeywords={virtualinvoke}, 
+  numbers=left,
+  numberstyle=\ttfamily\scriptsize\color{gray},
+  stepnumber=1,
+  numbersep=10pt,
+  backgroundcolor=\color{white},
+  tabsize=4,
+  showspaces=false,
+  showstringspaces=false,
+  mathescape=true,
+  xleftmargin=.23in
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lstdefinestyle{CSmallStyle} {
+  language=C,
+  frame=lines,
+  xleftmargin=15pt,
+  stepnumber=1,
+  numbers=left,
+  numbersep=5pt,
+  numberstyle=\tiny\color[gray]{0.3},
+  belowcaptionskip=\bigskipamount,
+  captionpos=b,
+  escapeinside={*'}{'*},
+  tabsize=5,
+  emphstyle={\bf},
+  basicstyle=\scriptsize\bf\ttfamily,
+  keywordstyle=\color{blue},
+  stringstyle=\color{darkGreen},
+  commentstyle=\color{javared},
+  morecomment=[s][\color{javared}]{/**}{*/},
+  showspaces=false,
+  columns=flexible,
+  showstringspaces=false,
+  morecomment=[l]{//},
+  morekeywords={virtualinvoke}, 
+  keepspaces=true,
+  breaklines=true,
+  frame=none
+}

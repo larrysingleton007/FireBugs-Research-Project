@@ -1,0 +1,45 @@
+%!TEX root = ../project.tex
+% ================================================= 
+\begin{table}[!h]
+  \centering\scriptsize
+    \begin{tabular}{llll}
+    \multicolumn{2}{l}{\bfseries\sffamily ID}  &
+    {\bfseries\sffamily Type}   &
+    {\bfseries\sffamily Template} \\
+    \toprule
+    1  & EM    &                              & Extract Method Refactoring \\
+    2  & MM    & \multirow{2}{*}{Single}      & Move Method Refactoring \\
+    3  & PM    & \multirow{2}{*}{Refactoring} & Pull Up Method Refactoring \\
+    4  & ES    &                              & Extract Superclass Refactoring \\
+    5  & MN    &                              & Move Type to New File Refactoring \\
+    \midrule
+    6  & EM+MM & \multirow{2}{*}{Composite}    & Extract and Move Method Refactoring \\
+    7  & EM+PM & \multirow{2}{*}{Refactorings} & Extract and Pull Up Method Refactoring \\
+    8  & PM+EM &                               & Pull Up and Extract Method Refactoring \\
+    \end{tabular}%
+\caption{Clone refactoring templates that {\systemA} supports by tracking the evolution of clones focusing on their removal refactorings.}
+\label{tb:template_patterns}
+%\vspace{-.1in}%
+\end{table}%
+%
+%\begin{comment}
+%\begin{table}[!ht]
+%  \centering\scriptsize
+%    \begin{tabular}{rcll}
+%    \multirow{2}{*}{\bfseries\sffamily ID} 
+%    & {\bfseries\sffamily Single or} &\multicolumn{2}{c}{\multirow{2}{*}{\bfseries\sffamily Clone Refactoring Template Patterns}} \\
+%    & {\bfseries\sffamily Composite} & \\
+%    \toprule
+%    1 & \multirow{5}{*}{Single} & Extract Method Refactoring & EM \\
+%    2 &   & Move Method Refactoring & MM \\
+%    3 &   & Pull Up Method Refactoring & PM \\
+%    4 &   & Extract Superclass Refactoring & ES \\
+%    5 &   & Move Type to New File Refactoring & MN \\\midrule
+%    6 & \multirow{3}{*}{Composite} & Extract and Move Method Refactoring & EM+MM \\
+%    7 &   & Extract and Pull Up Method Refactoring & EM+PM \\
+%    8 &   & Pull Up and Extract Method Refactoring & PM+EM\\
+%    \end{tabular}%
+%\caption{Clone refactoring templates that {\system} supports by tracking the evolution of clones focusing on their removal refactorings.}
+%\label{tb:template_patterns}\vspace{-.05in}%
+%\end{table}%
+%\end{comment}
