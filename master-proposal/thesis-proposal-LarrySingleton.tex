@@ -6,6 +6,7 @@
 % =======================================================
 \documentclass[double,PhD]{ucla/uclathes}
 \usepackage[english]{babel}
+\usepackage{dblfloatfix}
 % =======================================================
 \input{./tex/macro.tex}
 \input{./tex/macroslst.tex}
@@ -26,7 +27,7 @@ Security is often a critical component in software systems. The consequences of 
 
 An automated approach for {\systemNameFull} ({\systemName}), is presented to repair defects causing security vulnerabilities. The system is capable of locating security violations at the code level. A set of security patterns are applied to the code base, which are reusable solutions comprising large amounts of software design experience in a variety of different situations.
 
-It is crucial to evaluate the correctness of cryptographic misuses in applications. The right way to use these algorithms and APIs provides strong security guarantees, while the wrong way invariable leads to security exploits. In this evaluation, a large set of source repositories were mined for usage of the standard Java Cryptographic API (JCA). This dataset is used to evaluate the effectiveness of the system.
+It is crucial to evaluate the correctness of cryptographic misuses in applications. The right way to use these algorithms and APIs provides strong security guarantees, while the wrong way invariable leads to security exploits. In this evaluation, a large set of source repositories were mined for usage of the standard Java Cryptographic API (JCA). This data set is used to evaluate the effectiveness of the system.
 
 
 \vfill
@@ -40,9 +41,30 @@ It is crucial to evaluate the correctness of cryptographic misuses in applicatio
 \makeintropages
 
 % =======================================================
-\chapter{INTRODUCTION}
+\chapter{Introduction}
+Design and development of a successful and secure mobile application takes a great deal of effort and can be a daunting task even for the most seasoned and experienced. With cyber-crime on the rise it is extremely important to get it right the first time. Security failure often exposes vulnerabilities, potentially resulting in financial loss or degraded credibility. Given the large number of mobile applications in the wild, an automated approach to detect and repair vulnerabilities is needed.
+
+As mobile applications become commonly used, the potential consequences of attacks that exploit these vulnerabilities also increase in severity and impact~\cite{ashford2018}. Therefore, there is a need to repair these systems by detecting and patching the vulnerabilities. An automated approach is needed to cope with the scale of the work involved in repairing a large number of such systems.
+
+Recent research has been performed in the area of automated patch repair~\cite{genprog:tse2012, kim2013automatic}. Although these works have presented some impressive results, they rely upon random code generation to provide patch mutations, which do not always produce commonsense output, thus making it difficult for developers to review and accept the generated patch. These repair methods are not specific to security-related bugs, thus realizing the need for an automated repair approach focused on {common security bug patterns}. Table~\ref{tb:misuse-patterns} shows common security bugs that misuse encryption algorithms.
+
+{\systemName} - {\systemNameFull} is introduced as a novel automated approach that leverages security patterns~\cite{hafiz2007organizing} to localize vulnerabilities and generate repair patches automatically. In contrast to existing techniques~\cite{kruger2018crysl,Ma:2016:CDRep}, {\systemName} has the following benefits to developers: security pattern representation in a repair template, vulnerable program localization based on templates and automated repair patch generation for detected vulnerabilities.
+
+Developers typically address new vulnerabilities relying on the penetrate-and-patch approach, i.e., fixing the problem after an attack has occurred. However, it is hard to anticipate the seemingly steady stream of newly discovered security vulnerabilities~\cite{hafiz2012growing}. To cope with this shortcoming, {\systemName} allows developers to systematically specify declarative expressions in a repair template for either old and new vulnerabilities. It then searches for vulnerable program locations based on the template, and automatically generate repair patches for detected security bugs. 
+
+\input{table/misuse-patterns}
+
+The main contributions of this research are:
+\begin{itemize}
+	\item Security patterns representing required behaviors for security functionalities, while encoding common repair patterns to fix vulnerable anomalies susceptible to security bugs.
+	\item {\systemName}, an automated approach that leverages security patterns to detect security vulnerabilities and generates a repair patch that is dynamically weaved in a program at runtime.
+	\item Experimental analysis for the evaluation of {\systemName}'s repair capability by inspecting {\totalRepositories} repositories to apply {\systemName} to {\numSubjectApp} Java applications that use the Java Cryptographic API \ll{javax.crypto} (JCA) for security implementations.
+\end{itemize}
+
 \section{Background}
+
 \section{Problem}
+
 % =======================================================
 \chapter{Research Questions}
 \section{RQ1}
@@ -63,5 +85,7 @@ It is crucial to evaluate the correctness of cryptographic misuses in applicatio
 \chapter{Conclusion}\label{ch:conclusion}
 % =======================================================
 
+\bibliographystyle{unsrt}%abbrv}
+\bibliography{bib/mainbib.bib}
 
 \end{document}% 
