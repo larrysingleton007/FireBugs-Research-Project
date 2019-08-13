@@ -7,6 +7,44 @@
 \documentclass[double,PhD]{ucla/uclathes}
 \usepackage[english]{babel}
 \usepackage{dblfloatfix}
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{color}
+
+\definecolor{pblue}{rgb}{0.13,0.13,1}
+\definecolor{pgreen}{rgb}{0,0.5,0}
+\definecolor{pred}{rgb}{0.9,0,0}
+\definecolor{pgrey}{rgb}{0.46,0.45,0.48}
+\definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40}
+\definecolor{CadetBlue}{cmyk}{0.62,0.57,0.23,0}
+\definecolor{lightlightgray}{gray}{0.9}
+
+% =======================================================
+\usepackage{caption}
+\usepackage{listings}
+\lstset{
+	language=Java,
+	basicstyle=\ttfamily, 
+	frame=lines,
+	breaklines=false,
+	breakatwhitespace=true,
+	commentstyle=\color{pgreen},
+	keywordstyle=\color{pblue},
+	stringstyle=\color{pred},
+	keywordsprefix={@},
+	moredelim=[il][\textcolor{pgrey}]{$$},
+	moredelim=[is][\textcolor{pgrey}]{\%\%}{\%\%},
+}
+
+
+\DeclareCaptionFont{white}{ \color{white} }
+\DeclareCaptionFormat{listing}{
+	\colorbox[cmyk]{0.43, 0.35, 0.35,0.01 }{
+		\parbox{\textwidth}{\hspace{15pt}#1#2#3}
+	}
+}
+\captionsetup[lstlisting]{ format=listing, labelfont=white, textfont=white, singlelinecheck=false, margin=0pt, font={bf,footnotesize} }
+
 % =======================================================
 \input{./tex/macro.tex}
 \input{./tex/macroslst.tex}
@@ -42,17 +80,14 @@ It is crucial to evaluate the correctness of cryptographic misuses in applicatio
 
 % =======================================================
 \chapter{Introduction}
+% =======================================================
 Design and development of a successful and secure mobile application takes a great deal of effort and can be a daunting task even for the most seasoned and experienced. With cyber-crime on the rise it is extremely important to get it right the first time. Security failure often exposes vulnerabilities, potentially resulting in financial loss or degraded credibility. Given the large number of mobile applications in the wild, an automated approach to detect and repair vulnerabilities is needed.
 
 As mobile applications become commonly used, the potential consequences of attacks that exploit these vulnerabilities also increase in severity and impact~\cite{ashford2018}. Therefore, there is a need to repair these systems by detecting and patching the vulnerabilities. An automated approach is needed to cope with the scale of the work involved in repairing a large number of such systems.
 
-Recent research has been performed in the area of automated patch repair~\cite{genprog:tse2012, kim2013automatic}. Although these works have presented some impressive results, they rely upon random code generation to provide patch mutations, which do not always produce commonsense output, thus making it difficult for developers to review and accept the generated patch. These repair methods are not specific to security-related bugs, thus realizing the need for an automated repair approach focused on {common security bug patterns}. Table~\ref{tb:misuse-patterns} shows common security bugs that misuse encryption algorithms.
+Developers typically address new vulnerabilities relying on the penetrate-and-patch approach, i.e., fixing the problem after an attack has occurred. However, it is hard to anticipate the seemingly steady stream of newly discovered security vulnerabilities~\cite{hafiz2012growing}. To cope with this shortcoming, {\systemName} - {\systemNameFull} is introduced as a novel automated approach that leverages security patterns~\cite{hafiz2007organizing} to localize vulnerabilities and generate repair patches automatically. {\systemName} allows developers to systematically specify declarative expressions in a repair template for either old and new vulnerabilities. It then searches for vulnerable program locations based on the template, and automatically generate repair patches for detected security bugs. 
 
-{\systemName} - {\systemNameFull} is introduced as a novel automated approach that leverages security patterns~\cite{hafiz2007organizing} to localize vulnerabilities and generate repair patches automatically. In contrast to existing techniques~\cite{kruger2018crysl,Ma:2016:CDRep}, {\systemName} has the following benefits to developers: security pattern representation in a repair template, vulnerable program localization based on templates and automated repair patch generation for detected vulnerabilities.
-
-Developers typically address new vulnerabilities relying on the penetrate-and-patch approach, i.e., fixing the problem after an attack has occurred. However, it is hard to anticipate the seemingly steady stream of newly discovered security vulnerabilities~\cite{hafiz2012growing}. To cope with this shortcoming, {\systemName} allows developers to systematically specify declarative expressions in a repair template for either old and new vulnerabilities. It then searches for vulnerable program locations based on the template, and automatically generate repair patches for detected security bugs. 
-
-\input{table/misuse-patterns}
+In contrast to existing techniques~\cite{kruger2018crysl,Ma:2016:CDRep}, {\systemName} has the following benefits to developers: security pattern representation in a repair template, vulnerable program localization based on templates and automated repair patch generation for detected vulnerabilities.
 
 The main contributions of this research are:
 \begin{itemize}
@@ -61,28 +96,103 @@ The main contributions of this research are:
 	\item Experimental analysis for the evaluation of {\systemName}'s repair capability by inspecting {\totalRepositories} repositories to apply {\systemName} to {\numSubjectApp} Java applications that use the Java Cryptographic API \ll{javax.crypto} (JCA) for security implementations.
 \end{itemize}
 
+% =======================================================
 \section{Background}
+% =======================================================
+Recent research has been performed in the area of automated patch repair~\cite{genprog:tse2012, kim2013automatic}. Although these works have presented some impressive results, they rely upon random code generation to provide patch mutations, which do not always produce commonsense output, thus making it difficult for developers to review and accept the generated patch. These repair methods are not specific to security-related bugs, thus realizing the need for an automated repair approach focused on {common security bug patterns}. 
 
+% =======================================================
 \section{Problem}
+% =======================================================
+Mobile applications (apps) are becoming the vessels of personal information, including banking information and online payment data. To secure data and communications in mobile apps, developers often rely on cryptographic algorithms which provide confidentiality, integrity, and authentication based on solid mathematical foundations. Cryptographic misuse is becoming one of the most common issues in software development, and as a result, attackers usually make use of these vulnerabilities in the implementation of mobile apps.
+
+The manual implementation of mathematical equations into applications is a difficult task that often causes failures in the correct usage of cryptographic Application Program Interfaces (APIs) or algorithms (i.e., {cryptographic misuse}). For example, in mobile banking and payment apps for CitiBank~\cite{citibank2010} and Starbucks~\cite{starbucks2014}, developers used plain-text to store the customer's privacy information such as payment pass-codes and bank account numbers, which can easily expose these vulnerabilities to malicious attackers. {\bf It is crucial to evaluate the correctness of cryptographic misuses in mobile apps. The right way to use these algorithms and APIs provides strong security guarantees and the wrong way invariably leads to security exploits.} An automated approach is needed to address the security issues to detect security vulnerabilities and to dynamically repair those problems.
+
+The idea of automated program repair is not new, several important works have recently provided impressive results in the area of genetic programming~\cite{genprog:tse2012, kim2013automatic}. There are underlying limitations to this methodology. Since genetic programming techniques rely upon a randomness element to generate program output and code fragments, not all results are intelligible. Additionally, regarding the types of bugs, these works typically focus on minor issues in nature that are primarily of academic interest only and are not specific to security. With the large number of open source projects being developed at any given point in time, there is a need for an automated repair approach to aid developers in safely recovering from and avoiding common security misuse patterns. The repair patches generated from this automated approach must also be in human readable form, with minimal code obfuscation to help developers understand the patch output provided during the review process of the defect under inspection.
+
+Failure to follow a secure life-cycle development process can lead to exploitation of vulnerabilities, causing stakeholders to be susceptible to losses in finance, reputation and credibility.  Since the average mobile developer making use of GitHub repositories typically does not have the background or support of a large organization to ensure software quality, there is a vast potential for vulnerable applications to expose private information with increases in severity and impact on the rise~\cite{ashford2018}. An automated approach is needed to address the security issues of mobile applications, one that provides for both the ability to automatically detect pre-established patterns of security vulnerabilities as well as the ability to dynamically repair those issues.
 
 % =======================================================
 \chapter{Research Questions}
-\section{RQ1}
-\section{RQ2}
+\section{RQ1 - Security Patterns}
+\subsection*{Can {\systemName} detect security patterns?}
+Given a set of security patterns, and a sample of java cryptographic misuse examples, a determination of capability of {\systemName} in locating code fragments that match the desired patterns will be established.
+
+\section{RQ2 - Feedback}
+\subsection*{Does {\systemName} provide sufficient feedback to the developer?}
+Once {\systemName} locates an instance of cryptographic usage, feedback to the developer should be provided in a manner that is easy to understand and interpret without explanation.
+
+\section{RQ3 - Case Study}
+\subsection*{How effective is {\systemName} in detection of security patterns in mined repositories?}
+After mining a set of software repositories, {\systemName} will be run and data collected to aggregate the results across the complete set to determine effectiveness across a large sample.
+
+\section{RQ3 - User Study}
+\subsection*{How useful is {\systemName} to a group of users?}
+A user study will be performed to gather additional feedback from human subjects to evaluate the overall usefulness of the tool.
+
 % =======================================================
 \chapter{Prior Work - Crypto-API Misuse Detection}
-\section{Motivating Example}
+\section{Motivating Examples}
+
+\begin{figure}[h!]
+	\caption{JCA Pattern 1}
+	\lstinputlisting{figure/jcaPattern1.java}
+\end{figure}
+
+\begin{figure}[h!]
+	\caption{JCA Pattern 2}
+	\lstinputlisting{figure/jcaPattern2.java}
+\end{figure}
+
+\begin{figure}[h!]
+	\caption{JCA Pattern 3}
+	\lstinputlisting{figure/jcaPattern3.java}
+\end{figure}
+
+
 \section{Related Work}
+Of the many types of vulnerabilities commonly encountered, encryption-related problems appear to be prevalent. Lazar et al.~\cite{Lazar:2014:WCS} analyzed a sample of application bugs from the nationally curated Common Vulnerabilities and Exposures (CVE) database and found that 83\% are caused by the misuse of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} found that it is hard for developers, who lack domain specific knowledge in cryptography, to determine the correct way to use Java cryptographic APIs, which are increasingly complex to use. 
+
+Several tools have been shown to be effective at detecting cryptographic vulnerabilities by finding common patterns in the code and its execution, see Table~\ref{tb:misuse-patterns}. For example, iCryptoTracer~\cite{li2014:iCryptoTracer} uses static analysis techniques to identify crucial cryptographic APIs and analyzes the runtime logs to trace the use of cryptographic APIs in three patterns in iOS applications. Of 98 applications diagnosed by iCryptoTracer, 64 contain security flaws caused by cryptographic misuse. CryptoLint~\cite{Egele:2013:ESC} is a lightweight static analysis tool for identifying cryptographic misuse in Android apps based on seven misuse patterns. In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately. Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} combines static and dynamic analysis techniques to monitor the cryptographic APIs invoked in Android applications and then determine if there is any cryptographic misuse based on 13 misuse patterns. In 45 applications, the tool found 40 applications had misused cryptographic APIs. 
+
+In this research, {\totalRepositories} repositories where mined for use of \ll{javax.crypto}, with a total {\numSubjectApp} found to implement JCA security functionalities.
+
+\input{table/misuse-patterns}
+
 \section{Approach}
 \section{Evaluation - Case Study}
 % =======================================================
 \chapter{Proposed Work - Automated Program Repair}
 \section{Motivating Example}
 \section{Related Work}
+
+Developers typically address each new vulnerabilities relying on the penetrate-and-patch approach. However, they are hard to anticipate new security vulnerabilities that are constantly unraveled~\cite{hafiz2012growing}.
+
+Although existing program repair approaches~\cite{genprog:tse2012,kim2013automatic} have shown promising results, they have inherent limitations; their algorithms rely on random program generation possibly producing nonsensical patches, and the techniques often repair minor or rare bugs that are only academic interest.
+
+The closest existing work is CDRep~\cite{Ma:2016:CDRep}, a static analysis tool that searches and fixes cryptographic misuse in Android apps with seven rules from Egele et. al's work~\cite{Egele:2013:ESC}, most of which are related to the use of constant values. CDRep repaired vulnerabilities by manually created templates. 
+
+
+Arzt et al. ~\cite{Arzt:2015:TSI} proposed an automatic program generation tool, OpenCCE to guide adequate uses of cryptographic APIs. OpenCCE generates code for securely using cryptographic APIs in a program, and it also validates code that uses cryptography based on user's specifications by answering high-level questions. 
+
 \section{Approach}
+Different from CDRep, {\systemName} processes the values weakly generated by problematic pseudo-random number generators besides the constant ones. In contrast to CDRep that only focuses on byte-code, this approach allows developers to interactively inspect the code changes for understanding repaired locations and debugging the root cause of vulnerabilities~\cite{rigby2013convergent, tao2012software}. {\systemName} is designed to provide code inspection support during maintenance activities for code reviews by extracting edits~\cite{fluri2007change} of bug-fixing changes, analyzing the impact and risk of the changes.
+
+In contrast to OpenCCE, {\systemName} focuses on isolating security bugs and generating {\it safe} repair patches by regression testing.
+
+
 \section{Evaluation - User Study Design}
 % =======================================================
+\chapter{Timeline}
+% =======================================================
 \chapter{Conclusion}\label{ch:conclusion}
+
+Security failures often cause crucial issues in software systems. Isolating security faults in software is challenging and inspecting legacy systems to find security bugs is even more difficult. This research presents {\systemName}  to find and repair security bugs based on {\numPatterns} common security patterns.
+%
+In the evaluation, a total of {\totalRepositories} Android app repositories were investigated to apply this approach to {\numSubjectApp} subject projects that use \ll{javax.crypto} APIs.
+%
+The vision is to provide tool-assisted capabilities to automatically reduce software maintenance burdens of the number of outstanding software defects that exceed available resources. The ultimate goal is to design more security patterns that have a positive impact on software quality by disseminating correlated sets of best security design practices and knowledge.
+
 % =======================================================
 
 \bibliographystyle{unsrt}%abbrv}
