@@ -8,7 +8,7 @@
 \contentsline {section}{\numberline {2.3}RQ3 - Case Study}{4}{section.2.3}% 
 \contentsline {section}{\numberline {2.4}RQ3 - User Study}{5}{section.2.4}% 
 \contentsline {chapter}{\numberline {3}Prior Work - Crypto-API Misuse Detection}{6}{chapter.3}% 
-\contentsline {section}{\numberline {3.1}Motivating Example}{6}{section.3.1}% 
+\contentsline {section}{\numberline {3.1}Motivating Examples}{6}{section.3.1}% 
 \contentsline {section}{\numberline {3.2}Related Work}{7}{section.3.2}% 
 \contentsline {section}{\numberline {3.3}Approach}{8}{section.3.3}% 
 \contentsline {section}{\numberline {3.4}Evaluation - Case Study}{8}{section.3.4}% 
