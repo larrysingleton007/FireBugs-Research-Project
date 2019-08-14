@@ -147,32 +147,16 @@ The idea of automated program repair is not new, several important works have re
 Failure to follow a secure life-cycle development process can lead to exploitation of vulnerabilities, causing stakeholders to be susceptible to losses in finance, reputation and credibility.  Since the average mobile developer making use of GitHub repositories typically does not have the background or support of a large organization to ensure software quality, there is a vast potential for vulnerable applications to expose private information with increases in severity and impact on the rise~\cite{ashford2018}. An automated approach is needed to address the security issues of mobile applications, one that provides for both the ability to automatically detect pre-established patterns of security vulnerabilities as well as the ability to dynamically repair those issues.
 
 % =======================================================
-\chapter{Research Questions}
-% =======================================================
+\section{Research Questions}
 
 % =======================================================
-\section{RQ1 - Security Patterns}
+\subsection{RQ1 - Case Study}
 
-% =======================================================
-\subsection*{Can {\systemName} detect security patterns?}
 Given a set of security patterns, and a sample of java cryptographic misuse examples, a determination of capability of {\systemName} in locating code fragments that match the desired patterns will be established.
-
-% =======================================================
-\section{RQ2 - Feedback}
-% =======================================================
-\subsection*{Does {\systemName} provide sufficient feedback to the developer?}
-Once {\systemName} locates an instance of cryptographic usage, feedback to the developer should be provided in a manner that is easy to understand and interpret without explanation.
-
-% =======================================================
-\section{RQ3 - Case Study}
-% =======================================================
-\subsection*{How effective is {\systemName} in detection of security patterns in mined repositories?}
 After mining a set of software repositories, {\systemName} will be run and data collected to aggregate the results across the complete set to determine effectiveness across a large sample.
 
 % =======================================================
-\section{RQ3 - User Study}
-% =======================================================
-\subsection*{How useful is {\systemName} to a group of users?}
+\subsection{RQ2 - User Study}
 A user study will be performed to gather additional feedback from human subjects to evaluate the overall usefulness of the tool.
 
 % =======================================================
