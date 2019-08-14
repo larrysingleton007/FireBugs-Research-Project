@@ -9,14 +9,14 @@
 \contentsline {section}{\numberline {2.4}RQ3 - User Study}{5}{section.2.4}% 
 \contentsline {chapter}{\numberline {3}Prior Work - Crypto-API Misuse Detection}{6}{chapter.3}% 
 \contentsline {section}{\numberline {3.1}Motivating Examples}{6}{section.3.1}% 
-\contentsline {section}{\numberline {3.2}Related Work}{7}{section.3.2}% 
-\contentsline {section}{\numberline {3.3}Approach}{8}{section.3.3}% 
-\contentsline {section}{\numberline {3.4}Evaluation - Case Study}{8}{section.3.4}% 
-\contentsline {chapter}{\numberline {4}Proposed Work - Automated Program Repair}{9}{chapter.4}% 
-\contentsline {section}{\numberline {4.1}Motivating Example}{9}{section.4.1}% 
-\contentsline {section}{\numberline {4.2}Related Work}{9}{section.4.2}% 
-\contentsline {section}{\numberline {4.3}Approach}{9}{section.4.3}% 
-\contentsline {section}{\numberline {4.4}Evaluation - User Study Design}{10}{section.4.4}% 
-\contentsline {chapter}{\numberline {5}Timeline}{11}{chapter.5}% 
-\contentsline {chapter}{\numberline {6}Conclusion}{12}{chapter.6}% 
-\contentsline {chapter}{References}{13}{chapter*.12}% 
+\contentsline {section}{\numberline {3.2}Related Work}{8}{section.3.2}% 
+\contentsline {section}{\numberline {3.3}Approach}{9}{section.3.3}% 
+\contentsline {section}{\numberline {3.4}Evaluation - Case Study}{9}{section.3.4}% 
+\contentsline {chapter}{\numberline {4}Proposed Work - Automated Program Repair}{10}{chapter.4}% 
+\contentsline {section}{\numberline {4.1}Motivating Example}{10}{section.4.1}% 
+\contentsline {section}{\numberline {4.2}Related Work}{10}{section.4.2}% 
+\contentsline {section}{\numberline {4.3}Approach}{10}{section.4.3}% 
+\contentsline {section}{\numberline {4.4}Evaluation - User Study Design}{11}{section.4.4}% 
+\contentsline {chapter}{\numberline {5}Timeline}{12}{chapter.5}% 
+\contentsline {chapter}{\numberline {6}Conclusion}{13}{chapter.6}% 
+\contentsline {chapter}{References}{14}{chapter*.13}% 

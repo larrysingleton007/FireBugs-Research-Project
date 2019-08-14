@@ -132,22 +132,51 @@ A user study will be performed to gather additional feedback from human subjects
 
 % =======================================================
 \chapter{Prior Work - Crypto-API Misuse Detection}
+The work of Ma et al.~\cite{Ma:2016:CDRep} that introduces CDRep, gathers seven rules to avoid cryptographic misuse which are consolidated from the works of Egale et al.~\cite{egele2013empirical} (rules 1-6) as well as Shuai et al.~\cite{shuai2014modelling} which introduces the 7th rule.
+
+\begin{table}[H]
+	\footnotesize
+	\begin{enumerate}
+		\item Do not use electronic codebook (ECB) mode for encryption
+		\item Do not use a constant Initialized Vector (IV) for ciphertext block chaining (CBC) encryption
+		\item Do not use constant secret keys
+		\item Do not use constant salts for password-based en- cryption (PBE)
+		\item Do not use fewer than 1,000 iterations for PBE
+		\item Do not use static seeds to seed SecureRandom
+		\item Do not use reversible one-way hash (i.e. MD5 message-digest algorithm)
+	\end{enumerate}
+	\caption{Seven Rules to avoid Cryptographic Misuse}
+	\label{tb:cryptographic-misuse}
+\end{table}
+
+The rules 1, 3 \& 7 were chosen to be implemented first, and have been re-described as cryptographic patterns.
+
 \section{Motivating Examples}
+The following examples show Java methods obtained from mined software repositories which illustrate cryptographic misuse of rules 1, 3 \& 7, which are now defined as JCA Misuse Patterns 1, 2 \& 3.
 
-\begin{figure}[h!]
-	\caption{JCA Pattern 1}
+In Figure~\ref{fig:jca1} (JCA Pattern 1) the rule "Do not use ECB mode for encryption" is violated. AES/ECB is the simplest form of encryption which does not hide data patterns and therefore is appropriate for encryption of messages for confidentiality. Unfortunately, the Android Java security provider API defaults to ECB block cipher mode for AES encryption ~\cite{android_java_default_security}.
+
+\begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern1.java}
+	\caption{JCA Pattern 1 - (Rule 1)}
+	\label{fig:jca1}
 \end{figure}
 
-\begin{figure}[h!]
-	\caption{JCA Pattern 2}
+In the second example shown below in Figure~\ref{fig:jca2} (JCA Pattern 2), the 7th rule is violated due to the usage of the unsafe hash algorithm MD5~\cite{li2019implementation}. MD5 is known to be insecure and suffers from extensive vulnerabilities. For a hash function to be secure, it should be computationally infeasible to find two separate and distinct messages that hash to the same value.
+
+\begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern2.java}
+	\caption{JCA Pattern 2 - (Rule 7)}
+	\label{fig:jca2}
 \end{figure}
 
-\begin{figure}[h!]
-	\caption{JCA Pattern 3}
+In this third example of Cryptographic misuse, Figure~\ref{fig:jca3} presents JCA Pattern 3 which violates the third rule to avoid use of a constant secret key.
+\begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern3.java}
+	\caption{JCA Pattern 3 - (Rule 3)}
+	\label{fig:jca3}
 \end{figure}
+
 
 
 \section{Related Work}
