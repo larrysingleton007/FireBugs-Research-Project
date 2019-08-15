@@ -16,8 +16,10 @@
 \contentsline {section}{\numberline {3.1}Motivating Example}{12}{section.3.1}% 
 \contentsline {section}{\numberline {3.2}Related Work}{12}{section.3.2}% 
 \contentsline {section}{\numberline {3.3}Approach}{12}{section.3.3}% 
-\contentsline {subsection}{\numberline {3.3.1}Code Transformation}{13}{subsection.3.3.1}% 
-\contentsline {section}{\numberline {3.4}Evaluation - User Study Design}{14}{section.3.4}% 
-\contentsline {chapter}{\numberline {4}Timeline}{15}{chapter.4}% 
-\contentsline {chapter}{\numberline {5}Conclusion}{16}{chapter.5}% 
-\contentsline {chapter}{References}{17}{chapter*.15}% 
+\contentsline {subsection}{\numberline {3.3.1}Tree Viewer}{13}{subsection.3.3.1}% 
+\contentsline {subsection}{\numberline {3.3.2}More Security Patterns}{14}{subsection.3.3.2}% 
+\contentsline {subsection}{\numberline {3.3.3}Code Transformation}{14}{subsection.3.3.3}% 
+\contentsline {section}{\numberline {3.4}Evaluation - User Study Design}{15}{section.3.4}% 
+\contentsline {chapter}{\numberline {4}Timeline}{16}{chapter.4}% 
+\contentsline {chapter}{\numberline {5}Conclusion}{17}{chapter.5}% 
+\contentsline {chapter}{References}{18}{chapter*.19}% 

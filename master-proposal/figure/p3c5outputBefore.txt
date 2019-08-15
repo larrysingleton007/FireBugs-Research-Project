@@ -1,0 +1,13 @@
+case 5 - returned variable from static call
+Found at line: 87, stream.HmacBlockInputStream.readSafeBlock 
+	uses crypto.spec.SecretKeySpec(ARG1, ARG2)
+map varMthInvoc: blockKey=HmacBlockStream.GetHmacKey64(key,blockIndex)
+traceForward at MD: readSafeBlock
+	 starting at MI: GetHmacKey64
+CFG Map contains [6] nodes.
+	Root: stream.HmacBlockInputStream.readSafeBlock() (methodInv: 14)
+		-> stream.HmacBlockStream.GetHmacKey64([B,J) :3
+			-> stream.LEDataOutputStream.writeLong(J) :1
+				-> stream.LEDataOutputStream.writeLong(J,[B,I) :0
+			-> stream.LEDataOutputStream.write([B) :0
+			-> stream.LEDataOutputStream.close() :0
