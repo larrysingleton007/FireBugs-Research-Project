@@ -101,7 +101,7 @@ The main contributions of this research are:
 Recent research has been performed in the area of automated patch repair~\cite{genprog:tse2012, kim2013automatic}. Although these works have presented some impressive results, they rely upon random code generation to provide patch mutations, which do not always produce commonsense output, thus making it difficult for developers to review and accept the generated patch. These repair methods are not specific to security-related bugs, thus realizing the need for an automated repair approach focused on common \ll{security patterns}. 
 
 % =======================================================
-\subsection{Security Patterns}
+\subsection{Security Patterns} \label{sec:securityPatterns}
 There are three requirements for secure use of cryptography on data protection.
 \begin{enumerate}
 	\item The algorithm must be strong and resistant to cryptanalytic attacks
@@ -162,7 +162,7 @@ A user study will be performed to gather additional feedback from human subjects
 % =======================================================
 \chapter{Prior Work - Crypto-API Misuse Detection}
 % =======================================================
-The work of Ma et al.~\cite{Ma:2016:CDRep} that introduces CDRep, gathers seven rules to avoid cryptographic misuse which are consolidated from the works of Egale et al.~\cite{egele2013empirical} (rules 1-6) as well as Shuai et al.~\cite{shuai2014modelling} which introduces the 7th rule.
+The work of Ma et al.~\cite{Ma:2016:CDRep} that introduces CDRep, gathers seven rules to avoid cryptographic misuse which are consolidated from the works of Egale et al.~\cite{Egele:2013:ESC} (rules 1-6) as well as Shuai et al.~\cite{shuai2014modelling} which introduces the 7th rule. The rules are presented in Table~\ref{tb:cryptographic-misuse}.
 
 \begin{table}[H]
 	\footnotesize
@@ -179,11 +179,9 @@ The work of Ma et al.~\cite{Ma:2016:CDRep} that introduces CDRep, gathers seven 
 	\label{tb:cryptographic-misuse}
 \end{table}
 
-The rules 1, 3 \& 7 were chosen to be implemented first, and have been re-described as cryptographic patterns.
-
 % =======================================================
 \section{Motivating Examples}
-The following examples show Java methods obtained from mined software repositories which illustrate cryptographic misuse of rules 1, 3 \& 7, which are now defined as JCA Misuse Patterns 1, 2 \& 3.
+The following examples show Java methods obtained from mined software repositories which illustrate cryptographic misuse of rules 1, 7 \& 3, which are now redefined as JCA Misuse Patterns 1, 2 \& 3 respectively.
 
 In Figure~\ref{fig:jca1} (JCA Pattern 1) the rule "Do not use ECB mode for encryption" is violated. AES/ECB is the simplest form of encryption which does not hide data patterns and therefore is appropriate for encryption of messages for confidentiality. Unfortunately, the Android Java security provider API defaults to ECB block cipher mode for AES encryption ~\cite{android_java_default_security}. This example shows both weak encryption algorithms and a weak key value being used. An encryption \ll{KEY} is generated from a  secret string at line 1. An AES-ECB encryption algorithm is initialized on line 3. The cipher is initialized on line 4 and the \ll{input} is encrypted in the return value on line 5.
 
@@ -212,18 +210,43 @@ In this third example of Cryptographic misuse, Figure~\ref{fig:jca3} presents JC
 \section{Related Work}
 Of the many types of vulnerabilities commonly encountered, encryption-related problems appear to be prevalent. Lazar et al.~\cite{Lazar:2014:WCS} analyzed a sample of application bugs from the nationally curated Common Vulnerabilities and Exposures (CVE) database and found that 83\% are caused by the misuse of cryptographic libraries. Nadi et al.~\cite{Nadi:2016:JTH} found that it is hard for developers, who lack domain specific knowledge in cryptography, to determine the correct way to use Java cryptographic APIs, which are increasingly complex to use. 
 
-Several tools have been shown to be effective at detecting cryptographic vulnerabilities by finding common patterns in the code and its execution, see Table~\ref{tb:misuse-patterns}. For example, iCryptoTracer~\cite{li2014:iCryptoTracer} uses static analysis techniques to identify crucial cryptographic APIs and analyzes the runtime logs to trace the use of cryptographic APIs in three patterns in iOS applications. Of 98 applications diagnosed by iCryptoTracer, 64 contain security flaws caused by cryptographic misuse. CryptoLint~\cite{Egele:2013:ESC} is a lightweight static analysis tool for identifying cryptographic misuse in Android apps based on seven misuse patterns. In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately. Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} combines static and dynamic analysis techniques to monitor the cryptographic APIs invoked in Android applications and then determine if there is any cryptographic misuse based on 13 misuse patterns. In 45 applications, the tool found 40 applications had misused cryptographic APIs. 
+Several tools have been shown to be effective at detecting cryptographic vulnerabilities by finding common patterns in the code and its execution, see Table~\ref{tb:misuse-patterns}. For example, iCryptoTracer~\cite{li2014:iCryptoTracer} uses static analysis techniques to identify crucial cryptographic APIs and analyzes the runtime logs to trace the use of cryptographic APIs in three patterns in iOS applications. Of 98 applications diagnosed by iCryptoTracer, 64 contain security flaws caused by cryptographic misuse. CryptoLint~\cite{Egele:2013:ESC} is a lightweight static analysis tool for identifying cryptographic misuse in Android apps based on seven misuse patterns. In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately, and revealed that that only 1,421 applications in the data set did not violate any of the initial 6 rules listed in Table~\ref{tb:cryptographic-misuse}. Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} combines static and dynamic analysis techniques to monitor the cryptographic APIs invoked in Android applications and then determine if there is any cryptographic misuse based on 13 misuse patterns. In 45 applications, the tool found 40 applications had misused cryptographic APIs. 
 
 \input{table/misuse-patterns}
 
 % =======================================================
 \section{Approach}
 
+\subsection{Static Analysis}
+% =============================
+\begin{figure}[H]
+	\centering
+	\centerline{\includegraphics[width=.9\columnwidth]{./figure/fig_cfg_data_ctr_flow.pdf}}
+	\caption{Applying control and data flow analyses for vulnerability detection.}
+	\label{fig:dataflow}
+\end{figure}
+% =============================
 
+{\systemName} utilizes program slicing and data flow analysis techniques to only identify semantically dependent statements for finding vulnerabilities in each program. For example, Figure~\ref{fig:dataflow} shows how {\systemName} tracks dependent statements, where \ll{S}$_n$ denotes a sequence of statements on control flow graph nodes; a dotted-line denotes a backward analysis direction; a solid line denotes a forward analysis direction; an underlined statement denotes a location identified by an alias analysis, and a dotted-circle denotes a correspondence of the propagated variable. 
+
+Given program dependence graphs generated from program slicing, {\systemName} tracks a variable \ll{p1} backward, starting at \ll{S3} specified by security patterns in Section~\ref{sec:securityPatterns}. It then identifies semantic dependencies between procedures \ll{A.m1}, \ll{B.m2}, and \ll{C.m3} using inter-procedural control and data flow information. {\systemName} leverages security patterns to report a security API misuse in an object creation at \ll{S6}, which leads to vulnerabilities in \ll{SEC1.secure1()} at \ll{S3}.
 
 % =======================================================
 \section{Evaluation - Case Study}
-In this research, {\totalRepositories} repositories where mined for use of \ll{javax.crypto}, with a total {\numSubjectApp} found to implement JCA security functionalities.
+In this research, to evaluate the effectiveness the tool, {\totalRepositories} repositories where mined for use of \ll{javax.crypto}, with a total {\numSubjectApp} projects found to implement JCA security functionalities.
+
+A bash script was written, which crawls GitHub repositories based on four search criteria:
+
+\begin{enumerate}
+	\item Java programming language
+	\item Android Platform
+	\item Commits pushed after January 1st, 2018
+	\item Star rates of more than 100
+\end{enumerate}
+
+Table~\ref{tb:firebugs-astvisitor-results} shows details of each subject project group. The {\numSubjectApp} projects were partitioned into {\numCategory} categories based on a manual review of the project descriptions and readme files. PRJ represents a count of the number of projects determined to be in the specified category. LOC was obtained from an open source tool called CLOC~\cite{aldanial_2019}, where each project was run through the tool in a bash batch script to provide the respective counts (in this case, only Java files were counted). Finally, a custom java tool was written to parse the AST tree of each project to obtain counts of the number of classes, methods, and fields used in each project. Finally, each github project was mined to determine the number of commits in history.
+
+\input{table/ASTvisitor.tex}
 
 % =======================================================
 \chapter{Proposed Work - Automated Program Repair}
@@ -245,9 +268,27 @@ Arzt et al. ~\cite{Arzt:2015:TSI} proposed an automatic program generation tool,
 
 % =======================================================
 \section{Approach}
-Different from CDRep, {\systemName} processes the values weakly generated by problematic pseudo-random number generators besides the constant ones. In contrast to CDRep that only focuses on byte-code, this approach allows developers to interactively inspect the code changes for understanding repaired locations and debugging the root cause of vulnerabilities~\cite{rigby2013convergent, tao2012software}. {\systemName} is designed to provide code inspection support during maintenance activities for code reviews by extracting edits~\cite{fluri2007change} of bug-fixing changes, analyzing the impact and risk of the changes.
+Different from CDRep, {\systemName} processes the values weakly generated by problematic pseudo-random number generators besides the constant ones. In contrast to CDRep that only focuses on byte-code, this approach allows developers to interactively inspect the code changes for understanding repaired locations and debugging the root cause of vulnerabilities~\cite{rigby2013convergent, tao2012software}. {\systemName} is designed to provide code inspection support during maintenance activities for code reviews by extracting edits~\cite{fluri2007change} of bug-fixing changes, analyzing the impact and risk of the changes. In contrast to OpenCCE, {\systemName} focuses on isolating security bugs and generating {\it safe} repair patches by regression testing.
 
-In contrast to OpenCCE, {\systemName} focuses on isolating security bugs and generating {\it safe} repair patches by regression testing.
+This work is limited to programs written in the Java programming language. Java was selected due to its widespread use in both web and mobile applications, and embedded systems. Such applications and systems have been common targets of attacks as they are easy to access through the Internet. Furthermore, Java's static type system makes it easier for tools to identify vulnerability-inducing behavior by simply analyzing the code. 
+
+\subsection{Code Transformation} 
+% =============================
+\begin{figure}[H]
+	\centering
+	\centerline{\includegraphics[width=.99\columnwidth]{./figure/fig_patch.pdf}}
+	\caption{Generating and testing repair patches for adapting to fix security bugs at runtime.}
+	\label{fig:repair}
+\end{figure}
+% =============================
+
+Figure~\ref{fig:repair} shows how {\systemName} automatically generates and evaluates repair patches to dynamically fix bugs at runtime. Given fault locations, {\systemName} takes as input a program with security bugs and a set of repair templates. It parses the source code into Abstract Syntax Trees (AST). While scanning a given program's AST, it analyzes the vulnerable locations and their adjacent locations to determine whether the matched locations can be edited by repair templates. If editable locations are found, {\systemName} generates a repair patch that modifies the given program's AST based on the corresponding edit operations in the templates. 
+
+{\systemName} defines a set of repair edit operations that compute AST differences between a pre- and post-repair patch~\cite{fluri2007change}. For the program modification, it represents these differences in repair templates by encoding the required behaviors and vulnerabilities of each security pattern. The edit operations provide structural constraints for a concrete repair patch.
+
+{\systemName} performs change impact analysis~\cite{ren2006identifying} to identify a subset of regression test suites whose execution behavior may have been altered by repair changes. It constructs call graphs by tracing the execution and then determines a subset to be executed against the modified version by correlating the changes against the call graphs of the pre-repair program.
+
+To apply a repair patch to a buggy program, {\systemName} incorporates an approach of Aspect-Oriented Programming~\cite{filman2004aspect}. It encapsulates adaptation concerns for repairs with aspects to be woven into joint points of matched vulnerable locations through dynamic runtime adaptation~\cite{popovici2002dynamic}. {\systemName} composes crosscutting repair concerns specified in repair templates by using the dynamic AOP technique.
 
 % =======================================================
 \section{Evaluation - User Study Design}
