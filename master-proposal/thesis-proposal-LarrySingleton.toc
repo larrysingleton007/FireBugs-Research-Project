@@ -12,12 +12,12 @@
 \contentsline {section}{\numberline {2.3}Approach}{9}{section.2.3}% 
 \contentsline {subsection}{\numberline {2.3.1}Static Analysis}{9}{subsection.2.3.1}% 
 \contentsline {section}{\numberline {2.4}Evaluation - Case Study}{9}{section.2.4}% 
-\contentsline {chapter}{\numberline {3}Proposed Work - Automated Program Repair}{11}{chapter.3}% 
-\contentsline {section}{\numberline {3.1}Motivating Example}{11}{section.3.1}% 
-\contentsline {section}{\numberline {3.2}Related Work}{11}{section.3.2}% 
-\contentsline {section}{\numberline {3.3}Approach}{11}{section.3.3}% 
-\contentsline {subsection}{\numberline {3.3.1}Code Transformation}{12}{subsection.3.3.1}% 
-\contentsline {section}{\numberline {3.4}Evaluation - User Study Design}{13}{section.3.4}% 
-\contentsline {chapter}{\numberline {4}Timeline}{14}{chapter.4}% 
-\contentsline {chapter}{\numberline {5}Conclusion}{15}{chapter.5}% 
-\contentsline {chapter}{References}{16}{chapter*.14}% 
+\contentsline {chapter}{\numberline {3}Proposed Work - Automated Program Repair}{12}{chapter.3}% 
+\contentsline {section}{\numberline {3.1}Motivating Example}{12}{section.3.1}% 
+\contentsline {section}{\numberline {3.2}Related Work}{12}{section.3.2}% 
+\contentsline {section}{\numberline {3.3}Approach}{12}{section.3.3}% 
+\contentsline {subsection}{\numberline {3.3.1}Code Transformation}{13}{subsection.3.3.1}% 
+\contentsline {section}{\numberline {3.4}Evaluation - User Study Design}{14}{section.3.4}% 
+\contentsline {chapter}{\numberline {4}Timeline}{15}{chapter.4}% 
+\contentsline {chapter}{\numberline {5}Conclusion}{16}{chapter.5}% 
+\contentsline {chapter}{References}{17}{chapter*.15}% 
