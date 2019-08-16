@@ -171,7 +171,7 @@ The work of Ma et al.~\cite{Ma:2016:CDRep} that introduces CDRep, gathers seven 
 		\item Do not use electronic codebook (ECB) mode for encryption
 		\item Do not use a constant Initialized Vector (IV) for ciphertext block chaining (CBC) encryption
 		\item Do not use constant secret keys
-		\item Do not use constant salts for password-based en- cryption (PBE)
+		\item Do not use constant salts for password-based encryption (PBE)
 		\item Do not use fewer than 1,000 iterations for PBE
 		\item Do not use static seeds to seed SecureRandom
 		\item Do not use reversible one-way hash (i.e. MD5 message-digest algorithm)
@@ -257,7 +257,27 @@ In Table~\ref{tb:firebugs-jcaPatternDetection-results}, details of data collecti
 % =======================================================
 
 % =======================================================
-\section{Motivating Example}
+\section{Motivating Examples}
+Rules 4 and 5 from Table~\ref{tb:cryptographic-misuse} both relate to the use of PBEParameterSpec. Rule 4 addresses the use of a constant key in the first parameter, while rule 5 addresses iteration count in the second. The below motivating example show in Figure~\ref{fig:jca4-5}, taken from a project in the data set, illustrates violations of both rules in a single sample. 
+
+\begin{figure}[H]
+	\lstinputlisting{figure/jcaPattern4.java}
+	\caption{JCA Patterns 4\&5 - (Rules 4\&5)}
+	\label{fig:jca4-5}
+\end{figure}
+
+On line 1 of Figure~\ref{fig:jca4-5}, a constant SALT is defined which is a clear misuse. According to ~\cite{Egele:2013:ESC}, from a cryptographic perspective, the use of constant salt is equivalent to not using one at all. On line 19, an iteration count of only 20 is specified. 
+
+PKCS \#5 version 2.1 ~\cite{RFC8018} states that an iteration count of a minimum of 1,000 is recommended, and for critical systems with high performing processors, an iteration count of at least 10,000,000 is preferred.
+
+As shown in Figure~\ref{fig:jca4-5fix}, an example repair to address the static salt, would be to create a SecureRandom salt (lines 7-9). The iteration count can be easily replaced with \textit{pow(10,7)} (see line 16).
+
+\begin{figure}[H]
+	\lstinputlisting{figure/jcaPattern4fix.java}
+	\caption{Repair of JCA Patterns 4\&5 - (Rules 4\&5)}
+	\label{fig:jca4-5fix}
+\end{figure}
+
 
 % =======================================================
 \section{Related Work}
