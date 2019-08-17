@@ -278,6 +278,22 @@ As shown in Figure~\ref{fig:jca4-5fix}, an example repair to address the static 
 	\label{fig:jca4-5fix}
 \end{figure}
 
+Another example from the dataset of {\numSubjectApp} projects obtain from Github, show in Figure~\ref{fig:jca6}, illustrates the misuse of rule 6 (using a constant seed to seed SecureRandom). Using the indicator of SecureRandom.getInstance on line 3, the local variable secureRandom calls setSeed with a constant seed on line 4, which is defined as the root cause of the misuse for this example.
+
+\begin{figure}[H]
+	\lstinputlisting{figure/jcaPattern6.java}
+	\caption{JCA Pattern 6  - (Rule 6)}
+	\label{fig:jca6}
+\end{figure}
+
+According to the \textit{NIST Special Publication 800-90A} ~\cite{barker2012nist}, when using a hash based deterministic random bit generator based on SHA-1, the minimum recommended seed length is 440 bits (55 bytes). SecureRandom.generateSeed() provides sufficient entropy to make this a viable solution. NIST suggests a seed length of 888 bits for SHA-384 or SHA-512. Show in Figure~\ref{fig:jca6-fix}, the constant seed has been replaced with a call to generateSeed(55) on line 4.
+
+\begin{figure}[H]
+	\lstinputlisting{figure/jcaPattern6fix.java}
+	\caption{Repair of JCA Pattern 6  - (Rule 6)}
+	\label{fig:jca6-fix}
+\end{figure}
+
 
 % =======================================================
 \section{Related Work}
