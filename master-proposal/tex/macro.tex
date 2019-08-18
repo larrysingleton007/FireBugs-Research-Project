@@ -312,3 +312,10 @@
 %X% = Y / Z = 93.51% (216/231)
 %
 %accuracy = 2x(93.5x99.1)/(93.5+99.1) = 96.2%
+
+
+\newcommand*\PrintSkips[1]{%
+	\typeout{In #1:}%
+	\typeout{\@spaces above: \the\abovecaptionskip}%
+	\typeout{\@spaces below: \the\belowcaptionskip}%
+}
