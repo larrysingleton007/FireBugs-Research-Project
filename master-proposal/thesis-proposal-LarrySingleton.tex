@@ -213,7 +213,10 @@ Of the many types of vulnerabilities commonly encountered, encryption-related pr
 
 Several tools have been shown to be effective at detecting cryptographic vulnerabilities by finding common patterns in the code and its execution, see Table~\ref{tb:misuse-patterns}. For example, iCryptoTracer~\cite{li2014:iCryptoTracer} uses static analysis techniques to identify crucial cryptographic APIs and analyzes the runtime logs to trace the use of cryptographic APIs in three patterns in iOS applications. Of 98 applications diagnosed by iCryptoTracer, 64 contain security flaws caused by cryptographic misuse. CryptoLint~\cite{Egele:2013:ESC} is a lightweight static analysis tool for identifying cryptographic misuse in Android apps based on seven misuse patterns. In 11,748 Android applications, CryptoLint found 88\% had used cryptography inappropriately, and revealed that that only 1,421 applications in the data set did not violate any of the initial 6 rules listed in Table~\ref{tb:cryptographic-misuse}. Crypto Misuse Analyzer~\cite{Shuai:2014:Modelling} combines static and dynamic analysis techniques to monitor the cryptographic APIs invoked in Android applications and then determine if there is any cryptographic misuse based on 13 misuse patterns. In 45 applications, the tool found 40 applications had misused cryptographic APIs. 
 
+Wickert et al.~\cite{wickert2019dataset} gathered a collection of 201 misuses within 43 different projects. This works leverages \textbf{CrySL} and $CogniCrypt_{SAST}$ ~\cite{kruger2018crysl} to identify misuses, which were then submitted to MUBench~\cite{amann2016mubench} for review. Of the 68 projects currently available in the MUBench Github repository, only {\numMUBenchProjects} projects were found to currently exist and contained java cryptographic api usage. These {\numMUBenchProjects} projects were sourced and mined for inclusion in the {\systemName} dataset comprising the total project count of {\numSubjectApp}.
+
 \input{table/misuse-patterns}
+
 
 % =======================================================
 \section{Approach}
