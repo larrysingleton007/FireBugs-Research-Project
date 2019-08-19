@@ -20,6 +20,6 @@
 \contentsline {subsection}{\numberline {3.3.2}More Security Patterns}{18}{subsection.3.3.2}% 
 \contentsline {subsection}{\numberline {3.3.3}Code Transformation}{18}{subsection.3.3.3}% 
 \contentsline {section}{\numberline {3.4}Evaluation - User Study Design}{19}{section.3.4}% 
-\contentsline {chapter}{\numberline {4}Timeline}{20}{chapter.4}% 
-\contentsline {chapter}{\numberline {5}Conclusion}{21}{chapter.5}% 
-\contentsline {chapter}{References}{22}{chapter*.23}% 
+\contentsline {chapter}{\numberline {4}Timeline}{21}{chapter.4}% 
+\contentsline {chapter}{\numberline {5}Conclusion}{22}{chapter.5}% 
+\contentsline {chapter}{References}{23}{chapter*.24}% 
