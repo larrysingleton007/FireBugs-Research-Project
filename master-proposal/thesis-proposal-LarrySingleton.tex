@@ -248,6 +248,7 @@ Given program dependence graphs generated from program slicing, {\systemName} tr
 \section{Evaluation - Case Study}
 In this research, to evaluate the effectiveness the tool, {\totalRepositories} repositories where mined for use of \ll{javax.crypto}, with a total {\numSubjectApp} projects found to implement JCA security functionalities.
 
+\subsection{Bash Crawler}
 A bash script was written, which crawls GitHub repositories based on four search criteria:
 \begin{enumerate}
 	\item Java programming language
@@ -256,6 +257,23 @@ A bash script was written, which crawls GitHub repositories based on four search
 	\item Star rates of more than 100
 \end{enumerate}
 
+The script was run numerous times during the effort to mine software repositories from Github. Each time, the script was run, a few hundred repositories were downloaded before the tool terminated. After a few more iterations and improvements, the script was able to download 1000 repositories before termination. A second run also resulted in only 1000 downloads before termination occurred yet again. Finally, it was discovered the Github throttles downloading of repositories to 1000 per day. The script was updated and run again to obtain approximately 3,500 projects. The script numerically indexed each project for later identification purposes and to establish a level of anonymity if necessary. This turned out to be useful in one sense, as it made it easier to reference a project ( for example: \# 157 ), rather than remember project names. It also made it more difficult in another sense. Since the script was run several times in troubleshooting before coming to the realization that Github was limiting the daily pulls, the dataset ended up with over 1000 duplicate projects, which later had to be manually purged to ensure the dataset only contained unique projects. This activity consumed rather large amounts of time, bleeding from days into weeks of data cleansing. 
+
+At the time, there was no known tool which could crawl Github repositories that make use of \ll{javax.crypto} API methods. Once the repositories were confirmed to be unique, another bash script was written to search each downloaded repository for references to \ll{javax.crypto}. This resulted in a much lower percentage of desirable repos remaining in the data set. The initial goal was to find as many as 300 projects, however after finally arriving at 200 projects confirmed, it was decided to stop and move on. Sometimes, you just have to celebrate the failures and take what you get. 
+
+Several months later, while reading Wickert et al.~\cite{wickert2019dataset} a Github python script~\cite{stg-tud_2019} was referenced to have been used to extract repositories which are using the \ll{javax.crypto} library. After many attempts, the necessary prerequisite python packages were installed. 
+
+The query scripts were updated to run under python3 and the first of the two scripts
+$(get\_matching\_repositories.py)$
+was successfully run obtaining a reference to 66 projects with the query criteria of: 
+1) language:java
+2) stars:>100
+3) commit\_count greater than 100 and
+4) date ranges between 2019-01-01 and 2019-12-01. 
+
+Running the second script $(get\_matching\_code\_files.py)$ which then should search these repositories for \ll{javax.crypto} usage, an error condition was returned: \textit{(403 You have triggered an abuse detection mechanism. Please wait a few minutes before you try again)}. It thus appears that Github has introduced new abuse detection mechanisms leaving this option of mining repositories in an unfortunately inoperable state.
+
+\subsection{Data Analysis Results}
 Table~\ref{tb:firebugs-astvisitor-results} shows details of each subject project group. The {\numSubjectApp} projects were partitioned into {\numCategory} categories based on a manual review of the project descriptions and readme files. PRJ represents a count of the number of projects determined to be in the specified category. LOC was obtained from an open source tool called CLOC~\cite{aldanial_2019}, where each project was run through the tool in a bash batch script to provide the respective counts (in this case, only Java files were counted). Finally, a custom java tool was written to parse the AST tree of each project to obtain counts of the number of classes, methods, and fields used in each project. Finally, each github project was mined to determine the number of commits in history.
 
 \input{table/ASTvisitor.tex}
