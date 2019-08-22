@@ -13,15 +13,18 @@
 \contentsline {subsection}{\numberline {2.3.1}Static Analysis}{9}{subsection.2.3.1}% 
 \contentsline {section}{\numberline {2.4}Evaluation - Case Study}{10}{section.2.4}% 
 \contentsline {subsection}{\numberline {2.4.1}Bash Crawler}{10}{subsection.2.4.1}% 
-\contentsline {subsection}{\numberline {2.4.2}Data Analysis Results}{11}{subsection.2.4.2}% 
-\contentsline {chapter}{\numberline {3}Proposed Work - Automated Program Repair}{13}{chapter.3}% 
-\contentsline {section}{\numberline {3.1}Motivating Examples}{13}{section.3.1}% 
-\contentsline {section}{\numberline {3.2}Related Work}{15}{section.3.2}% 
-\contentsline {section}{\numberline {3.3}Approach}{17}{section.3.3}% 
-\contentsline {subsection}{\numberline {3.3.1}Tree Viewer}{18}{subsection.3.3.1}% 
-\contentsline {subsection}{\numberline {3.3.2}More Security Patterns}{19}{subsection.3.3.2}% 
-\contentsline {subsection}{\numberline {3.3.3}Code Transformation}{19}{subsection.3.3.3}% 
-\contentsline {section}{\numberline {3.4}Evaluation - User Study Design}{20}{section.3.4}% 
-\contentsline {chapter}{\numberline {4}Timeline}{22}{chapter.4}% 
-\contentsline {chapter}{\numberline {5}Conclusion}{23}{chapter.5}% 
-\contentsline {chapter}{References}{24}{chapter*.24}% 
+\contentsline {subsection}{\numberline {2.4.2}Counting Lines of Code}{11}{subsection.2.4.2}% 
+\contentsline {subsection}{\numberline {2.4.3}AST Visitor}{12}{subsection.2.4.3}% 
+\contentsline {subsection}{\numberline {2.4.4}Git Commits}{14}{subsection.2.4.4}% 
+\contentsline {subsection}{\numberline {2.4.5}Data Analysis Results}{14}{subsection.2.4.5}% 
+\contentsline {chapter}{\numberline {3}Proposed Work - Automated Program Repair}{16}{chapter.3}% 
+\contentsline {section}{\numberline {3.1}Motivating Examples}{16}{section.3.1}% 
+\contentsline {section}{\numberline {3.2}Related Work}{18}{section.3.2}% 
+\contentsline {section}{\numberline {3.3}Approach}{20}{section.3.3}% 
+\contentsline {subsection}{\numberline {3.3.1}Tree Viewer}{21}{subsection.3.3.1}% 
+\contentsline {subsection}{\numberline {3.3.2}More Security Patterns}{22}{subsection.3.3.2}% 
+\contentsline {subsection}{\numberline {3.3.3}Code Transformation}{22}{subsection.3.3.3}% 
+\contentsline {section}{\numberline {3.4}Evaluation - User Study Design}{23}{section.3.4}% 
+\contentsline {chapter}{\numberline {4}Timeline}{25}{chapter.4}% 
+\contentsline {chapter}{\numberline {5}Conclusion}{26}{chapter.5}% 
+\contentsline {chapter}{References}{27}{chapter*.26}% 
