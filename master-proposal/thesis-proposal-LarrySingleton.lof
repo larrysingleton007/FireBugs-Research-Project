@@ -1,21 +1,21 @@
 \babel@toc {english}{}
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces JCA Pattern 1 - (Rule 1)\relax }}{7}{figure.caption.7}% 
-\contentsline {figure}{\numberline {2.2}{\ignorespaces JCA Pattern 2 - (Rule 7)\relax }}{7}{figure.caption.8}% 
-\contentsline {figure}{\numberline {2.3}{\ignorespaces JCA Pattern 3 - (Rule 3)\relax }}{7}{figure.caption.9}% 
+\contentsline {figure}{\numberline {2.1}{\ignorespaces JCA Pattern 1 - (Do not use electronic code-book mode for encryption)\relax }}{7}{figure.caption.7}% 
+\contentsline {figure}{\numberline {2.2}{\ignorespaces JCA Pattern 2 - (Do not use reversible one-way hash)\relax }}{7}{figure.caption.8}% 
+\contentsline {figure}{\numberline {2.3}{\ignorespaces JCA Pattern 3 - (Do not use constant secret keys)\relax }}{7}{figure.caption.9}% 
 \contentsline {figure}{\numberline {2.4}{\ignorespaces Applying control and data flow analyses for vulnerability detection.\relax }}{9}{figure.caption.11}% 
 \contentsline {figure}{\numberline {2.5}{\ignorespaces CLOC output from project 025 of MUBench dataset\relax }}{12}{figure.caption.12}% 
-\contentsline {figure}{\numberline {2.6}{\ignorespaces Sample output of ASTVisitorCounter.java collecting counts of classes, methods and fields\relax }}{13}{figure.caption.13}% 
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Sample output of ASTVisitorCounter.java collecting counts of classes, methods and fields\relax }}{14}{figure.caption.13}% 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces JCA Patterns 4\&5 - (Rules 4\&5)\relax }}{16}{figure.caption.16}% 
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Repair of JCA Patterns 4\&5 - (Rules 4\&5)\relax }}{17}{figure.caption.17}% 
-\contentsline {figure}{\numberline {3.3}{\ignorespaces JCA Pattern 6 - (Rule 6)\relax }}{18}{figure.caption.18}% 
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Repair of JCA Pattern 6 - (Rule 6)\relax }}{18}{figure.caption.19}% 
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Before: Sample Text Output\relax }}{21}{figure.caption.20}% 
-\contentsline {figure}{\numberline {3.6}{\ignorespaces After: Sample Output\relax }}{22}{figure.caption.21}% 
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Generating and testing repair patches for adapting to fix security bugs at runtime.\relax }}{23}{figure.caption.22}% 
-\contentsline {figure}{\numberline {3.8}{\ignorespaces CITI Program Certification\relax }}{24}{figure.caption.23}% 
+\contentsline {figure}{\numberline {3.1}{\ignorespaces JCA Patterns 4 (Do not use constant salts for password-based encryption) and JCA Pattern 5 ( Do not use fewer than 1,000 iterations for PBE)\relax }}{17}{figure.caption.16}% 
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Repair of JCA Patterns 4 \& 5\relax }}{18}{figure.caption.17}% 
+\contentsline {figure}{\numberline {3.3}{\ignorespaces JCA Pattern 6 - (Do not use static seeds to seed SecureRandom)\relax }}{19}{figure.caption.18}% 
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Repair of JCA Pattern 6\relax }}{20}{figure.caption.20}% 
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Before: Sample Text Output\relax }}{23}{figure.caption.21}% 
+\contentsline {figure}{\numberline {3.6}{\ignorespaces After: Sample Output\relax }}{23}{figure.caption.22}% 
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Generating and testing repair patches for adapting to fix security bugs at runtime.\relax }}{24}{figure.caption.23}% 
+\contentsline {figure}{\numberline {3.8}{\ignorespaces CITI Program Certification\relax }}{26}{figure.caption.24}% 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces TimeGraphics - Thesis Project Timeline\relax }}{25}{figure.caption.25}% 
+\contentsline {figure}{\numberline {4.1}{\ignorespaces TimeGraphics - Thesis Project Timeline\relax }}{27}{figure.caption.26}% 
 \addvspace {10\p@ }

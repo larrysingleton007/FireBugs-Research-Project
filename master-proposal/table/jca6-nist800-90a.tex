@@ -1,0 +1,23 @@
+% ================================================= 
+\begin{table}[H]
+\footnotesize
+\centering
+	\begin{tabular}{@{}l|c|c|c|c|c|@{}} \midrule
+ 		& SHA-1 & SHA-224  & SHA-256 & SHA-384 & SHA-512 \\\midrule
+		Supported security strengths & \multicolumn{5}{c|}{See [SP 800-57]} \\\midrule
+		hightest supported security strength & \multicolumn{5}{c|}{See [SP 800-57]} \\\midrule
+		Output Block Length (outlen) & 160 & 224 & 256 & 384 & 512 \\\midrule
+		Required minimum entropy for instantiate reseed & \multicolumn{5}{c|}{security strength} \\\midrule
+		Minimum entropy input length & \multicolumn{5}{c|}{security strength} \\\midrule
+		Maximum entropy input length & \multicolumn{5}{c|}{ $\leq 2^{33}$ bits} \\\midrule
+		Seed length (seedlen) for Hash\_DRBG & 440 & 440 & 440 & 888 & 888 \\\midrule
+		Maximum personalization string length & \multicolumn{5}{c|}{ $\leq 2^{35}$ bits} \\\midrule
+		Maximum additional input length & \multicolumn{5}{c|}{ $\leq 2^{35}$ bits} \\\midrule
+		max number of bits per request & \multicolumn{5}{c|}{ $\leq 2^{19}$ bits} \\\midrule
+		Number of requests between reseeds & \multicolumn{5}{c|}{ $\leq 2^{48}$} \\\midrule
+	\end{tabular} 
+\caption{NIST 800-90a Definitions for Hash-Based DRBG Mechanisms p38-39 ~\cite{barker2012nist}}
+\label{tb:nist800-90a}
+\end{table}	
+
+

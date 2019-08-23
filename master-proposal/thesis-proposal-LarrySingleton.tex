@@ -177,17 +177,19 @@ The work of Ma et al.~\cite{Ma:2016:CDRep} that introduces CDRep, gathers seven 
 \begin{table}[H]
 	\footnotesize
 	\begin{enumerate}
-		\item Do not use electronic codebook (ECB) mode for encryption
-		\item Do not use a constant Initialized Vector (IV) for ciphertext block chaining (CBC) encryption
+		\item Do not use Electronic Code Book mode for encryption ~\cite{bellare2005introduction}
+		\item Do not use a constant Initialized Vector for cipher-text block chaining encryption ~\cite{moller}
 		\item Do not use constant secret keys
-		\item Do not use constant salts for password-based encryption (PBE)
-		\item Do not use fewer than 1,000 iterations for PBE
-		\item Do not use static seeds to seed SecureRandom
-		\item Do not use reversible one-way hash (i.e. MD5 message-digest algorithm)
+		\item Do not use constant salts for password-based encryption
+		\item Do not use fewer than 1,000 iterations for PBE ~\cite{RFC8018}
+		\item Do not use static seeds to seed SecureRandom ~\cite{barker2012nist}
+		\item Do not use reversible one-way hash
 	\end{enumerate}
 	\caption{Seven Rules to avoid Cryptographic Misuse}
 	\label{tb:cryptographic-misuse}
 \end{table}
+
+
 
 % =======================================================
 \section{Motivating Examples}
@@ -197,7 +199,7 @@ In Figure~\ref{fig:jca1} (JCA Pattern 1) the rule "Do not use ECB mode for encry
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern1.java}
-	\caption{JCA Pattern 1 - (Rule 1)}
+	\caption{JCA Pattern 1 - (Do not use electronic code-book mode for encryption)}
 	\label{fig:jca1}
 \end{figure}
 
@@ -205,14 +207,14 @@ In the second example shown below in Figure~\ref{fig:jca2} (JCA Pattern 2), the 
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern2.java}
-	\caption{JCA Pattern 2 - (Rule 7)}
+	\caption{JCA Pattern 2 - (Do not use reversible one-way hash)}
 	\label{fig:jca2}
 \end{figure}
 
 In this third example of Cryptographic misuse, Figure~\ref{fig:jca3} presents JCA Pattern 3 which violates the third rule to avoid use of a constant secret key.
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern3.java}
-	\caption{JCA Pattern 3 - (Rule 3)}
+	\caption{JCA Pattern 3 - (Do not use constant secret keys)}
 	\label{fig:jca3}
 \end{figure}
 
@@ -243,6 +245,8 @@ Wickert et al.~\cite{wickert2019dataset} gathered a collection of 201 misuses wi
 {\systemName} utilizes program slicing and data flow analysis techniques to only identify semantically dependent statements for finding vulnerabilities in each program. For example, Figure~\ref{fig:dataflow} shows how {\systemName} tracks dependent statements, where \ll{S}$_n$ denotes a sequence of statements on control flow graph nodes; a dotted-line denotes a backward analysis direction; a solid line denotes a forward analysis direction; an underlined statement denotes a location identified by an alias analysis, and a dotted-circle denotes a correspondence of the propagated variable. 
 
 Given program dependence graphs generated from program slicing, {\systemName} tracks a variable \ll{p1} backward, starting at \ll{S3} specified by security patterns in Section~\ref{sec:securityPatterns}. It then identifies semantic dependencies between procedures \ll{A.m1}, \ll{B.m2}, and \ll{C.m3} using inter-procedural control and data flow information. {\systemName} leverages security patterns to report a security API misuse in an object creation at \ll{S6}, which leads to vulnerabilities in \ll{SEC1.secure1()} at \ll{S3}.
+
+{\systemName} makes use of recursion to traverse call flow trees. Occasionally, the call flow depth is exceedingly large and of no practical use to follow. To address this concern, a recursion depth limiter was introduced to prevent the tool from running away and exhausting memory. If a target location isn't found after n=5 levels of recursion, the tool returns up the stack and moves on. A depth counter is implemented in the main method used to build the call graph. After a node is added to the CFG list, the node count is incremented. Upon re-entrance of the recursive call, a check to ensure the depth count hasn't been exceeded is initially performed. If that limit is reached, the stack is returned.
 
 % =======================================================
 \section{Evaluation - Case Study}
@@ -298,7 +302,7 @@ Further details about each project were collected next. A relatively small (262 
 	\label{fig:astVisitorCounter}
 \end{figure}
 
-The project was exported with libraries to a jar and copied to the HCC Crane supercomputer cluster, where a bash script was written to schedule an over night job to collect java statistics of all the projects in the dataset. The output of ASTVisitorCounter after being run on a single project in the dataset is simply a comma separated list of values (project, classes, methods, fields). An example output of project 025 is: \ll{025,5194,68558,49269}. The data was consolidated into a spreadsheet along with all other collected data points for presentation.
+The project was exported with libraries to a jar and copied to the HCC Crane supercomputer cluster, where a bash script was written to schedule an over night job to collect java statistics of all the projects in the dataset. The output of ASTVisitorCounter after being run on a single project in the dataset is simply a comma separated list of values (project, classes, methods, fields). An example output of a project is: \ll{025,5194,68558,49269}. The data was consolidated into a spreadsheet along with all other collected data points for presentation.
 
 % =============================
 \subsection{Git Commits}
@@ -307,7 +311,7 @@ Another data point collected for each project, was the number of commits in it's
 
 % =============================
 \subsection{Data Analysis Results}
-Table~\ref{tb:firebugs-astvisitor-results} shows details of each subject project group. The {\numSubjectApp} projects were partitioned into {\numCategory} categories based on a manual review of the project descriptions and readme files. PRJ represents a count of the number of projects determined to be in the specified category. LOC was obtained from the open source tool CLOC~\cite{aldanial_2019}. The remaining data from the ASTVisitorCounter (subsection~\ref{sec:astVisitor}) and git commit counts were consolidated.
+Table~\ref{tb:firebugs-astvisitor-results} shows details of each subject project group. The {\numSubjectApp} projects were partitioned into {\numCategory} categories based on a manual review of the project descriptions and readme files. PRJ represents a count of the number of projects determined to be in the specified category. LOC was obtained from the open source tool CLOC~\cite{aldanial_2019}. The remaining data from ASTVisitorCounter (subsection~\ref{sec:astVisitor}) and git commit counts were consolidated.
 
 \input{table/ASTvisitor.tex}
 
@@ -325,7 +329,7 @@ Rules 4 and 5 from Table~\ref{tb:cryptographic-misuse} both relate to the use of
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern4.java}
-	\caption{JCA Patterns 4\&5 - (Rules 4\&5)}
+	\caption{JCA Patterns 4 (Do not use constant salts for password-based encryption) and JCA Pattern 5 ( Do not use fewer than 1,000 iterations for PBE)}
 	\label{fig:jca4-5}
 \end{figure}
 
@@ -337,7 +341,7 @@ As shown in Figure~\ref{fig:jca4-5fix}, an example repair to address the static 
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern4fix.java}
-	\caption{Repair of JCA Patterns 4\&5 - (Rules 4\&5)}
+	\caption{Repair of JCA Patterns 4 \& 5}
 	\label{fig:jca4-5fix}
 \end{figure}
 
@@ -345,15 +349,17 @@ Another example from the dataset of {\numSubjectApp} projects obtain from Github
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern6.java}
-	\caption{JCA Pattern 6  - (Rule 6)}
+	\caption{JCA Pattern 6  - (Do not use static seeds to seed SecureRandom)}
 	\label{fig:jca6}
 \end{figure}
 
-According to the \textit{NIST Special Publication 800-90A} ~\cite{barker2012nist}, when using a hash based deterministic random bit generator based on SHA-1, the minimum recommended seed length is 440 bits (55 bytes). SecureRandom.generateSeed() provides sufficient entropy to make this a viable solution. NIST suggests a seed length of 888 bits for SHA-384 or SHA-512. Show in Figure~\ref{fig:jca6-fix}, the constant seed has been replaced with a call to generateSeed(55) on line 4.
+According to the \textit{NIST Special Publication 800-90A} ~\cite{barker2012nist}, when using a hash based deterministic random bit generator (DRBG) based on SHA-1, the minimum recommended seed length is 440 bits (55 bytes). SecureRandom.generateSeed() provides sufficient entropy to make this a viable solution. NIST suggests a seed length of 888 bits for SHA-384 or SHA-512 (see Table~\ref{tb:nist800-90a}). Shown in Figure~\ref{fig:jca6-fix}, the constant seed has been replaced with a call to generateSeed(55) on line 4.
+
+\input{table/jca6-nist800-90a.tex}
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern6fix.java}
-	\caption{Repair of JCA Pattern 6  - (Rule 6)}
+	\caption{Repair of JCA Pattern 6}
 	\label{fig:jca6-fix}
 \end{figure}
 
