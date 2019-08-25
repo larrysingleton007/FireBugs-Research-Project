@@ -179,11 +179,11 @@ The work of Ma et al.~\cite{Ma:2016:CDRep} that introduces CDRep, gathers seven 
 	\begin{enumerate}
 		\item Do not use Electronic Code Book mode for encryption ~\cite{bellare2005introduction}
 		\item Do not use a constant Initialized Vector for cipher-text block chaining encryption ~\cite{moller}
-		\item Do not use constant secret keys
-		\item Do not use constant salts for password-based encryption
+		\item Do not use constant secret keys ~\cite{Egele:2013:ESC}
+		\item Do not use constant salts for password-based encryption ~\cite{turan2010recommendation}
 		\item Do not use fewer than 1,000 iterations for PBE ~\cite{RFC8018}
 		\item Do not use static seeds to seed SecureRandom ~\cite{barker2012nist}
-		\item Do not use reversible one-way hash
+		\item Do not use reversible one-way hash ~\cite{li2019implementation}
 	\end{enumerate}
 	\caption{Seven Rules to avoid Cryptographic Misuse}
 	\label{tb:cryptographic-misuse}
@@ -318,6 +318,17 @@ Table~\ref{tb:firebugs-astvisitor-results} shows details of each subject project
 In Table~\ref{tb:firebugs-jcaPatternDetection-results}, details of data collection after running {\systemName} against all {\numSubjectApp} projects are presented. What is important to point from this data, are the two categories of Devtool and Security are major users of security patterns. Over the project base, Pattern 1 was detected 135 times, Pattern 2 was found 246 times and Pattern 3 was detected across 422 instances.
 
 \input{table/jcaPatternDetection.tex}
+
+% =============================
+\subsection{JCA Usage Analysis}
+Yet another interesting set of statistics was gathered to visualize the data set from the perspective of JCA Usage. A bash script was assembled to perform counts of classes that make use of JCA \textit{(JCAc)}, an overcall count of JCA instances \textit{(JCAi)} referenced as well as counts of the usage of \ll{SecretKeySpec} \textit{(SKSi)}. This data was then cross referenced to the group categorizations and prepared in Table~\ref{tb:jcaUsageStatistics}. 
+
+\input{table/jcaCategoryUsage.tex}
+
+It is somewhat comforting to see that the Security category is the highest user of JCA, which matches expectations. Additionally, the top 10 projects (outside of group categorizations) are also presented in Figure~\ref{tb:jcaTop10UsageStatistics} (NOTE: the top 2 projects are in the Security group which also represents 4 out of the top 10 projects).
+
+\input{table/jcaTop10Usage.tex}
+
 
 % =======================================================
 \chapter{Proposed Work - Automated Program Repair}
