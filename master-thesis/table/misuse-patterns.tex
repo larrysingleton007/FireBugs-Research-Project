@@ -1,0 +1,26 @@
+% =================================================
+\begin{table}[H]
+	\footnotesize
+	\begin{tabular}{@{}l|lll@{}}%{|>{\raggedright}p{1.5in}<{}|p{0.4in}|p{0.4in}|p{0.4in}|}
+		{Misuse Pattern}	& 
+		{\cite{li2014:iCryptoTracer}}	& 
+		{\cite{Egele:2013:ESC}}	& 
+		{\cite{Shuai:2014:Modelling}} \\\midrule
+		ECB Mode	& $\surd$	& $\surd$	& $\surd$	\\
+		Risky/broken Symmetric Encryption Algorithm 	& 	& 	& $\surd$	\\
+		RSA algorithm without OAEP	& 	& 	& $\surd$	\\
+		Reversible One-way Hash	& 	& 	& $\surd$	\\
+		Non-random IV for CBC Encryption	& $\surd$	& $\surd$	& $\surd$	\\
+		Constant Encryption Keys	& $\surd$	& $\surd$	& 	\\
+		Static Seeds for SecureRandom	& 	& $\surd$	& 	\\
+		Insufficient Key Length	& 	& 	& $\surd$	\\
+		Reusing Same Cryptographic Key	& 	& 	& $\surd$	\\
+		Constant Salts for PBE	& 	& $\surd$	& 	\\
+		Fewer than 1000 Iterations for PBE	& 	& $\surd$	& 	\\
+	\end{tabular}
+%	\vspace{-5pt}
+	\caption{Misuse patterns of encryption algorithms.}
+	\label{tb:misuse-patterns}
+\end{table}
+% =================================================
+

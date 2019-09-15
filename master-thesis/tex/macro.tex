@@ -49,6 +49,20 @@
 %\usepackage{geometry}
 \input{./tex/rgb}
 
+% =================================================
+% underline
+% =================================================
+\usepackage{contour}
+\usepackage{ulem}
+\renewcommand{\ULdepth}{1.8pt}
+\contourlength{0.8pt}
+\newcommand{\myuline}[1]{%
+  \uline{\phantom{#1}}%
+  \llap{\contour{white}{#1}}%
+}
+\renewcommand{\em}[1]{\it{#1}}%
+
+
 % ================================================= 
 % space between text and caption of figure.
 % http://www.cs.dartmouth.edu/~dfk/latex-squeeze.html
@@ -281,6 +295,14 @@
 \newcommand{\recallAnomaly}{{98.1}}
 \newcommand{\accuracyAnomaly}{{97.2}}
 
+% evaluation result
+\newcommand{\totalRepositories}{2,864}
+\newcommand{\numSubjectApp}{229}
+\newcommand{\numMUBenchProjects}{29}
+\newcommand{\numPatterns}{seven}
+\newcommand{\numCategory}{\textcolor{black}{11}}
+
+
 %X clone refactorings, of which Y are correct resulting in Z% precision :
 %X = 218
 %Y = 216
@@ -291,3 +313,10 @@
 %X% = Y / Z = 93.51% (216/231)
 %
 %accuracy = 2x(93.5x99.1)/(93.5+99.1) = 96.2%
+
+
+\newcommand*\PrintSkips[1]{%
+	\typeout{In #1:}%
+	\typeout{\@spaces above: \the\abovecaptionskip}%
+	\typeout{\@spaces below: \the\belowcaptionskip}%
+}
