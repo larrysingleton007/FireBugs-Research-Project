@@ -18,12 +18,12 @@
 \contentsline {subsection}{\numberline {2.4.4}Git Commits}{15}{subsection.2.4.4}% 
 \contentsline {subsection}{\numberline {2.4.5}Data Analysis Results}{15}{subsection.2.4.5}% 
 \contentsline {subsection}{\numberline {2.4.6}JCA Usage Analysis}{16}{subsection.2.4.6}% 
-\contentsline {chapter}{\numberline {3}Proposed Work - Automated Program Repair}{18}{chapter.3}% 
+\contentsline {chapter}{\numberline {3}New Work - Automated Program Repair}{18}{chapter.3}% 
 \contentsline {section}{\numberline {3.1}Motivating Examples}{18}{section.3.1}% 
 \contentsline {section}{\numberline {3.2}Related Work}{21}{section.3.2}% 
 \contentsline {section}{\numberline {3.3}Approach}{23}{section.3.3}% 
 \contentsline {subsection}{\numberline {3.3.1}Tree Viewer}{23}{subsection.3.3.1}% 
-\contentsline {subsection}{\numberline {3.3.2}More Security Patterns}{24}{subsection.3.3.2}% 
+\contentsline {subsection}{\numberline {3.3.2}More Security Patterns}{25}{subsection.3.3.2}% 
 \contentsline {subsection}{\numberline {3.3.3}Code Transformation}{25}{subsection.3.3.3}% 
 \contentsline {section}{\numberline {3.4}Evaluation - User Study Design}{26}{section.3.4}% 
 \contentsline {chapter}{\numberline {4}Timeline}{28}{chapter.4}% 

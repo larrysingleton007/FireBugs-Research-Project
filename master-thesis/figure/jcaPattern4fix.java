@@ -14,7 +14,7 @@ public static String encrypt(String plain)
 	    keyFactory.generateSecret(new PBEKeySpec(SALT2.toCharArray()));
     Cipher pbeCipher = Cipher.getInstance("PBEWithMD5AndDES");
     pbeCipher.init(Cipher.ENCRYPT_MODE, key, 
-		    new PBEParameterSpec(salt, pow(10,7)));
+		    new PBEParameterSpec(salt, 1000));
     return base64Encode(pbeCipher.doFinal(plain.getBytes("UTF-8")));
   }
 }

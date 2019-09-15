@@ -331,24 +331,24 @@ It is somewhat comforting to see that the Security category is the highest user 
 
 
 % =======================================================
-\chapter{Proposed Work - Automated Program Repair}
+\chapter{New Work - Automated Program Repair}
 % =======================================================
 
 % =======================================================
 \section{Motivating Examples}
-Rules 4 and 5 from Table~\ref{tb:cryptographic-misuse} both relate to the use of PBEParameterSpec. Rule 4 addresses the use of a constant key in the first parameter, while rule 5 addresses iteration count in the second. The below motivating example show in Figure~\ref{fig:jca4-5}, taken from a project in the data set, illustrates violations of both rules in a single sample. 
+Rules 4 and 5 from Table~\ref{tb:cryptographic-misuse} both relate to the use of PBEParameterSpec. Rule 4 addresses the use of a constant key in the first parameter, while rule 5 addresses iteration count in the second. The below motivating example shown in Figure~\ref{fig:jca4-5}, taken from a project in the data set, illustrates violations of both rules in a single example. 
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern4.java}
-	\caption{JCA Patterns 4 (Do not use constant salts for password-based encryption) and JCA Pattern 5 ( Do not use fewer than 1,000 iterations for PBE)}
+	\caption{JCA Pattern 4 (Do not use constant salts for password-based encryption) and JCA Pattern 5 (Do not use fewer than 1,000 iterations for PBE)}
 	\label{fig:jca4-5}
 \end{figure}
 
-On line 1 of Figure~\ref{fig:jca4-5}, a constant SALT is defined which is a clear misuse. According to ~\cite{Egele:2013:ESC}, from a cryptographic perspective, the use of constant salt is equivalent to not using one at all. On line 19, an iteration count of only 20 is specified. 
+On line 1 of Figure~\ref{fig:jca4-5}, a constant SALT is defined which is a clear misuse. According to ~\cite{Egele:2013:ESC} from a cryptographic perspective, the use of constant salt is equivalent to not using one at all and should be avoided. 
 
-PKCS \#5 version 2.1 ~\cite{RFC8018} states that an iteration count of a minimum of 1,000 is recommended, and for critical systems with high performing processors, an iteration count of at least 10,000,000 is preferred.
+On line 19, an iteration count of only 20 is specified. PKCS \#5 version 2.1 ~\cite{RFC8018} states that an iteration count of a minimum of 1,000 is recommended, and for critical systems with high performing processors, an iteration count of at least 10,000,000 is preferred.
 
-As shown in Figure~\ref{fig:jca4-5fix}, an example repair to address the static salt, would be to create a SecureRandom salt (lines 7-9). The iteration count can be easily replaced with \textit{pow(10,7)} (see line 16).
+As shown in Figure~\ref{fig:jca4-5fix}, an example repair to address the static salt, would be to create a SecureRandom salt (lines 7-9) of 8 bytes to replace the 8 byte static array defined on line 1 of Figure~\ref{fig:jca4-5}. The low constant iteration count is then replaced with the minimum suggested value of \textit{1000} (see line 17).
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern4fix.java}
@@ -356,7 +356,7 @@ As shown in Figure~\ref{fig:jca4-5fix}, an example repair to address the static 
 	\label{fig:jca4-5fix}
 \end{figure}
 
-Another example from the dataset of {\numSubjectApp} projects obtain from Github, show in Figure~\ref{fig:jca6}, illustrates the misuse of rule 6 (using a constant seed to seed SecureRandom). Using the indicator of SecureRandom.getInstance on line 3, the local variable secureRandom calls setSeed with a constant seed on line 4, which is defined as the root cause of the misuse for this example.
+Another example from the dataset of {\numSubjectApp} projects obtain from Github, shown in Figure~\ref{fig:jca6}, illustrates the misuse of rule 6 (using a constant seed to seed SecureRandom). Using the indicator of SecureRandom.getInstance on line 3, the local variable secureRandom calls setSeed with a constant seed on line 4, which is defined as the root cause of the misuse for this example.
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern6.java}
@@ -364,9 +364,11 @@ Another example from the dataset of {\numSubjectApp} projects obtain from Github
 	\label{fig:jca6}
 \end{figure}
 
-According to the \textit{NIST Special Publication 800-90A} ~\cite{barker2012nist}, when using a hash based deterministic random bit generator (DRBG) based on SHA-1, the minimum recommended seed length is 440 bits (55 bytes). SecureRandom.generateSeed() provides sufficient entropy to make this a viable solution. NIST suggests a seed length of 888 bits for SHA-384 or SHA-512 (see Table~\ref{tb:nist800-90a}). Shown in Figure~\ref{fig:jca6-fix}, the constant seed has been replaced with a call to generateSeed(55) on line 4.
+According to the \textit{NIST Special Publication 800-90A} ~\cite{barker2012nist}, when using a hash based deterministic random bit generator (DRBG) based on SHA-1, the minimum recommended seed length is 440 bits (55 bytes). SecureRandom.generateSeed() provides sufficient entropy to make this a viable solution. NIST suggests a seed length of 888 bits for SHA-384 or SHA-512 (see Table~\ref{tb:nist800-90a}). 
 
 \input{table/jca6-nist800-90a.tex}
+
+Since the alorithm used on line 3 makes use SHA-1, a 440 bit seed is sufficient. Shown in Figure~\ref{fig:jca6-fix}, the constant seed has been replaced with a call to generateSeed(55) on line 4.
 
 \begin{figure}[H]
 	\lstinputlisting{figure/jcaPattern6fix.java}
@@ -374,6 +376,7 @@ According to the \textit{NIST Special Publication 800-90A} ~\cite{barker2012nist
 	\label{fig:jca6-fix}
 \end{figure}
 
+As a side note, another possible solution is to make use of nextBytes(), which if used instead of setSeed(), will perform internal seeding using a secure mechanism which relies upon O/S details. No details are available to determine how many bits the default mechanism uses under the hood, so the recommendations from the \textit{NIST Special Publication 800-90A} is preferred.
 
 % =======================================================
 \section{Related Work}

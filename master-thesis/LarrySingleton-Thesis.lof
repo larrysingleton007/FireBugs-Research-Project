@@ -8,7 +8,7 @@
 \contentsline {figure}{\numberline {2.5}{\ignorespaces CLOC output from project 025 of MUBench dataset\relax }}{12}{figure.caption.12}% 
 \contentsline {figure}{\numberline {2.6}{\ignorespaces Sample output of ASTVisitorCounter.java collecting counts of classes, methods and fields\relax }}{14}{figure.caption.13}% 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces JCA Patterns 4 (Do not use constant salts for password-based encryption) and JCA Pattern 5 ( Do not use fewer than 1,000 iterations for PBE)\relax }}{18}{figure.caption.18}% 
+\contentsline {figure}{\numberline {3.1}{\ignorespaces JCA Pattern 4 (Do not use constant salts for password-based encryption) and JCA Pattern 5 (Do not use fewer than 1,000 iterations for PBE)\relax }}{18}{figure.caption.18}% 
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Repair of JCA Patterns 4 \& 5\relax }}{19}{figure.caption.19}% 
 \contentsline {figure}{\numberline {3.3}{\ignorespaces JCA Pattern 6 - (Do not use static seeds to seed SecureRandom)\relax }}{20}{figure.caption.20}% 
 \contentsline {figure}{\numberline {3.4}{\ignorespaces Repair of JCA Pattern 6\relax }}{21}{figure.caption.22}% 
